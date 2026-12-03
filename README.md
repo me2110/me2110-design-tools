@@ -1,0 +1,54 @@
+# ME2110 Design Tools
+
+Browser-based design tools for Georgia Tech ME2110 (Creative Decisions and Design), built to match the course's Canvas design-tool pages. The app is a single HTML file with no build step, no server, and no AI. All coaching is rule-based.
+
+| Tool | Status |
+|---|---|
+| House of Quality (HoQ) | Active |
+| Specification Sheet (ME2110 and Capstone formats) | Active |
+| Function Tree | Later |
+| Morph Chart | Later |
+| Evaluation Matrices | Later |
+
+## Use it
+
+1. Open `index.html` in a current browser, or serve the repository with GitHub Pages.
+2. Select **Sample** to load the worked pizza drone project, or **New** to start blank.
+3. Select **Guided build** in the HoQ or **Guided walkthrough** in the Specification Sheet for step-by-step coaching.
+4. Select **Save file** to download the project as JSON. **Open file** loads it again. Work also autosaves in the browser.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `index.html` | The complete app (HTML, CSS, and JavaScript in one file) |
+| `docs/lint-rules.md` | Every check and lint rule, with triggers and severity |
+| `docs/house-of-quality.md` | HoQ behavior, layout, guide, and design principles |
+| `docs/specification-sheet.md` | Spec sheet formats, data flow with the HoQ, and exports |
+| `docs/data-model.md` | Project JSON format |
+| `samples/finals_pizza_drone.json` | Complete sample project |
+| `tests/` | Browser tests (Playwright and axe-core) |
+
+## Course conventions built into the tools
+
+- Uses the canonical terms "customer requirement" and "engineering requirement".
+- Weighted priority is the only ranking. Priority numbers stay inside the HoQ, and every other view uses rank.
+- Stakeholder importance and influence inform advice and traceability only, never the priority math.
+- Competition rules are a valid source. Overuse is flagged.
+- Exports are monochrome and print legibly.
+- Accessibility target is WCAG 2.1 AA (ADA Title II), in light and dark mode.
+
+## Run the tests
+
+```
+cd tests
+npm install
+pip install playwright
+python run_all.py
+```
+
+The tests use Chrome or Chromium. Set `CHROME_PATH` if neither is on the path. Screenshots go to `tests/out/`.
+
+## License
+
+MIT. See `LICENSE`.

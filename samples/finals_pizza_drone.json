@@ -1,0 +1,737 @@
+{
+ "schema": "me2110-design",
+ "version": 1,
+ "meta": {
+  "title": "Finals pizza delivery drone (sample)",
+  "team": "Sample",
+  "section": "Demo",
+  "furthest": 8,
+  "updated": "2026-12-03T17:42:47.106Z"
+ },
+ "problem": {
+  "statement": "Students studying for finals in campus libraries and study rooms need a way to get hot food without leaving their study spot, because walking to a restaurant or waiting for a ground courier costs them 30 to 45 minutes of study time."
+ },
+ "strategy": {
+  "statement": "The team will design first for short delivery time and second for cruise speed, because interviews and surveys show that students value hot food and fast delivery above everything except safety. The team ranks low gross takeoff mass third, because a light vehicle is the main lever for operating safely over people. Food temperature only needs to meet its 60 °C target at handoff, and noise, cost per delivery, and reload time only need to meet their targets. The team accepts a larger landing position error in exchange for a shorter delivery time, because students can walk a few meters to a marked pickup spot. The largest technical risk is payload descent speed, which trades off against gross takeoff mass. The team will reduce that risk first by drop-testing a weighted dummy payload under the chosen parachute and measuring descent speed."
+ },
+ "stakeholders": [
+  {
+   "id": "s1",
+   "name": "Students studying for finals",
+   "cares": "Hot food fast without leaving their study spot",
+   "influence": 3,
+   "importance": 4
+  },
+  {
+   "id": "s2",
+   "name": "Campus safety office",
+   "cares": "No injuries or property damage over walkways and quads",
+   "influence": 4,
+   "importance": 3
+  },
+  {
+   "id": "s3",
+   "name": "Pizza vendor",
+   "cares": "Low cost per delivery and quick turnaround during the evening rush",
+   "influence": 3,
+   "importance": 2
+  },
+  {
+   "id": "s4",
+   "name": "Library staff",
+   "cares": "Quiet operation and no crowds at entrances",
+   "influence": 1,
+   "importance": 2
+  }
+ ],
+ "crs": [
+  {
+   "id": "cr-c1",
+   "text": "Operate safely over people",
+   "weight": 10,
+   "rationale": "Flights cross walkways and quads, so a failure can injure someone. Campus safety and FAA rules for operating over people make this non-negotiable, so it outranks every student preference.",
+   "stakeholders": [
+    "s2"
+   ],
+   "source": "Safety or regulation",
+   "color": 0
+  },
+  {
+   "id": "cr-c2",
+   "text": "Keep food hot",
+   "weight": 9,
+   "rationale": "In interviews, 9 of 12 students said cold pizza was the main reason they stop ordering delivery during finals. Rated above speed because students preferred a slightly slower hot pizza over a fast cold one.",
+   "stakeholders": [
+    "s1"
+   ],
+   "source": "Interview",
+   "color": 1
+  },
+  {
+   "id": "cr-c3",
+   "text": "Deliver quickly",
+   "weight": 8,
+   "rationale": "Students study in 2 to 3 hour blocks and want food within one break. The vendor also needs fast turnaround to serve the evening rush.",
+   "stakeholders": [
+    "s1",
+    "s3"
+   ],
+   "source": "Survey",
+   "color": 2
+  },
+  {
+   "id": "cr-c4",
+   "text": "Deliver to the exact study spot",
+   "weight": 7,
+   "rationale": "",
+   "stakeholders": [
+    "s1"
+   ],
+   "source": "Observation",
+   "color": 3
+  },
+  {
+   "id": "cr-c5",
+   "text": "Keep pizza intact",
+   "weight": 6,
+   "rationale": "",
+   "stakeholders": [
+    "s1"
+   ],
+   "source": "Interview",
+   "color": 4
+  },
+  {
+   "id": "cr-c6",
+   "text": "Operate quietly near study areas",
+   "weight": 5,
+   "rationale": "",
+   "stakeholders": [
+    "s4"
+   ],
+   "source": "Interview",
+   "color": 5
+  },
+  {
+   "id": "cr-c7",
+   "text": "Low cost per delivery",
+   "weight": 4,
+   "rationale": "",
+   "stakeholders": [
+    "s3"
+   ],
+   "source": "Inference",
+   "color": 6
+  },
+  {
+   "id": "cr-c8",
+   "text": "Easy to reload between trips",
+   "weight": 3,
+   "rationale": "",
+   "stakeholders": [
+    "s3"
+   ],
+   "source": "Observation",
+   "color": 7
+  },
+  {
+   "id": "cr-c9",
+   "text": "Operate in light rain",
+   "weight": 2,
+   "rationale": "",
+   "stakeholders": [
+    "s1",
+    "s3"
+   ],
+   "source": "Inference",
+   "color": 8
+  }
+ ],
+ "ers": [
+  {
+   "id": "er-e1",
+   "source": "",
+   "name": "Food temperature at handoff",
+   "unit": "°C",
+   "target": "60",
+   "direction": "target",
+   "dw": "D",
+   "subsystem": "Thermal",
+   "basis": "Benchmark",
+   "validation": "Thermocouple at pizza center at handoff, 5 delivery trials, pass at 60 °C or more",
+   "responsible": "Payload team",
+   "specText": "Deliver food at 60 °C or higher at handoff",
+   "rationale": "",
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "er-e2",
+   "source": "",
+   "name": "Delivery time, launch to handoff",
+   "unit": "min",
+   "target": "10",
+   "direction": "min",
+   "dw": "D",
+   "subsystem": "Flight",
+   "basis": "Calculation",
+   "validation": "Fly 10 timed trips over the planned library route and record launch-to-handoff minutes, pass at 10 min or less",
+   "responsible": "Flight team",
+   "specText": "Complete launch-to-handoff delivery within 10 min on the planned library route",
+   "rationale": "",
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "er-e3",
+   "source": "",
+   "name": "Cruise speed",
+   "unit": "m/s",
+   "target": "12",
+   "direction": "target",
+   "dw": "W",
+   "subsystem": "Flight",
+   "basis": "Calculation",
+   "validation": "GPS log over 3 flights of 500 m, pass at 11.5 to 12.5 m/s average",
+   "responsible": "Flight team",
+   "specText": "Cruise at 12 m/s in still air",
+   "rationale": "",
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "er-e4",
+   "source": "",
+   "name": "Landing position error",
+   "unit": "cm",
+   "target": "50",
+   "direction": "min",
+   "dw": "W",
+   "subsystem": "Navigation",
+   "basis": "Benchmark",
+   "validation": "Tape measure from spot center, 10 landings, pass at 50 cm or less",
+   "responsible": "Navigation team",
+   "specText": "Land within 50 cm of the marked pickup spot",
+   "rationale": "",
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "er-e5",
+   "source": "",
+   "name": "Payload tilt in flight",
+   "unit": "deg",
+   "target": "15",
+   "direction": "target",
+   "dw": "W",
+   "subsystem": "Payload",
+   "basis": "Test",
+   "validation": "",
+   "responsible": "",
+   "specText": "",
+   "rationale": "",
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "er-e6",
+   "source": "",
+   "name": "Noise at 10 m",
+   "unit": "dBA",
+   "target": "60",
+   "direction": "target",
+   "dw": "W",
+   "subsystem": "Acoustics",
+   "basis": "Benchmark",
+   "validation": "",
+   "responsible": "Flight team",
+   "specText": "",
+   "rationale": "",
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "er-e7",
+   "source": "",
+   "name": "Gross takeoff mass",
+   "unit": "kg",
+   "target": "4.5",
+   "direction": "min",
+   "dw": "D",
+   "subsystem": "Structure",
+   "basis": "Calculation",
+   "validation": "Weigh the airframe with battery and loaded insulated box, 3 weighings, pass at 4.5 kg or less",
+   "responsible": "Structures team",
+   "specText": "Take off at 4.5 kg or less with a full payload",
+   "rationale": "",
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "er-e8",
+   "source": "",
+   "name": "Payload descent speed",
+   "unit": "m/s",
+   "target": "5",
+   "direction": "min",
+   "dw": "D",
+   "subsystem": "Safety",
+   "basis": "Estimate",
+   "validation": "Drop-test a weighted dummy payload under the chosen parachute and measure descent speed with high-speed video, 10 drops, pass at 5 m/s or less",
+   "responsible": "Safety lead",
+   "specText": "Lower the payload at 5 m/s or less under the recovery system",
+   "rationale": "",
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "er-e9",
+   "source": "",
+   "name": "Cost per delivery",
+   "unit": "USD",
+   "target": "1.50",
+   "direction": "target",
+   "dw": "W",
+   "subsystem": "Operations",
+   "basis": "Estimate",
+   "validation": "",
+   "responsible": "",
+   "specText": "",
+   "rationale": "",
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "er-e10",
+   "source": "",
+   "name": "Reload time",
+   "unit": "s",
+   "target": "60",
+   "direction": "target",
+   "dw": "W",
+   "subsystem": "Payload",
+   "basis": "Estimate",
+   "validation": "",
+   "responsible": "Payload team",
+   "specText": "",
+   "rationale": "",
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "er-e11",
+   "source": "",
+   "name": "Water resistance",
+   "unit": "rating",
+   "target": "IPX4",
+   "direction": "target",
+   "dw": "W",
+   "subsystem": "Structure",
+   "basis": "Benchmark",
+   "validation": "",
+   "responsible": "",
+   "specText": "",
+   "rationale": "",
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "er-e12",
+   "source": "",
+   "name": "Flight time per charge",
+   "unit": "min",
+   "target": "25",
+   "direction": "target",
+   "dw": "W",
+   "subsystem": "Flight",
+   "basis": "Calculation",
+   "validation": "",
+   "responsible": "",
+   "specText": "",
+   "rationale": "",
+   "updated": "2026-11-28"
+  }
+ ],
+ "rel": {
+  "cr-c1|er-e8": 9,
+  "cr-c1|er-e7": 9,
+  "cr-c1|er-e4": 3,
+  "cr-c1|er-e3": 3,
+  "cr-c2|er-e1": 9,
+  "cr-c2|er-e2": 9,
+  "cr-c2|er-e3": 3,
+  "cr-c3|er-e2": 9,
+  "cr-c3|er-e3": 9,
+  "cr-c3|er-e10": 3,
+  "cr-c3|er-e12": 1,
+  "cr-c4|er-e4": 9,
+  "cr-c5|er-e5": 9,
+  "cr-c5|er-e4": 3,
+  "cr-c5|er-e3": 1,
+  "cr-c6|er-e6": 9,
+  "cr-c6|er-e7": 3,
+  "cr-c7|er-e9": 9,
+  "cr-c7|er-e7": 3,
+  "cr-c7|er-e12": 3,
+  "cr-c8|er-e10": 9,
+  "cr-c9|er-e11": 9,
+  "cr-c9|er-e7": 1
+ },
+ "roof": {
+  "er-e2|er-e3": "-",
+  "er-e3|er-e6": "+",
+  "er-e12|er-e7": "-",
+  "er-e7|er-e8": "-",
+  "er-e2|er-e4": "-",
+  "er-e1|er-e7": "+",
+  "er-e3|er-e5": "+",
+  "er-e12|er-e3": "-"
+ },
+ "snapshots": [
+  {
+   "id": "sn-draft",
+   "label": "First draft, before weight review",
+   "time": "2026-11-20T20:00:00Z",
+   "data": {
+    "schema": "me2110-design",
+    "version": 1,
+    "meta": {
+     "title": "Finals pizza delivery drone (sample)",
+     "team": "Sample",
+     "section": "Demo",
+     "furthest": 8,
+     "updated": "2026-11-28T03:00:00Z"
+    },
+    "problem": {
+     "statement": "Students studying for finals in campus libraries and study rooms need a way to get hot food without leaving their study spot, because walking to a restaurant or waiting for a ground courier costs them 30 to 45 minutes of study time."
+    },
+    "strategy": {
+     "statement": ""
+    },
+    "stakeholders": [
+     {
+      "id": "s1",
+      "name": "Students studying for finals",
+      "cares": "Hot food fast without leaving their study spot",
+      "influence": 3,
+      "importance": 4
+     },
+     {
+      "id": "s2",
+      "name": "Campus safety office",
+      "cares": "No injuries or property damage over walkways and quads",
+      "influence": 4,
+      "importance": 3
+     },
+     {
+      "id": "s3",
+      "name": "Pizza vendor",
+      "cares": "Low cost per delivery and quick turnaround during the evening rush",
+      "influence": 3,
+      "importance": 2
+     },
+     {
+      "id": "s4",
+      "name": "Library staff",
+      "cares": "Quiet operation and no crowds at entrances",
+      "influence": 1,
+      "importance": 2
+     }
+    ],
+    "crs": [
+     {
+      "id": "cr-c1",
+      "text": "Operate safely over people",
+      "weight": 9,
+      "rationale": "",
+      "stakeholders": [
+       "s2"
+      ],
+      "source": "Safety or regulation",
+      "color": 0
+     },
+     {
+      "id": "cr-c2",
+      "text": "Keep food hot",
+      "weight": 9,
+      "rationale": "",
+      "stakeholders": [
+       "s1"
+      ],
+      "source": "Interview",
+      "color": 1
+     },
+     {
+      "id": "cr-c3",
+      "text": "Deliver quickly",
+      "weight": 9,
+      "rationale": "",
+      "stakeholders": [
+       "s1",
+       "s3"
+      ],
+      "source": "Survey",
+      "color": 2
+     },
+     {
+      "id": "cr-c4",
+      "text": "Deliver to the exact study spot",
+      "weight": 8,
+      "rationale": "",
+      "stakeholders": [
+       "s1"
+      ],
+      "source": "Observation",
+      "color": 3
+     },
+     {
+      "id": "cr-c5",
+      "text": "Keep pizza intact",
+      "weight": 8,
+      "rationale": "",
+      "stakeholders": [
+       "s1"
+      ],
+      "source": "Interview",
+      "color": 4
+     },
+     {
+      "id": "cr-c6",
+      "text": "Operate quietly near study areas",
+      "weight": 8,
+      "rationale": "",
+      "stakeholders": [
+       "s4"
+      ],
+      "source": "Interview",
+      "color": 5
+     },
+     {
+      "id": "cr-c7",
+      "text": "Low cost per delivery",
+      "weight": 7,
+      "rationale": "",
+      "stakeholders": [
+       "s3"
+      ],
+      "source": "Inference",
+      "color": 6
+     },
+     {
+      "id": "cr-c8",
+      "text": "Easy to reload between trips",
+      "weight": 7,
+      "rationale": "",
+      "stakeholders": [
+       "s3"
+      ],
+      "source": "Observation",
+      "color": 7
+     },
+     {
+      "id": "cr-c9",
+      "text": "Operate in light rain",
+      "weight": 5,
+      "rationale": "",
+      "stakeholders": [
+       "s1",
+       "s3"
+      ],
+      "source": "Inference",
+      "color": 8
+     }
+    ],
+    "ers": [
+     {
+      "id": "er-e1",
+      "name": "Food temperature at handoff",
+      "unit": "°C",
+      "target": "60",
+      "basis": "Benchmark",
+      "direction": "target",
+      "dw": "D",
+      "subsystem": "Thermal",
+      "source": "",
+      "mitigation": ""
+     },
+     {
+      "id": "er-e2",
+      "name": "Delivery time, launch to handoff",
+      "unit": "min",
+      "target": "10",
+      "basis": "Calculation",
+      "direction": "min",
+      "dw": "D",
+      "subsystem": "Flight",
+      "source": "",
+      "mitigation": ""
+     },
+     {
+      "id": "er-e3",
+      "name": "Max speed",
+      "unit": "m/s",
+      "target": "12",
+      "basis": "Calculation",
+      "direction": "max",
+      "dw": "W",
+      "subsystem": "Flight",
+      "source": "",
+      "mitigation": ""
+     },
+     {
+      "id": "er-e4",
+      "name": "Landing position error",
+      "unit": "cm",
+      "target": "50",
+      "basis": "Benchmark",
+      "direction": "min",
+      "dw": "W",
+      "subsystem": "Navigation",
+      "source": "",
+      "mitigation": ""
+     },
+     {
+      "id": "er-e5",
+      "name": "Payload tilt in flight",
+      "unit": "deg",
+      "target": "15",
+      "basis": "Test",
+      "direction": "target",
+      "dw": "W",
+      "subsystem": "Payload",
+      "source": "",
+      "mitigation": ""
+     },
+     {
+      "id": "er-e6",
+      "name": "Noise at 10 m",
+      "unit": "dBA",
+      "target": "60",
+      "basis": "Benchmark",
+      "direction": "target",
+      "dw": "W",
+      "subsystem": "Acoustics",
+      "source": "",
+      "mitigation": ""
+     },
+     {
+      "id": "er-e7",
+      "name": "Gross takeoff mass",
+      "unit": "kg",
+      "target": "4.5",
+      "basis": "Calculation",
+      "direction": "min",
+      "dw": "D",
+      "subsystem": "Structure",
+      "source": "",
+      "mitigation": ""
+     },
+     {
+      "id": "er-e9",
+      "name": "Cost per delivery",
+      "unit": "USD",
+      "target": "1.50",
+      "basis": "Estimate",
+      "direction": "target",
+      "dw": "W",
+      "subsystem": "Operations",
+      "source": "",
+      "mitigation": ""
+     },
+     {
+      "id": "er-e10",
+      "name": "Reload time",
+      "unit": "s",
+      "target": "60",
+      "basis": "Estimate",
+      "direction": "target",
+      "dw": "W",
+      "subsystem": "Payload",
+      "source": "",
+      "mitigation": ""
+     },
+     {
+      "id": "er-e12",
+      "name": "Flight time per charge",
+      "unit": "min",
+      "target": "25",
+      "basis": "Calculation",
+      "direction": "target",
+      "dw": "W",
+      "subsystem": "Flight",
+      "source": "",
+      "mitigation": ""
+     }
+    ],
+    "rel": {
+     "cr-c1|er-e7": 9,
+     "cr-c1|er-e4": 3,
+     "cr-c1|er-e3": 1,
+     "cr-c2|er-e1": 9,
+     "cr-c2|er-e2": 9,
+     "cr-c2|er-e3": 3,
+     "cr-c3|er-e2": 9,
+     "cr-c3|er-e3": 9,
+     "cr-c3|er-e10": 3,
+     "cr-c3|er-e12": 1,
+     "cr-c4|er-e4": 9,
+     "cr-c5|er-e5": 9,
+     "cr-c5|er-e4": 3,
+     "cr-c5|er-e3": 1,
+     "cr-c6|er-e6": 9,
+     "cr-c6|er-e7": 3,
+     "cr-c7|er-e9": 9,
+     "cr-c7|er-e7": 3,
+     "cr-c7|er-e12": 3,
+     "cr-c8|er-e10": 9,
+     "cr-c9|er-e7": 1
+    },
+    "roof": {
+     "er-e2|er-e3": "-",
+     "er-e3|er-e6": "+",
+     "er-e12|er-e7": "-",
+     "er-e2|er-e4": "-",
+     "er-e1|er-e7": "+",
+     "er-e3|er-e5": "+",
+     "er-e12|er-e3": "-"
+    },
+    "ext": {}
+   }
+  }
+ ],
+ "ext": {},
+ "spec": {
+  "hide": {},
+  "format": "me2110",
+  "issued": "2026-12-02",
+  "forName": "",
+  "groups": [],
+  "rows": [
+   {
+    "id": "sx1",
+    "group": "Regulations",
+    "text": "Fly no higher than 120 m above ground level",
+    "dw": "D",
+    "responsible": "Flight team",
+    "source": "Standard or regulation",
+    "rationale": "FAA Part 107 altitude limit for small unmanned aircraft.",
+    "validation": "Flight log altitude over 10 delivery trips, pass at 120 m or less",
+    "updated": "2026-11-28",
+    "cr": ""
+   },
+   {
+    "id": "sx2",
+    "group": "Regulations",
+    "text": "Weigh less than 25 kg at takeoff",
+    "dw": "D",
+    "responsible": "Structures team",
+    "source": "Standard or regulation",
+    "rationale": "FAA Part 107 small unmanned aircraft mass limit.",
+    "validation": "Covered by the gross takeoff mass test",
+    "updated": "2026-11-28",
+    "cr": ""
+   },
+   {
+    "id": "sx3",
+    "group": "Safety",
+    "text": "Stop all rotors within 2 s of a remote kill command",
+    "dw": "D",
+    "responsible": "Safety lead",
+    "source": "Sponsor",
+    "rationale": "Campus safety office condition for flying over walkways.",
+    "validation": "Stopwatch from kill command to rotor stop, 10 trials, pass at 2 s or less",
+    "updated": "2026-11-28",
+    "cr": ""
+   }
+  ]
+ }
+}

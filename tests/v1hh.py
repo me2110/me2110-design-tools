@@ -1,0 +1,35 @@
+from _paths import APP, AXE, OUT, LAUNCH
+import asyncio
+from playwright.async_api import async_playwright
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch(**LAUNCH);pg=await b.new_page(viewport={'width':1440,'height':950})
+    errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    await pg.goto(APP);await pg.evaluate("()=>localStorage.clear()");await pg.reload()
+    await pg.click('#bSample');await pg.wait_for_timeout(300)
+    if await pg.locator('#guide:not([hidden])').count(): await pg.click('[data-act=guideClose]');await pg.wait_for_timeout(200)
+    inp=pg.locator('.crin').nth(2)
+    await inp.click();await pg.wait_for_timeout(300)
+    print('panel:',await pg.evaluate("()=>document.getElementById('side').classList.contains('show')"),await pg.inner_text('#insp .ih'))
+    print('focus in crin:',await pg.evaluate("()=>document.activeElement.className"))
+    await pg.keyboard.press('End');await pg.keyboard.type(' now');await pg.wait_for_timeout(200)
+    print('typed value:',await inp.input_value(),'| panel field:',await pg.input_value('#i-crt'))
+    await pg.locator('.c-cr .tab').nth(4).click(force=True);await pg.wait_for_timeout(300)
+    print('cell click ->',await pg.inner_text('#insp .ih'))
+    hh=lambda:pg.evaluate("()=>Math.round(document.querySelector('.c-erh').getBoundingClientRect().height)")
+    print('header h',await hh())
+    h=await pg.locator('.hresize>span').bounding_box();x,y=h['x']+300,h['y']+6
+    await pg.mouse.move(x,y);await pg.mouse.down();await pg.mouse.move(x,y+80,steps=8);await pg.mouse.up();await pg.wait_for_timeout(200)
+    print('after mouse drag',await hh())
+    cdp=await pg.context.new_cdp_session(pg);h=await pg.locator('.hresize>span').bounding_box();x,y=h['x']+300,h['y']+6;sy=await pg.evaluate("()=>scrollY")
+    await cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+    for k in range(1,9):await cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':y-12*k}]})
+    await cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});await pg.wait_for_timeout(200)
+    print('after touch drag',await hh(),'scroll',await pg.evaluate("()=>scrollY")-sy)
+    await pg.focus('.hresize');await pg.keyboard.press('Shift+ArrowDown');await pg.wait_for_timeout(100);print('after key',await hh(),await pg.get_attribute('.hresize','aria-valuenow'))
+    await pg.reload();await pg.wait_for_timeout(300);print('persist',await hh())
+    await pg.screenshot(path=OUT+'/hh.png')
+    await pg.add_script_tag(path=AXE)
+    print('axe',await pg.evaluate("async()=>(await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa']})).violations.map(v=>[v.id,v.nodes.length])"))
+    print('ERR',errs);await b.close()
+asyncio.run(main())
