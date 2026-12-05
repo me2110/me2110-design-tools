@@ -582,6 +582,151 @@ table.bk{font-size:13.5px}
 :root[data-theme=dark] .picn.fl{background:#181B20;color:#E8ECF1;box-shadow:inset 0 0 0 2px #E8ECF1}
 :root[data-theme=dark] .picw{color:#F0C46A}
 :root[data-theme=dark] .pic [fill="#fff"]:not(text){fill:#181B20}
+/* FTCSS:BEGIN */
+
+/* ---------- Function Tree ---------- */
+#pFt{padding:28px max(3vw,16px) 96px}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);gap:24px;align-items:start}
+@media (max-width:980px){.ft{grid-template-columns:1fr}}
+.ft-main{min-width:0}
+.ft-tree{overflow-x:auto;padding:6px 2px 18px}
+.ft-empty{border:1px dashed var(--hair);border-radius:6px;padding:28px;text-align:center;max-width:560px}
+.ftt{min-width:min-content}
+.ftt-root{display:flex;justify-content:center;position:relative;padding-bottom:18px}
+.ftt-root::after{content:"";position:absolute;left:50%;bottom:0;height:18px;border-left:1.5px solid var(--ink)}
+.ftt-root .ftn{max-width:420px;min-width:240px;text-align:center;justify-content:center}
+.ftt-cols{list-style:none;margin:0;padding:0;display:flex;gap:12px;justify-content:center}
+.ftt-col{position:relative;padding-top:18px;min-width:150px;max-width:240px;flex:1 1 170px}
+.ftt-col::before{content:"";position:absolute;top:0;left:-6px;right:-6px;border-top:1.5px solid var(--ink)}
+.ftt-col:first-child::before{left:50%}.ftt-col:last-child::before{right:50%}.ftt-col:only-child::before{display:none}
+.ftt-col::after{content:"";position:absolute;top:0;left:50%;height:18px;border-left:1.5px solid var(--ink)}
+.ftt-col>.ftn{width:100%;font-weight:500}
+.ftl{list-style:none;margin:0;padding:0 0 0 10px}
+.ftl li{position:relative;padding:8px 0 0 12px}
+.ftl li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid var(--ctl)}
+.ftl li:last-child::before{bottom:auto;height:24px}
+.ftl li::after{content:"";position:absolute;left:0;top:24px;width:12px;border-top:1px solid var(--ctl)}
+.ftt-add{display:block;margin:8px 0 0 26px;background:none;border:0;color:var(--mute);font:inherit;font-size:12.5px;cursor:pointer;padding:4px 6px;border-radius:3px}
+.ftt-add:hover{color:var(--ink);background:var(--plane)}
+.ftt-addsub{display:flex;justify-content:center;margin-top:18px}
+.ftn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;font:inherit;font-size:13.5px;line-height:1.35;color:var(--ink);background:var(--bg);border:1px solid var(--hair);border-radius:4px;padding:8px 10px;cursor:pointer;position:relative}
+.ftn.lv0{border:1.6px solid var(--ink);font-size:15px;padding:10px 14px}
+.ftn.lv1{border-color:var(--ink)}
+.ftn:hover{background:var(--plane)}
+.ftn.sel{box-shadow:inset 0 0 0 2px var(--ink);background:light-dark(#EEF2F7,#20262E)}
+.ftn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ftn .ph{color:var(--mute);font-style:italic}
+.ftn-flag{position:absolute;top:4px;right:6px;font-size:12px}
+.ftn.f-crit .ftn-flag{color:var(--crit)}.ftn.f-warn .ftn-flag{color:light-dark(#8A5A00,#F0C46A)}
+.ftn-t{padding-right:14px}
+.ftn-m{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:11px;color:var(--mute)}
+.ftn-tags{display:inline-flex;align-items:center;gap:3px}
+.ftd{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:middle;margin-right:2px}
+.ftd.inh{opacity:.45}
+.fte,.ftn-dof,.ftq,.ftk{border:1px solid var(--hair);border-radius:3px;padding:0 5px;font-size:10.5px;line-height:1.5;color:var(--mute);white-space:nowrap}
+.ftq{font-style:italic}
+.ftk{border-color:currentColor;color:light-dark(#9E0048,#FF9CC8)}
+.ft-cov{margin-top:22px;border-top:1px solid var(--hair);padding-top:10px}
+.ft-cov summary{display:flex;align-items:baseline;gap:14px;cursor:pointer}
+.ft-cov summary h2{font-size:16px;margin:0}
+.ft-covw{overflow-x:auto}
+.ft-covt{border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.ft-covt th,.ft-covt td{border:1px solid var(--line);padding:5px 8px;text-align:center;vertical-align:middle}
+.ft-covt thead th{font-weight:500;color:var(--mute);max-width:150px;font-size:12px}
+.ft-covt tbody th{text-align:left;font-weight:400;white-space:nowrap}
+.ft-covt tr.sep th{background:var(--plane);color:var(--mute);font-weight:500}
+.ft-covt td.gap{color:var(--crit);font-weight:500}
+.cv{display:inline-block;min-width:20px;border-radius:3px;background:light-dark(#E3EAF3,#2C3540);font-weight:500}
+.ft-side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;border-left:1px solid var(--hair);padding:0 2px 20px 20px}
+@media (max-width:980px){.ft-side{position:static;max-height:none;border-left:0;border-top:1px solid var(--hair);padding:16px 0 0}}
+.ftabs{display:flex;gap:2px;border-bottom:1px solid var(--hair);margin-bottom:12px;position:sticky;top:0;background:var(--bg);z-index:2}
+.ftab{font:inherit;font-size:13px;background:none;border:0;border-bottom:2px solid transparent;padding:8px 10px;color:var(--mute);cursor:pointer}
+.ftab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
+.ftab:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.ftab .cnt{font-size:11px;border:1px solid currentColor;border-radius:8px;padding:0 5px;margin-left:3px}
+.ft-pane .ihd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ft-pane .ih{font-size:17px;margin:4px 0}
+.ft-prev{font-size:17px;font-weight:500;margin:6px 0 10px;min-height:24px}
+.ft-prev .ph{color:var(--mute);font-weight:400}
+.ft-ed{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.ftf{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}
+.ftf.wide{grid-column:1/-1}
+.ftf i{font-style:normal}
+.ftf input,.ftf textarea{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--hair);border-radius:3px;padding:6px 8px}
+.ftf input:focus,.ftf textarea:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.ft-sug{margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}
+.chip,.tchip{font:inherit;font-size:12px;color:var(--ink);background:var(--bg);border:1px solid var(--hair);border-radius:14px;padding:3px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.chip:hover,.tchip:hover{background:var(--plane)}
+.chip.on,.tchip.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:500}
+.tchip.inh:not(.on){border-style:dashed}
+.chip.static{cursor:default}
+.chip:focus-visible,.tchip:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.dof6{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0}
+.dt{font:inherit;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;border:1px solid var(--hair);border-radius:4px;background:var(--bg);color:var(--mute);cursor:pointer}
+span.dt{cursor:default}
+.dt .dt-k{font-size:12.5px;color:var(--ink)}.dt .dt-s{font-size:11px}
+.dt.free{border-color:#C46A00;background:light-dark(#FFF3E3,#3A2A14);color:light-dark(#8A4A00,#FFC27A)}
+.dt.free .dt-s{font-weight:500}
+.dt:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.ft-dofsum{font-size:13px;margin:6px 0 10px}
+.ft-ill{border:1px solid var(--hair);border-radius:6px;padding:8px;margin:6px 0 8px;background:light-dark(#fff,#181B20)}
+.ft-view{height:250px;display:flex;align-items:center;justify-content:center;cursor:grab;border-radius:4px;background:light-dark(#FAFBFC,#1E2228)}
+.ft-view canvas{display:block;width:100%!important;height:100%!important}
+.ft-vbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-top:6px}
+.ft-vbar select{font:inherit;font-size:12.5px;margin-left:4px;color:var(--ink);background:var(--bg);border:1px solid var(--hair);border-radius:3px;padding:2px 4px}
+.ft-vbtn{display:inline-flex;gap:4px}
+.ft-flow{display:block;max-width:100%;height:auto;color:var(--ink);margin:4px 0}
+.fl-dot{fill:currentColor;animation:fl 1.8s linear infinite}
+@keyframes fl{from{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}to{transform:translateX(var(--dx));opacity:0}}
+@media (prefers-reduced-motion:reduce){.fl-dot{animation:none;opacity:.8}}
+.ft-fkey{display:flex;gap:14px;color:var(--mute)}
+.ft-fkey span{display:inline-flex;align-items:center;gap:5px;color:var(--ink)}
+.ft-fams{margin:8px 0 4px}
+.ft-lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-bottom:10px}
+.ft-lc{font:inherit;text-align:left;display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--hair);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+.ft-lc:hover{background:var(--plane)}
+.ft-lc.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.ft-lc:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.ft-lc img{width:100%;height:auto;aspect-ratio:120/85;object-fit:contain;background:light-dark(#FAFBFC,#1E2228);border-radius:3px}
+.ft-lc .ft-flow{width:100%}
+.ft-lt{display:flex;flex-direction:column;gap:2px}
+.ft-lt .small{color:var(--mute);font-size:11.5px;line-height:1.35}
+.ft-lt .ftn-dof{align-self:flex-start}
+.ft-libdet{border:1px solid var(--ink);border-radius:6px;padding:10px 12px;margin:10px 0 14px}
+.ft-struct{flex-wrap:wrap;gap:6px}
+.ft-out{white-space:pre-wrap;font:12.5px/1.5 Roboto,Arial,sans-serif;background:var(--plane);border:1px solid var(--line);border-radius:4px;padding:10px;max-height:340px;overflow:auto}
+.ft-guide{border:1px solid var(--ink);border-radius:6px;padding:12px 14px;margin:0 0 14px;background:var(--bg)}
+.ft-guide h2{font-size:16px;margin:4px 0 8px}
+.ft-guide p{font-size:13.5px}
+#pFt .gspot{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+#pFt .mut{color:var(--mute)}
+#pFt .small{color:var(--mute)}
+#pFt .ft-guide p,#pFt .ft-pane p.small b{color:var(--ink)}
+
+.ftn-ed{cursor:default;gap:6px;padding:8px 10px 10px}
+.ftn-ed .ftn-flag{top:4px;right:8px}
+.ul{display:flex;flex-direction:column;width:100%;gap:0}
+.ul input{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ctl);border-radius:0;padding:2px 0 1px;width:100%;min-width:0}
+.ul-verb input{font-weight:600}
+.ul input:focus{outline:none;border-bottom:2px solid var(--ink);background:light-dark(#F5F7FA,#1E2228)}
+.ul input::placeholder{color:light-dark(#8A94A1,#7E8896);font-weight:400}
+.ul span{font-size:10.5px;letter-spacing:.03em;color:var(--mute);margin-top:1px}
+.ftn-done{align-self:flex-end;font:inherit;font-size:12px;background:none;border:1px solid var(--hair);border-radius:3px;padding:2px 10px;color:var(--ink);cursor:pointer}
+.ftn-done:hover{background:var(--plane)}.ftn-done:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.ft-fig{border-top:1px solid var(--line);padding-top:4px;margin-top:6px}
+.ft-prv svg{max-width:100%;height:auto}
+
+.ft-cots{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:10px 0 4px;color:var(--ink)}
+.ft-cots input{margin-top:3px}
+.ftf select{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--hair);border-radius:3px;padding:5px 6px}
+.ft-plan{margin:4px 0 12px;padding-left:20px}
+.ft-plan li{margin:0 0 8px;font-size:13.5px}
+.ft-plan .small{display:block;margin-top:1px}
+.ft-planp h1{font-size:20px;margin:0 0 4px}
+.ftab{padding:8px 8px}
+
+/* FTCSS:END */
 </style>
 </head>
 <body>
@@ -601,7 +746,7 @@ table.bk{font-size:13.5px}
 <nav class="suite" aria-label="Design tools">
   <button data-act="tool" data-v="hoq" id="tl-hoq" aria-current="page">House of Quality</button>
   <button data-act="tool" data-v="spec" id="tl-spec">Specification Sheet</button>
-  <button aria-disabled="true" title="Coming later">Function Tree<small>later</small></button>
+  <button data-act="tool" data-v="ft" id="tl-ft">Function Tree</button>
   <button aria-disabled="true" title="Coming later">Morph Chart<small>later</small></button>
   <button aria-disabled="true" title="Coming later">Evaluation Matrices<small>later</small></button>
 </nav>
@@ -622,6 +767,7 @@ table.bk{font-size:13.5px}
   </div>
   <div id="pOther" role="tabpanel" hidden></div>
   <div id="pSpec" hidden></div>
+  <div id="pFt" hidden></div>
     <div class="side" id="side"><div class="dragbar" id="dragbar"><button class="grip" id="sideGrip" aria-label="Move panel" aria-describedby="gripHelp" title="Drag to move"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="5" cy="4" r="1.3"/><circle cx="11" cy="4" r="1.3"/><circle cx="5" cy="8" r="1.3"/><circle cx="11" cy="8" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="11" cy="12" r="1.3"/></g></svg></button><span id="gripHelp" class="sr">Drag to move the panel. Arrow keys also move it.</span></div><section id="guide" class="guide" role="dialog" aria-modal="false" aria-labelledby="gT" hidden></section><aside id="insp" class="insp" aria-label="Details"></aside></div>
 </main>
 <div id="ov" class="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="ovbox"><div class="ovhead"><b id="ovT"></b><span class="irow" id="ovB"></span><button class="ghost sm" data-act="closeOv">Close</button></div><div class="ovbody" id="ovS" tabindex="0" role="region" aria-label="Preview"></div></div></div>
@@ -652,7 +798,7 @@ const SOURCES=['Interview','Observation','Survey','Inference','Safety or regulat
 const RULES='Competition rules';
 
 const blank=()=>({schema:'me2110-design',version:1,meta:{title:'',team:'',section:'',furthest:1,updated:''},
- problem:{statement:''},strategy:{statement:''},stakeholders:[],crs:[],ers:[],rel:{},roof:{},snapshots:[],ext:{},spec:{format:'me2110',issued:'',forName:'',groups:[],rows:[],hide:{}}});
+ problem:{statement:''},strategy:{statement:''},stakeholders:[],crs:[],ers:[],rel:{},roof:{},snapshots:[],ext:{},spec:{format:'me2110',issued:'',forName:'',groups:[],rows:[],hide:{}},ft:{nodes:[]}});
 function normalize(d){
  const b=blank();
  if(!d||typeof d!=='object')return b;
@@ -664,6 +810,7 @@ function normalize(d){
  o.ers=o.ers.map(e=>({id:e.id||uid('er'),source:String(e.source||''),name:String(e.name||''),unit:String(e.unit||''),target:String(e.target||''),direction:e.direction||'',dw:e.dw||'W',subsystem:String(e.subsystem||''),basis:String(e.basis||''),validation:String(e.validation??e.mitigation??''),responsible:String(e.responsible||''),specText:String(e.specText||''),rationale:String(e.rationale||''),updated:String(e.updated||'')}));
  {const sp=(d.spec&&typeof d.spec==='object')?d.spec:{};o.spec={hide:(sp.hide&&typeof sp.hide==='object')?{rat:!!sp.hide.rat,val:!!sp.hide.val}:{},format:sp.format==='capstone'?'capstone':'me2110',issued:String(sp.issued||''),forName:String(sp.forName||''),groups:Array.isArray(sp.groups)?sp.groups.map(String):[],rows:(Array.isArray(sp.rows)?sp.rows:[]).map(r=>({id:r.id||uid('sx'),group:String(r.group||''),text:String(r.text||''),dw:r.dw==='W'?'W':'D',responsible:String(r.responsible||''),source:String(r.source||'Competition Rules'),rationale:String(r.rationale||''),validation:String(r.validation||''),updated:String(r.updated||''),cr:String(r.cr||'')}))}}
  o.strategy={statement:String(((d.strategy)||{}).statement||'')};
+ {const f=(d.ft&&Array.isArray(d.ft.nodes))?d.ft.nodes:[];const ids=new Set(f.map(n=>n&&n.id));o.ft={nodes:f.filter(n=>n&&n.id).map(n=>({id:String(n.id),parent:n.parent&&ids.has(n.parent)?String(n.parent):null,verb:String(n.verb||''),noun:String(n.noun||''),ctx:String(n.ctx||''),lib:String(n.lib||''),dof:Array.isArray(n.dof)?n.dof.filter(k=>['tx','ty','tz','rx','ry','rz'].includes(k)):null,dofSet:!!n.dofSet,tags:Array.isArray(n.tags)?n.tags.map(String):[],q:Array.isArray(n.q)?n.q.map(String):[],risk:['low','high'].includes(n.risk)?n.risk:'',cots:!!n.cots,deps:Array.isArray(n.deps)?n.deps.map(String).filter(x=>ids.has(x)&&x!==String(n.id)):[],note:String(n.note||'')}))};const roots=o.ft.nodes.filter(n=>!n.parent);roots.slice(1).forEach(n=>n.parent=roots[0].id)}
  o.stakeholders=o.stakeholders.map(s=>({id:s.id||uid('sh'),name:String(s.name||''),cares:String(s.cares||''),influence:lvl4(s.influence),importance:lvl4(s.importance??s.interest)}));
  return o;
 }
@@ -747,6 +894,7 @@ function lintER(e){
  if(m=e.name.match(RX.form))L.push({sev:'warn',msg:`Names a component (${m[0]}). Refer to the function, not the shape or material.`});
  if(RX.maxmin.test(e.name))L.push({sev:'note',msg:'Remove maximize or minimize from the name. Set direction in the roof step.'});
  if(m=e.name.match(RX.vague))L.push({sev:'warn',msg:`Vague term (${m[0]}). Use a measurable variable.`});
+ if(m=e.name.match(/\b(smooth(ness)?|quiet(ness)?|reliab(le|ility)|comfort(able)?|stab(le|ility)|durab(le|ility)|usab(le|ility)|ease of use|quality|performance|robust(ness)?|safety)\b/i))L.push({sev:'warn',msg:`"${m[0]}" is a quality, not a measurable variable. Measure the independent facets that predict it. For smooth motion, that might be vibration amplitude, speed variation, and peak jerk. Together they form a constellation.`});
  return L;
 }
 function prios(D){const p={};let tot=0;D.ers.forEach(e=>{let s=0;D.crs.forEach(c=>{s+=(c.weight||0)*relv(D,c,e)});p[e.id]=s;tot+=s});return{p,tot}}
@@ -819,7 +967,8 @@ function analyze(D){
    const strong=ers.filter(e=>relv(D,c,e)===9);
    if(RX.comp.test(c.text))add(7,'warn',q(c.text),`The design strategy prioritizes ${q(c.text)} (rank ${i+1}), a competition outcome. Points measure validation (whether the whole robot succeeds in competition), not subsystem performance.`,'Identify the functions that earn points and write engineering requirements that measure those functions.');
    if(!strong.length)add(7,'crit',q(c.text),`The design strategy prioritizes ${q(c.text)} (rank ${i+1} weight) but ${q(c.text)} is not tied to any strong engineering requirement.`,'Write an engineering requirement that measures this need directly.');
-   else if(strong.every(e=>!/\d/.test(e.target)||!e.unit.trim()))add(7,'crit',q(c.text),`The design strategy prioritizes ${q(c.text)} but ${q(c.text)} is not tied to any quantitative metric. Its strong engineering requirements have no numeric target with a unit.`,'Give those engineering requirements numbers and units.');
+   else if(D.ers.filter(e=>relv(D,c,e)>=3).length<2)add(5,'warn',q(c.text),`Rank ${i+1} weight, measured by only one engineering requirement. One number rarely predicts whether a need is met.`,'Build a constellation: add independent engineering requirements that each pass their own verification test and together predict validation.');
+   if(strong.length&&strong.every(e=>!/\d/.test(e.target)||!e.unit.trim()))add(7,'crit',q(c.text),`The design strategy prioritizes ${q(c.text)} but ${q(c.text)} is not tied to any quantitative metric. Its strong engineering requirements have no numeric target with a unit.`,'Give those engineering requirements numbers and units.');
   });
   if(tc[0]&&m>=4){const best=R.filter(r=>relv(D,tc[0],r.e)).map(r=>r.rank);if(best.length&&Math.min(...best)>Math.ceil(m/2))add(7,'warn',q(tc[0].text),`Carries the highest weight, but its best supporting engineering requirement ranks #${Math.min(...best)} of ${m}. Other columns are outscoring it.`,'Check whether many weak links are adding up in those columns.')}
   const r1=R[0];const links=D.crs.filter(c=>relv(D,c,r1.e)).length;
@@ -1451,7 +1600,7 @@ const GUIDE=[
   body:`<p>Decide how strongly each engineering requirement affects each customer requirement. Click a cell and pick ● 9 strong, ○ 3 moderate, or ▽ 1 weak. Leave it blank when there is no real link. On a keyboard, arrow keys move between cells and 9, 3, 1, or 0 sets a value directly.</p><p>Every customer requirement needs at least one strong relationship. If none exists, an engineering requirement that measures that need is missing. A full matrix is a weak matrix: keep only links the team can explain physically.</p><p class="hint">Report hint: this matrix is a logic map. It shows how each customer need connects to what gets measured, and it doubles as the prototyping plan.</p>`,
   stat:D=>{const z=D.crs.filter(c=>!D.ers.some(e=>relv(D,c,e)===9)).length;return D.crs.length&&D.ers.length?(z?`${z} customer requirement${z>1?'s':''} without a strong relationship.`:'Every customer requirement has a strong relationship.'):'Add customer and engineering requirements first.'}},
  {id:'rows',layer:5,stage:5,sel:'.c-m',title:'Review each row',
-  body:`<p>Work through the matrix one customer requirement at a time. Select <b>Highlight next row</b>, or click a customer requirement. The row and its linked columns light up, and its details open in this panel. Drag the panel by its handle to keep the row in view.</p><p>Read across the row. For each engineering requirement, ask: does changing this measurably change how well this need is met? Mark the cell only when the answer is yes and the team can explain the physics. Leave the rest blank.</p><p>Most cells in a good matrix stay empty. A row needs one strong relationship, not a mark in every column.</p><div class="gn" style="justify-content:flex-start;margin:0 0 8px"><button class="ghost sm" data-act="nextRow">Highlight next row</button></div>`,
+  body:`<p>Work through the matrix one customer requirement at a time. Select <b>Highlight next row</b>, or click a customer requirement. The row and its linked columns light up, and its details open in this panel. Drag the panel by its handle to keep the row in view.</p><p>Read across the row. For each engineering requirement, ask: does changing this measurably change how well this need is met? Mark the cell only when the answer is yes and the team can explain the physics. Leave the rest blank.</p><p>Most cells in a good matrix stay empty. A row needs one strong relationship, not a mark in every column.</p><p>For the heaviest rows, look for a <b>constellation</b>: two or more independent engineering requirements that each measure a different facet of the need. Each one passes or fails its own verification test. Together they predict validation, whether the customer's need is actually met. A quality such as "smooth" or "quiet" is never one number.</p><div class="gn" style="justify-content:flex-start;margin:0 0 8px"><button class="ghost sm" data-act="nextRow">Highlight next row</button></div>`,
   stat:D=>{if(!D.crs.length||!D.ers.length)return 'Add customer and engineering requirements first.';const z=D.crs.filter(c=>!D.ers.some(e=>relv(D,c,e)===9)).length,f=D.crs.filter(c=>D.ers.filter(e=>relv(D,c,e)).length>D.ers.length/2).length;return `${z?`${z} row${z>1?'s':''} without a strong relationship. `:'Every row has a strong relationship. '}${f?`${f} row${f>1?'s':''} marked in more than half the columns. Check each mark.`:'No overcrowded rows.'}`}},
  {id:'cols',layer:5,stage:5,sel:'.c-m',title:'Review each column',
   body:`<p>Now check the matrix from the other direction, one engineering requirement at a time. Select <b>Highlight next column</b>, or click an engineering requirement's heading. The column and its linked rows light up, and its details open in this panel.</p><p>Read down the column. For each marked cell, ask: if this target is met, does this customer need measurably improve? Downgrade or clear any mark the team cannot explain.</p><p>A column with no strong relationship may not measure anything the customer needs. A column marked in nearly every row is usually too broad or is a design decision. Split it into measurable design inputs.</p><div class="gn" style="justify-content:flex-start;margin:0 0 8px"><button class="ghost sm" data-act="nextCol">Highlight next column</button></div>`,
@@ -1463,10 +1612,11 @@ const GUIDE=[
   body:`<p>Each engineering requirement's weighted priority is the sum of weight × relationship down its column. The highest priorities set the design focus and the prototyping order.</p><p>The pattern of priorities and trade-offs is the team's design strategy. Open Insights to see the evidence, write the strategy in the team's own words, and find the technical risks.</p>`,
   stat:D=>{const R=rankedERs(D);return R.length&&R[0].pr?`Top priority: ${R[0].e.name} (${R[0].pr}).`:'Priorities appear once weights and relationships exist.'}}
 ];
+const CONST_MSG='Only one engineering requirement measures this need. One number rarely predicts whether a need is met. Build a constellation: independent engineering requirements that each pass their own verification test and together predict validation. Ask what else the customer would notice if this need were not met, and measure that too.';
 function crFlags(D,c){const L=[...lintCR(c,D)];
  if(!c.weight)L.push({sev:'warn',msg:'Weight not set. Rate how much this need matters, from 1 to 10.'});
  const i=topCRs(D).map(x=>x.id).indexOf(c.id);if(i>=0&&!c.rationale.trim())L.push({sev:'warn',msg:`Rank ${i+1} weight with no rationale. Record why this need earned its weight.`});
- if(D.ers.length){const v=D.ers.map(e=>relv(D,c,e));if(!v.some(Boolean))L.push({sev:'crit',msg:'Not addressed by any engineering requirement. Add one that measures this need.'});else if(!v.includes(9))L.push({sev:'warn',msg:'No strong relationship. An engineering requirement that directly measures this need is missing.'})}
+ if(D.ers.length){const v=D.ers.map(e=>relv(D,c,e));if(!v.some(Boolean))L.push({sev:'crit',msg:'Not addressed by any engineering requirement. Add one that measures this need.'});else if(!v.includes(9))L.push({sev:'warn',msg:'No strong relationship. An engineering requirement that directly measures this need is missing.'});else if(i>=0&&v.filter(x=>x>=3).length<2)L.push({sev:'warn',msg:CONST_MSG})}
  return L}
 function erFlags(D,e){const L=[...lintER(e)];
  if(D.crs.length){const v=D.crs.map(c=>relv(D,c,e));if(!v.some(Boolean))L.push({sev:'crit',msg:'Not linked. No customer requirement explains why it matters.'});else if(Math.max(...v)===1)L.push({sev:'note',msg:'Only weak relationships. Check whether it earns a place in the HoQ.'})}
@@ -1669,6 +1819,7 @@ function applyPick(v){const p=V.pick;if(!p)return;
 function renderInsp(){const el=$('#insp');if(!el)return;if(V.tool==='spec'){el.innerHTML=specInspH();el.classList.toggle('open',!!V.ssel);return}el.innerHTML=inspH();el.classList.toggle('open',!!V.sel)}
 function renderGuide(){
  const el=$('#guide');if(!el)return;
+ if(V.tool==='ft'){el.hidden=true;return}
  if(V.tool==='spec'){if(!V.sguide.on){el.hidden=true;specSpot();return}const g=SGUIDE[V.sguide.i];el.hidden=false;
   el.innerHTML=`<div class="gh"><span class="gk">Guided walkthrough · ${V.sguide.i+1} of ${SGUIDE.length}</span><button class="ghost sm" data-act="guideClose" aria-label="Close guide">Close</button></div><h2 id="gT" tabindex="-1">${esc(g.title)}</h2>${g.body}<p class="gs"><b>Now:</b> ${esc(g.stat(S))}</p><div class="gn"><button class="ghost sm" data-act="guidePrev" ${V.sguide.i?'':'disabled'}>Back</button>${V.sguide.i<SGUIDE.length-1?`<button class="pri sm" data-act="guideNext">Next: ${esc(SGUIDE[V.sguide.i+1].title)}</button>`:`<button class="pri sm" data-act="guideClose">Done</button>`}</div>`;specSpot();return}
  if(!V.guide.on||V.tab!=='house'){el.hidden=true;return}
@@ -1682,18 +1833,19 @@ function renderGuide(){
 }
 function renderTabs(){
  document.querySelectorAll('[role=tab]').forEach(t=>{const on=t.dataset.v===V.tab;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
- const sp=V.tool==='spec';
- ['hoq','spec'].forEach(k=>{const b=document.getElementById('tl-'+k);if(b){if(V.tool===k)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});
- const tl=document.querySelector('.tabs');if(tl)tl.hidden=sp;
- $('#pHouse').hidden=sp||V.tab!=='house';$('#pOther').hidden=sp||V.tab==='house';$('#pSpec').hidden=!sp;
- const G=sp?V.sguide:V.guide;$('#gBtn').textContent=G.on?'Guide on':(sp?'Guided walkthrough':'Guided build');$('#gBtn').setAttribute('aria-pressed',G.on);
+ const sp=V.tool==='spec',ft=V.tool==='ft';
+ ['hoq','spec','ft'].forEach(k=>{const b=document.getElementById('tl-'+k);if(b){if(V.tool===k)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});
+ const tl=document.querySelector('.tabs');if(tl)tl.hidden=sp||ft;
+ $('#pHouse').hidden=sp||ft||V.tab!=='house';$('#pOther').hidden=sp||ft||V.tab==='house';$('#pSpec').hidden=!sp;$('#pFt').hidden=!ft;
+ const G=ft?V.ft.guide:sp?V.sguide:V.guide;$('#gBtn').textContent=G.on?'Guide on':(sp||ft?'Guided walkthrough':'Guided build');$('#auditBtn').textContent=ft?'Checks':'Audit';$('#gBtn').setAttribute('aria-pressed',G.on);
 }
 function render(){
  const ae=document.activeElement,fs=sig(ae),prev=ae&&ae.getAttribute?{act:ae.getAttribute('data-act'),id:ae.getAttribute('data-id'),inPanel:!!(ae.closest&&ae.closest('#insp,#pOther'))}:null;
- document.title=V.tool==='spec'?'Specification Sheet: ME2110 Design Tools':`${V.tab==='house'?'HoQ':V.tab==='insights'?'Insights':'Figures and export'}: HoQ Builder`;
+ document.title=V.tool==='ft'?'Function Tree: ME2110 Design Tools':V.tool==='spec'?'Specification Sheet: ME2110 Design Tools':`${V.tab==='house'?'HoQ':V.tab==='insights'?'Insights':'Figures and export'}: HoQ Builder`;
  $('#projName').textContent=[S.meta.title,S.meta.team&&'Team '+S.meta.team].filter(Boolean).join(' · ');
  renderTabs();
- if(V.tool==='spec'){renderSpec();renderInsp();renderGuide()}
+ if(V.tool==='ft'){renderFt();renderGuide()}
+ else if(V.tool==='spec'){renderSpec();renderInsp();renderGuide()}
  else if(V.tab==='house'){renderHouse();renderInsp();renderGuide()}
  else{$('#pOther').innerHTML=V.tab==='insights'?P[7]():P[8]();renderGuide()}
  syncSide();
@@ -1744,6 +1896,7 @@ document.addEventListener('keydown',ev=>{
  if(!$('#ov').hidden){if(ev.key==='Escape'){act.closeOv();return}
   if(ev.key==='Tab'){const F=[...$('#ov').querySelectorAll('button,[href],input,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled);if(F.length){const a=F[0],z=F[F.length-1];if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus()}}}return}
  const t=ev.target;
+ if(ev.key==='Escape'&&V.tool==='ft'&&V.ft.guide.on&&t.closest&&t.closest('#ftGuide')){act.guideClose();return}
  if(ev.key==='Escape'&&(V.tool==='spec'?V.sguide.on:V.guide.on)&&$('#guide').contains(t)){act.guideClose();return}
  if(t.classList&&t.classList.contains('mc')){
   const r=+t.dataset.r,c=+t.dataset.c,m=S.crs.length,n=S.ers.length;let nr=r,nc=c;
@@ -1764,7 +1917,7 @@ const act={
  nextRow(){if(!S.crs.length)return;const i=V.sel&&V.sel.type==='cr'?S.crs.findIndex(x=>x.id===V.sel.id):-1;const c=S.crs[(i+1)%S.crs.length];V.sel={type:'cr',id:c.id};render();const r=document.querySelector(`.crin[data-k="cr:${c.id}:text"]`);if(r)r.scrollIntoView({block:'nearest',behavior:'smooth'})},
  selEr(b){V.sel={type:'er',id:b.dataset.id};const f=b.dataset.f;render();if(f){const el=$('#i-'+f);if(el)el.focus()}},
  selProject(){V.sel={type:'project'};render();V.focusTo='#insp .ih';render()},
- audit(){if(V.tool==='spec'){V.ssel='audit';V.focusTo='#insp .ih';render();return}V.sel={type:'audit'};V.focusTo='#insp .ih';render()},
+ audit(){if(V.tool==='ft'){V.ft.pane='checks';renderFt();const h=document.querySelector('#pFt .ft-pane .ih');if(h)h.focus();return}if(V.tool==='spec'){V.ssel='audit';V.focusTo='#insp .ih';render();return}V.sel={type:'audit'};V.focusTo='#insp .ih';render()},
  desel(){V.sel=null;V.pendingDel=null;render()},
  mcell(b){V.mcur=b.dataset.id;openMenu('rel',b.dataset.id)},
  mmPick(b){applyPick(b.dataset.v)},
@@ -1772,12 +1925,12 @@ const act={
  roofCyc(b){V.rcur=b.dataset.id;openMenu('roof',b.dataset.id)},
  addCr(){const c=newCR();S.crs.push(c);V.sel={type:'cr',id:c.id};V.focusTo=`#hq [data-k="cr:${c.id}:text"]`;persist();render()},
  addEr(){const e={id:uid('er'),source:'',name:'',unit:'',target:'',direction:'',dw:'W',subsystem:'',basis:'',validation:'',responsible:'',specText:'',rationale:'',updated:''};S.ers.push(e);V.sel={type:'er',id:e.id};V.focusTo='#i-name';persist();render()},
- guideStart(){if(V.tool==='spec'){V.sguide.on=true;V.sguide.seen=true;render();act.guideScroll();return}V.guide.on=true;V.guide.seen=true;V.tab='house';render();act.guideScroll()},
- guideToggle(){(V.tool==='spec'?V.sguide.on:V.guide.on)?act.guideClose():act.guideStart()},
- guideNext(){if(V.tool==='spec'){V.sguide.i=Math.min(SGUIDE.length-1,V.sguide.i+1);render();act.guideScroll();return}V.guide.i=Math.min(GUIDE.length-1,V.guide.i+1);V.ex=false;render();act.guideScroll()},
- guidePrev(){if(V.tool==='spec'){V.sguide.i=Math.max(0,V.sguide.i-1);render();act.guideScroll();return}V.guide.i=Math.max(0,V.guide.i-1);V.ex=false;render();act.guideScroll()},
- guideClose(){if(V.tool==='spec'){V.sguide.on=false;render();const b=$('#gBtn');if(b)b.focus();return}V.guide.on=false;V.ex=false;render();const b=$('#gBtn');if(b)b.focus()},
- guideScroll(){if(V.tool==='spec'){const t=document.querySelector('#pSpec .gspot');if(t)t.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const h=$('#gT');if(h)h.focus({preventScroll:true});return}const sp=$('#spot');if(sp&&!sp.hidden)sp.scrollIntoView({block:'center',inline:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const h=$('#gT');if(h)h.focus({preventScroll:true})},
+ guideStart(){if(V.tool==='ft'){V.ft.guide.on=true;V.ft.guide.seen=true;render();act.guideScroll();return}if(V.tool==='spec'){V.sguide.on=true;V.sguide.seen=true;render();act.guideScroll();return}V.guide.on=true;V.guide.seen=true;V.tab='house';render();act.guideScroll()},
+ guideToggle(){(V.tool==='ft'?V.ft.guide.on:V.tool==='spec'?V.sguide.on:V.guide.on)?act.guideClose():act.guideStart()},
+ guideNext(){if(V.tool==='ft'){V.ft.guide.i=Math.min(FGUIDE.length-1,V.ft.guide.i+1);render();act.guideScroll();return}if(V.tool==='spec'){V.sguide.i=Math.min(SGUIDE.length-1,V.sguide.i+1);render();act.guideScroll();return}V.guide.i=Math.min(GUIDE.length-1,V.guide.i+1);V.ex=false;render();act.guideScroll()},
+ guidePrev(){if(V.tool==='ft'){V.ft.guide.i=Math.max(0,V.ft.guide.i-1);render();act.guideScroll();return}if(V.tool==='spec'){V.sguide.i=Math.max(0,V.sguide.i-1);render();act.guideScroll();return}V.guide.i=Math.max(0,V.guide.i-1);V.ex=false;render();act.guideScroll()},
+ guideClose(){if(V.tool==='ft'){V.ft.guide.on=false;render();const b=$('#gBtn');if(b)b.focus();return}if(V.tool==='spec'){V.sguide.on=false;render();const b=$('#gBtn');if(b)b.focus();return}V.guide.on=false;V.ex=false;render();const b=$('#gBtn');if(b)b.focus()},
+ guideScroll(){if(V.tool==='ft'){const t=document.querySelector('#pFt .gspot');if(t)t.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const h=$('#gT');if(h)h.focus({preventScroll:true});return}if(V.tool==='spec'){const t=document.querySelector('#pSpec .gspot');if(t)t.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const h=$('#gT');if(h)h.focus({preventScroll:true});return}const sp=$('#spot');if(sp&&!sp.hidden)sp.scrollIntoView({block:'center',inline:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});const h=$('#gT');if(h)h.focus({preventScroll:true})},
  showMe(){V.ex=!V.ex;render();act.guideScroll()},
  shEdit(b){V.shEdit=V.shEdit===b.dataset.id?null:b.dataset.id;V.focusTo=V.shEdit?'#shName':`.shpick[data-id="${b.dataset.id}"]`;render()},
  shDone(){const id=V.shEdit;V.shEdit=null;V.focusTo=`.shpick[data-id="${id}"]`;render()},
@@ -1833,7 +1986,7 @@ addEventListener('scroll',()=>posMenu(),{passive:true});
 V.tab='house';V.sel=null;V.guide={on:!(S.crs.length||S.ers.length||S.problem.statement),i:0,seen:false};
 
 function sideEl(){return document.getElementById('side')}
-function syncSide(){const sd=sideEl();if(!sd)return;const show=V.tool==='spec'?(V.sguide.on||!!V.ssel):(V.tab==='house'&&(V.guide.on||!!V.sel));sd.classList.toggle('show',show);if(show)placeSide()}
+function syncSide(){const sd=sideEl();if(!sd)return;const show=V.tool==='ft'?false:V.tool==='spec'?(V.sguide.on||!!V.ssel):(V.tab==='house'&&(V.guide.on||!!V.sel));sd.classList.toggle('show',show);if(show)placeSide()}
 function placeSide(){const sd=sideEl();if(!sd||!sd.classList.contains('show'))return;const w=sd.offsetWidth;let p=V.sidePos;
  if(!p){try{const q=JSON.parse(localStorage.getItem('me2110-sidepos')||'null');if(q&&isFinite(q.x)&&isFinite(q.y))p=q}catch(e){}}
  if(!p)p={x:innerWidth-w-24,y:innerWidth<1000?Math.round(innerHeight*.45):132};
@@ -1982,7 +2135,7 @@ function specHTMLTable(D,print){const T=specTable(D),F=SPEC_FMT[D.spec.format];c
  return `<table style="border-collapse:collapse;width:100%;font-family:Roboto,Arial,sans-serif;color:#0E2236"><thead><tr><th colspan="${T.cols.length}" style="${th};font-size:10pt;background:#F5F6F8">Specification sheet · For: ${esc(D.spec.forName||D.meta.title||'')} · Issued: ${esc(fmtDate(D.spec.issued))}${D.spec.format==='capstone'?' · Page: 1':''}</th></tr><tr>${T.head.map(h=>`<th style="${th};background:#F5F6F8;font-weight:500">${esc(h)}</th>`).join('')}</tr></thead><tbody>${T.rows.map(r=>r.group?`<tr><td colspan="${T.cols.length}" style="${th};font-weight:500;background:#FAFBFC">${esc(r.group)}</td></tr>`:`<tr>${r.cells.map(c=>`<td style="${th}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
 function specCSVfile(D){const T=specTable(D);const out=[['Group',...T.head]];let g='';T.rows.forEach(r=>{if(r.group){g=r.group;return}out.push([g,...r.cells])});return out.map(r=>r.map(csvq).join(',')).join('\n')}
 Object.assign(act,{
- tool(b){const v=b.dataset.v;if(!['hoq','spec'].includes(v))return;V.tool=v;V.sel=null;V.ssel=null;render();window.scrollTo({top:0})},
+ tool(b){const v=b.dataset.v;if(!['hoq','spec','ft'].includes(v))return;V.tool=v;V.sel=null;V.ssel=null;render();window.scrollTo({top:0})},
  spFmt(b){S.spec.format=b.dataset.v;persist();render()},
  spCol(b){const c=b.dataset.v;S.spec.hide=S.spec.hide||{};S.spec.hide[c]=!S.spec.hide[c];V.focusTo=`[data-act=spCol][data-v="${c}"]`;persist();render()},
  spAddRow(b){const id=uid('sx');S.spec.rows.push({id,group:b.dataset.g||'',text:'',dw:'D',responsible:'',source:'Competition Rules',rationale:'',validation:'',updated:todayISO()});V.focusTo=`[data-k="sx:${id}:text"]`;persist();render()},
@@ -2018,6 +2171,540 @@ function setHH(v,save){V.hh=clamp(Math.round(v),HH_MIN,HH_MAX);const g=document.
  document.addEventListener('keydown',e=>{if(!e.target.classList||!e.target.classList.contains('hresize'))return;const d={ArrowUp:-1,ArrowDown:1}[e.key];if(d){e.preventDefault();setHH(hdrHH()+d*(e.shiftKey?40:10),true)}else if(e.key==='Home'){e.preventDefault();setHH(HH_MIN,true)}else if(e.key==='End'){e.preventDefault();setHH(HH_MAX,true)}});
  document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#hq .c-cr');if(!c||e.target.closest('input,button'))return;const inp=c.querySelector('.crin');if(inp)inp.focus()});
 })();
+/* FTJS:BEGIN */
+/* ---------- Function Tree: verb library (families follow the NIST functional basis, Hirtz et al. 2002) ---------- */
+const FT_FAM=[
+ {id:'guide',name:'Guide motion',desc:'Let a part move in a controlled way. These verbs define degrees of freedom.'},
+ {id:'transmit',name:'Transmit and convert motion',desc:'Carry motion from one place to another, or change its speed, direction, or type.'},
+ {id:'secure',name:'Connect and secure',desc:'Join parts, hold them in place, or remove motion.'},
+ {id:'energy',name:'Store and supply energy',desc:'Hold energy for later, give it back, or deliver it where it is needed.'},
+ {id:'control',name:'Control magnitude',desc:'Start, stop, limit, or adjust a flow of energy, material, or motion.'},
+ {id:'convert',name:'Convert energy',desc:'Change energy from one form to another.'},
+ {id:'material',name:'Move material',desc:'Bring material in, carry it, deliver it, or release it.'},
+ {id:'branch',name:'Separate and combine',desc:'Split, sort, gather, or mix material.'},
+ {id:'signal',name:'Sense and signal',desc:'Detect, measure, decide, and communicate information.'},
+ {id:'support',name:'Support and protect',desc:'Carry loads, keep things steady, and shield them from harm.'}
+];
+/* [label, verb, default noun, family, definition, mechanisms, dof ('' = none free, null = not a motion function), flow (in>out, E energy, M material, S signal), example nouns] */
+const FT_ROWS=[
+ ['Rotate','Rotate','load','guide','Turn about one fixed axis.','revolute,lever','rx',null,'arm, lid, door, flap, wheel'],
+ ['Pivot','Pivot','gate','guide','Turn about a point or pin, usually through part of a turn.','revolute,lever','rx',null,'lever, arm, gate, paddle'],
+ ['Swing','Swing','gate','guide','Turn back and forth about a pin.','revolute','rx',null,'arm, door, pendulum'],
+ ['Translate','Translate','carriage','guide','Move along a straight line without turning.','prismatic','tx',null,'carriage, plunger, platform, gate'],
+ ['Slide','Slide','platform','guide','Move along a guide or surface in one direction.','prismatic','tx',null,'drawer, platform, block, door'],
+ ['Guide','Guide','payload along one axis','guide','Constrain motion to a path.','prismatic,cylindrical','tx',null,'payload, ball, rod, cable'],
+ ['Rotate and slide','Allow','axial and rotational motion','guide','Let a shaft both slide along and turn about one axis.','cylindrical','tx,rx',null,'shaft, rod, plunger'],
+ ['Orient','Orient','view in any direction','guide','Point a part in any direction about a point.','spherical','rx,ry,rz',null,'sensor, nozzle, camera, mirror'],
+ ['Swivel','Swivel','mount','guide','Turn freely about a point.','spherical','rx,ry,rz',null,'mount, joint, head'],
+ ['Tilt','Tilt','platform','guide','Lean about one or two axes.','spherical,revolute','rx,rz',null,'platform, tray, panel'],
+ ['Position in a plane','Position','base on the floor','guide','Move across a flat surface and turn on it.','planar','tx,tz,ry',null,'base, puck, robot, tray'],
+ ['Roll','Roll','vehicle across ground','guide','Turn and travel together without slipping.','wheel','rz,tx',null,'vehicle, ball, cart, robot'],
+ ['Transmit rotation','Transmit','rotation','transmit','Carry turning motion from one part to another.','gear,belt,ujoint','ry',null,'rotation, torque, power'],
+ ['Change speed','Change','output speed','transmit','Make the output turn faster or slower than the input.','gear,belt','ry',null,'speed, rotation rate'],
+ ['Increase torque','Increase','output torque','transmit','Trade speed for turning force.','gear,lever','ry',null,'torque, force, grip'],
+ ['Reverse direction','Reverse','rotation direction','transmit','Make the output turn the opposite way.','gear','ry',null,'direction, rotation'],
+ ['Transmit rotation over a distance','Transmit','rotation to a remote shaft','transmit','Move turning motion between shafts that are far apart.','belt','rz',null,'rotation, drive'],
+ ['Transmit rotation at an angle','Transmit','rotation between angled shafts','transmit','Pass turning motion around a bend.','ujoint','rx',null,'rotation, drive'],
+ ['Convert rotation to translation','Convert','rotation to translation','transmit','Turn a rotation into straight-line motion.','screw,rack,crank,spool','rx,tx',null,'rotation, input motion'],
+ ['Advance','Advance','carriage','transmit','Push forward a set distance for each turn.','screw','rx,tx',null,'carriage, jaw, plunger'],
+ ['Convert rotation to reciprocation','Convert','rotation to back and forth motion','transmit','Turn constant rotation into motion that repeats back and forth.','crank,cam','rz,tx',null,'rotation, input motion'],
+ ['Time a motion','Time','follower motion','transmit','Set when and how far a part moves in each cycle.','cam','rz,ty',null,'release, motion, stroke'],
+ ['Amplify force','Amplify','input force','transmit','Trade distance for force.','lever,gear,screw','rz',null,'force, push, grip'],
+ ['Lift','Lift','payload','transmit','Raise a load against gravity.','spool,screw,lever','rx,ty',null,'payload, load, platform'],
+ ['Lower','Lower','payload to the ground','transmit','Let a load down in a controlled way.','spool,screw','rx,ty',null,'payload, platform, bucket'],
+ ['Pull','Pull','load','transmit','Draw a part or load toward the system.','spool','rx,ty',null,'cable, load, latch'],
+ ['Index','Index','tray one step','transmit','Move in fixed steps.','ratchet','rz',null,'wheel, tray, magazine'],
+ ['Prevent reverse motion','Prevent','reverse rotation','transmit','Allow motion in one direction only.','ratchet','rz',null,'rotation, back-drive'],
+ ['Fasten','Fasten','cover to base','secure','Join two parts so nothing moves between them.','fixed','',null,'bracket, panel, cover'],
+ ['Hold','Hold','payload','secure','Keep a part from moving until released.','fixed','',null,'payload, ball, door, part'],
+ ['Locate','Locate','part on base','secure','Put a part in a known position every time.','fixed','',null,'part, tool, sensor'],
+ ['Mount','Mount','payload to frame','secure','Attach a part to a frame.','fixed','',null,'sensor, motor, board'],
+ ['Join','Join','frame members','secure','Connect parts into one body.','fixed','',null,'frame, members, sections'],
+ ['Couple','Couple','input to output','secure','Connect two parts so they move together.','fixed','',null,'shaft, hub, arm'],
+ ['Release','Release','payload','secure','Let go of something that was held.',null,null,'M>M','payload, latch, ball'],
+ ['Store energy','Store','energy','energy','Hold energy for later use.','spring','ty','E>E','energy, elastic energy, charge'],
+ ['Return','Return','part to start position','energy','Bring a part back after it moves.','spring','ty',null,'arm, lever, plunger'],
+ ['Absorb','Absorb','impact','energy','Take in a shock so it does not pass through.','spring','ty','E>E','impact, shock, vibration'],
+ ['Supply','Supply','electrical energy','energy','Provide energy where the system needs it.',null,null,'E>E','electrical energy, power, air'],
+ ['Provide','Provide','power','energy','Make energy available to a subsystem.',null,null,'E>E','power, energy, pressure'],
+ ['Start','Start','motion','control','Begin a flow or motion.',null,null,'S>E','motion, sequence, flow'],
+ ['Stop','Stop','motion','control','End a flow or motion.','brake','rz','S>E','motion, rotation, flow'],
+ ['Slow','Slow','descent','control','Reduce speed in a controlled way.','brake','rz','E>E','descent, rotation, payload'],
+ ['Regulate','Regulate','speed','control','Keep a quantity within limits.',null,null,'S>E','speed, flow, temperature'],
+ ['Limit','Limit','travel','control','Keep motion or force from going past a set point.',null,null,'E>E','travel, force, angle'],
+ ['Actuate','Actuate','release','control','Make a mechanism move on command.',null,null,'S>E','mechanism, latch, arm'],
+ ['Steer','Steer','vehicle','control','Change the direction of travel.',null,null,'S>E','vehicle, robot, drone'],
+ ['Convert electrical to mechanical','Convert','electrical energy to rotation','convert','Turn electrical energy into motion.',null,null,'E>E','electrical energy, power'],
+ ['Generate','Generate','thrust','convert','Produce a force or energy flow.',null,null,'E>E','thrust, lift, heat, pressure'],
+ ['Propel','Propel','vehicle','convert','Push the system forward.',null,null,'E>E','vehicle, robot, projectile'],
+ ['Launch','Launch','projectile','convert','Give an object speed and send it on its way.',null,null,'E>M','projectile, ball, payload'],
+ ['Heat','Heat','food','convert','Raise temperature.',null,null,'E>E','food, air, surface'],
+ ['Cool','Cool','electronics','convert','Lower temperature.',null,null,'E>E','electronics, motor, contents'],
+ ['Dissipate','Dissipate','heat','convert','Get rid of unwanted energy.',null,null,'E>E','heat, energy, vibration'],
+ ['Import','Import','payload','material','Bring material into the system.',null,null,'M>M','payload, ball, water'],
+ ['Load','Load','payload','material','Put material into place for the next step.',null,null,'M>M','payload, ball, magazine'],
+ ['Transport','Transport','payload','material','Carry material from one place to another.','wheel','rz,tx','M>M','payload, people, food'],
+ ['Deliver','Deliver','payload to target','material','Bring material to its destination.',null,null,'M>M','payload, food, package'],
+ ['Export','Export','waste','material','Send material out of the system.',null,null,'M>M','waste, water, debris'],
+ ['Dispense','Dispense','one item at a time','material','Release material in measured amounts.',null,null,'M>M','item, liquid, ball'],
+ ['Feed','Feed','balls to the next step','material','Supply material to the next step at a steady rate.',null,null,'M>M','balls, parts, paper'],
+ ['Contain','Contain','payload','material','Keep material inside a boundary.',null,null,'M>M','payload, liquid, contents'],
+ ['Separate','Separate','items by size','branch','Divide material into parts.',null,null,'M>M','items, mixture, layers'],
+ ['Sort','Sort','balls by color','branch','Separate items by a property.',null,null,'M>M','balls, parts, items'],
+ ['Collect','Collect','debris','branch','Gather material in one place.',null,null,'M>M','debris, balls, water'],
+ ['Distribute','Distribute','load across frame','branch','Spread material or energy across an area.',null,null,'E>E','load, heat, fluid'],
+ ['Mix','Mix','ingredients','branch','Combine materials into one.',null,null,'M>M','ingredients, fluids'],
+ ['Sense','Sense','position','signal','Take in information about the system or its surroundings.',null,null,'E>S','position, obstacle, contact'],
+ ['Detect','Detect','obstacle','signal','Notice when something is present.',null,null,'E>S','obstacle, wall, line, payload'],
+ ['Measure','Measure','distance','signal','Find the size of a quantity.',null,null,'E>S','distance, speed, temperature'],
+ ['Decide','Decide','next action','signal','Choose what to do from the inputs.',null,null,'S>S','next action, path, timing'],
+ ['Indicate','Indicate','status','signal','Show information to a person.',null,null,'S>S','status, battery level, error'],
+ ['Communicate','Communicate','commands','signal','Send or receive information.',null,null,'S>S','commands, data, location'],
+ ['Track','Track','location','signal','Follow how something changes over time.',null,null,'S>S','location, heading, progress'],
+ ['Support','Support','payload','support','Carry a load.','fixed','',null,'payload, weight, frame'],
+ ['Stabilize','Stabilize','vehicle','support','Keep the system steady and upright.',null,null,'E>E','vehicle, platform, payload'],
+ ['Balance','Balance','load','support','Keep forces even so nothing tips.',null,null,'E>E','load, arm, platform'],
+ ['Protect','Protect','electronics','support','Keep something from harm.',null,null,'E>E','electronics, user, payload'],
+ ['Enclose','Enclose','mechanism','support','Surround a part with a boundary.',null,null,'M>M','mechanism, wiring, contents'],
+ ['Insulate','Insulate','food','support','Slow the flow of heat.',null,null,'E>E','food, contents, user']
+];
+const FT_LIB=FT_ROWS.map(([label,verb,noun,fam,def,mech,dof,flow,ex])=>({id:label.toLowerCase().replace(/[^a-z]+/g,'-'),label,verb,noun,fam,def,mech:mech?mech.split(','):[],dof:dof===null?null:(dof?dof.split(','):[]),flow,ex}));
+/* extra action verbs accepted as verbs (not illustrated) */
+const FT_VERBS_EXTRA='accept,adjust,aim,align,allow,apply,attach,carry,center,change,charge,clamp,clean,close,compress,connect,contact,control,count,cut,damp,deflect,deploy,detach,direct,drain,drive,drop,eject,emit,enable,engage,expand,extend,fill,filter,fire,fly,fold,grip,hover,illuminate,inflate,inform,insert,isolate,land,level,lock,lower,maintain,move,navigate,notify,open,orient,place,pour,power,press,pressurize,push,raise,read,receive,record,reduce,reject,remove,retain,retract,rotate,seal,secure,send,shield,shape,shift,shoot,signal,spin,spray,spread,squeeze,steady,stow,stretch,suspend,take,throw,tighten,transfer,trigger,turn,unfold,unlock,vent,warn,wind,withstand'.split(',');
+const FT_VAGUE_VERBS=['make','do','handle','manage','use','utilize','have','be','get','work','deal','perform','ensure','go','put'];
+const FT_FORM_EXTRA=['steel','aluminium','wood','plastic','pla','abs','foam','cardboard','velcro','zip tie','zip-tie','glue','tape','hot glue','propeller','propellers','rotor','quadcopter','raspberry pi','camera','ultrasonic','servos','motors','batteries','wheels','gears','springs','pcb','breadboard','microcontroller','solenoids','pneumatics','rubber','string','fishing line','magnets','velcro'];
+
+/* ---------- Function Tree: animated mechanism viewer (Three.js r128, loaded on demand) ---------- */
+const FTM=(()=>{
+const C={frame:0x4E77A3,frameD:0x3B5E86,cu:0xB4704F,cuD:0x8E5239,steel:0xA3ABB5,green:0x7FA070,arrow:0xF08A00,edge:0x1B2633,ground:0xC9D1DA};
+let T=null;
+function g(){return T}
+function mat(c){return new T.MeshLambertMaterial({color:c,flatShading:true})}
+function edged(geo,c,thr){const m=new T.Mesh(geo,mat(c));const e=new T.LineSegments(new T.EdgesGeometry(geo,thr||28),new T.LineBasicMaterial({color:C.edge}));m.add(e);return m}
+function box(w,h,d,c,x=0,y=0,z=0){const m=edged(new T.BoxGeometry(w,h,d),c);m.position.set(x,y,z);return m}
+function cyl(r,h,c,axis='y',seg=28,x=0,y=0,z=0,r2){const m=edged(new T.CylinderGeometry(r2??r,r,h,seg),c,40);if(axis==='x')m.rotation.z=Math.PI/2;if(axis==='z')m.rotation.x=Math.PI/2;m.position.set(x,y,z);return m}
+function grp(...k){const G=new T.Group();k.forEach(o=>o&&G.add(o));return G}
+function gearGeo(n,r,th,depth=0.16){const s=new T.Shape(),N=n*4;for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,k=i%4,rr=(k===1||k===2)?r:r-depth;const x=Math.cos(a)*rr,y=Math.sin(a)*rr;i?s.lineTo(x,y):s.moveTo(x,y)}const h=new T.Path();h.absarc(0,0,r*0.18,0,Math.PI*2,true);s.holes.push(h);const geo=new T.ExtrudeGeometry(s,{depth:th,bevelEnabled:false,curveSegments:6});geo.translate(0,0,-th/2);return geo}
+function gear(n,r,th,c,axis='z'){const m=edged(gearGeo(n,r,th),c,35);if(axis==='y')m.rotation.x=-Math.PI/2;if(axis==='x')m.rotation.y=Math.PI/2;const G=new T.Group();G.add(m);return G}
+function ratchetGeo(n,r,th){const s=new T.Shape();for(let i=0;i<n;i++){const a0=i/n*Math.PI*2,a1=(i+1)/n*Math.PI*2;const p=(a,rr)=>[Math.cos(a)*rr,Math.sin(a)*rr];const A=p(a0,r*0.78),B=p(a1,r);i?s.lineTo(...A):s.moveTo(...A);s.lineTo(...B);s.lineTo(...p(a1,r*0.78))}const geo=new T.ExtrudeGeometry(s,{depth:th,bevelEnabled:false});geo.translate(0,0,-th/2);return geo}
+/* arrows */
+const AM=()=>new T.MeshBasicMaterial({color:C.arrow,transparent:true,opacity:1});
+function head(p,dir,m,s=1){const h=new T.Mesh(new T.ConeGeometry(0.09*s,0.26*s,14),m);h.position.copy(p);h.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.clone().normalize());return h}
+function arrowLine(p0,p1,both=true){const m=AM(),G=new T.Group(),a=new T.Vector3(...p0),b=new T.Vector3(...p1),d=b.clone().sub(a).normalize();const L=a.distanceTo(b);
+ const t=new T.Mesh(new T.CylinderGeometry(0.03,0.03,L-0.4,8),m);t.position.copy(a.clone().add(b).multiplyScalar(.5));t.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);G.add(t);
+ G.add(head(b.clone().sub(d.clone().multiplyScalar(.13)),d,m));if(both)G.add(head(a.clone().add(d.clone().multiplyScalar(.13)),d.clone().negate(),m));G.userData.m=m;return G}
+function arrowArc(c,axis,r,a0=0.3,a1=5.4,both=false){const m=AM(),G=new T.Group(),inner=new T.Group();
+ const t=new T.Mesh(new T.TorusGeometry(r,0.03,8,48,a1-a0),m);t.rotation.z=a0;inner.add(t);
+ const P=a=>new T.Vector3(Math.cos(a)*r,Math.sin(a)*r,0),Tg=a=>new T.Vector3(-Math.sin(a),Math.cos(a),0);
+ inner.add(head(P(a1),Tg(a1),m));if(both)inner.add(head(P(a0),Tg(a0).negate(),m));
+ inner.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),new T.Vector3(...axis).normalize());G.add(inner);G.position.set(...c);G.userData.m=m;return G}
+/* motion helpers */
+const S=(t,f=1,ph=0)=>Math.sin(t*f*Math.PI*2/4+ph);
+/* each mechanism: build() returns {root, parts, dof:[{k,label,arrow}], step(t,on)}; coupled DOF share one key */
+const M={};
+M.fixed={name:'Fixed joint',dof:0,note:'Removes all six. Nothing moves between the parts.',build(){const root=grp(box(3,.3,2,C.frame,0,-.15,0));const br=grp(box(.25,1.4,1.6,C.cu,-.7,.7,0),box(1.6,.22,1.6,C.cu,.05,.11,0));root.add(br);[[.35,-.4],[.35,.4]].forEach(([x,z])=>root.add(cyl(.17,.3,C.steel,'y',20,x,.35,z)));return{root,dof:[],step(){}}}};
+M.revolute={name:'Revolute joint (pin)',dof:1,build(){const root=grp(box(2.6,.3,1.8,C.frame,0,-.15,0),box(.4,1.6,1.4,C.frame,-.8,.8,0),cyl(.08,1.1,C.steel,'x',16,-.15,1.15,0));const L=new T.Group();L.position.set(.05,1.15,0);L.add(box(.2,.44,1.9,C.cu,0,0,.75),cyl(.22,.2,C.cu,'x',24,0,0,0),cyl(.22,.2,C.cu,'x',24,0,0,1.7));root.add(L);const a=arrowArc([.35,1.15,0],[1,0,0],1.05,.4,2.9,true);root.add(a);
+ return{root,dof:[{k:'rx',label:'Turn X',arrow:a}],step(t,on){L.rotation.x=on.rx?-.6+S(t,1)*.9:-.6}}}};
+M.prismatic={name:'Prismatic joint (slider)',dof:1,build(){const root=grp(box(4,.3,1.6,C.frame,0,-.15,0),box(4,.5,.25,C.frame,0,.25,-.68),box(4,.5,.25,C.frame,0,.25,.68));const b=box(.9,.55,1,C.cu,0,.28,0);root.add(b);const a=arrowLine([-1.6,1.05,0],[1.6,1.05,0]);root.add(a);return{root,dof:[{k:'tx',label:'Slide X',arrow:a}],step(t,on){b.position.x=on.tx?S(t)*1.3:0}}}};
+M.cylindrical={name:'Cylindrical joint',dof:2,build(){const root=grp(box(1.6,.3,1.4,C.frame,0,-.15,0),box(1.2,.5,1,C.frame,0,.25,0),cyl(.6,1.1,C.frame,'x',32,0,.9,0));const sh=new T.Group();sh.add(cyl(.28,3.4,C.cu,'x',24,0,0,0),box(.1,.3,.08,C.cuD,1.6,.2,0));sh.position.set(0,.9,0);root.add(sh);const a1=arrowLine([-1.5,1.9,0],[1.5,1.9,0]);const a2=arrowArc([1.9,.9,0],[1,0,0],.48,.3,5.6,true);root.add(a1,a2);
+ return{root,dof:[{k:'tx',label:'Slide X',arrow:a1},{k:'rx',label:'Turn X',arrow:a2}],step(t,on){sh.position.x=on.tx?S(t,.8)*.7:0;sh.rotation.x=on.rx?t*1.6:0}}}};
+M.screw={name:'Screw joint (helical)',dof:1,coupled:true,note:'Turn and slide are linked: one turn advances one lead. That is one DOF.',build(){const root=grp(box(.9,1.8,1.6,C.frame,-1.9,.9,0));const rod=grp(cyl(.24,3.4,C.steel,'x',24,0,0,0));for(let i=0;i<9;i++){const r=new T.Mesh(new T.TorusGeometry(.25,.045,6,24),mat(C.steel));r.rotation.y=Math.PI/2;r.position.x=-1.2+i*.22;rod.add(r)}rod.position.set(-.1,.9,0);root.add(rod);const nut=grp(cyl(.5,.42,C.cu,'x',6,0,0,0));nut.position.set(0,.9,0);root.add(nut);const a1=arrowLine([-.9,1.85,0],[1.1,1.85,0]);const a2=arrowArc([0,.9,0],[1,0,0],.7,.3,5.3);root.add(a1,a2);
+ return{root,dof:[{k:'rx',label:'Turn X',arrow:a2,with:'tx'},{k:'tx',label:'Slide X',arrow:a1,coupled:'rx'}],step(t,on){const u=on.rx?S(t,.6):0;nut.rotation.x=u*7;nut.position.x=u*.8}}}};
+M.spherical={name:'Spherical joint (ball)',dof:3,build(){const root=grp(box(2,.25,2,C.frame,0,-.12,0),cyl(.75,.6,C.frame,'y',32,0,.3,0));const ball=new T.Group();ball.add(edged(new T.SphereGeometry(.55,20,14),C.cu,50),cyl(.16,1.4,C.cu,'y',18,0,.9,0));ball.position.set(0,.65,0);root.add(ball);
+ const ax=arrowArc([0,1.4,0],[1,0,0],.95,.5,2.6),ay=arrowArc([0,1.1,0],[0,1,0],1.05,.3,5.6),az=arrowArc([0,1.4,0],[0,0,1],.95,.5,2.6);root.add(ax,ay,az);
+ return{root,dof:[{k:'rx',label:'Turn X',arrow:ax},{k:'ry',label:'Turn Y',arrow:ay},{k:'rz',label:'Turn Z',arrow:az}],step(t,on){ball.rotation.set(on.rx?S(t,.9)*.45:0,on.ry?t*1.2:0,on.rz?S(t,1.3,1)*.45:0)}}}};
+M.planar={name:'Planar joint',dof:3,build(){const root=grp(box(3.4,.25,2.6,C.frame,0,-.12,0));const p=grp(box(.9,.35,.7,C.cu,0,0,0),box(.15,.1,.5,C.cuD,.3,.22,0));p.position.y=.18;root.add(p);const a1=arrowLine([-1.4,.95,0],[1.4,.95,0]),a2=arrowLine([0,.95,-1.1],[0,.95,1.1]),a3=arrowArc([0,.18,0],[0,1,0],.85,.4,5.5);root.add(a1,a2,a3);
+ return{root,dof:[{k:'tx',label:'Slide X',arrow:a1},{k:'tz',label:'Slide Z',arrow:a2},{k:'ry',label:'Turn Y',arrow:a3}],step(t,on){p.position.x=on.tx?S(t,.7)*1:0;p.position.z=on.tz?S(t,.5,1)*.7:0;p.rotation.y=on.ry?S(t,.4)*1.6:0}}}};
+M.gear={name:'Gear pair',dof:1,coupled:true,note:'Turning one gear sets the other. The ratio of teeth sets speed and torque, and the direction reverses.',build(){const root=grp(box(3.6,.25,2.4,C.frame,0,-.12,0));const g1=gear(16,.85,.3,C.cu,'y'),g2=gear(10,.55,.3,C.green,'y');g1.position.set(-.55,.2,0);g2.position.set(.82,.2,0);g2.rotation.y=Math.PI/10;root.add(g1,g2);const a1=arrowArc([-.55,.5,0],[0,1,0],1.05,.6,2.6),a2=arrowArc([.82,.5,0],[0,1,0],.75,3.6,5.6);root.add(a1,a2);
+ return{root,dof:[{k:'ry',label:'Turn Y',arrow:a1,with:'out'}],extra:[a2],step(t,on){const a=on.ry?t*.8:0;g1.rotation.y=a;g2.rotation.y=-a*16/10+Math.PI/10}}}};
+M.rack={name:'Rack and pinion',dof:1,coupled:true,note:'Pinion rotation and rack travel are linked.',build(){const root=grp(box(4,.25,1.6,C.frame,0,-.12,0));const rack=grp(box(3.6,.3,.5,C.steel,0,0,0));for(let i=0;i<16;i++)rack.add(box(.1,.14,.5,C.steel,-1.7+i*.226,.22,0));rack.position.y=.25;root.add(rack);const p=gear(12,.6,.4,C.cu,'z');p.position.set(0,1.13,0);root.add(p);const a1=arrowArc([0,1.13,.35],[0,0,1],.85,.3,2.8),a2=arrowLine([-1.6,.0,1],[1.6,.0,1]);root.add(a1,a2);
+ return{root,dof:[{k:'rz',label:'Turn Z',arrow:a1,with:'tx'},{k:'tx',label:'Slide X',arrow:a2,coupled:'rz'}],step(t,on){const u=on.rz?S(t,.5):0;p.rotation.z=-u*2;rack.position.x=u*1.2}}}};
+M.belt={name:'Belt and pulleys',dof:1,coupled:true,note:'Moves rotation across a distance. Pulley size sets the speed ratio.',build(){const root=grp(box(4,.25,1.4,C.frame,0,-.12,0),box(.25,1.6,.25,C.frame,-1.3,.8,-.4),box(.25,1.3,.25,C.frame,1.3,.65,-.4));const p1=grp(cyl(.65,.35,C.cu,'z',32),cyl(.08,.6,C.steel,'z',12)),p2=grp(cyl(.38,.35,C.green,'z',28),cyl(.08,.6,C.steel,'z',12));p1.position.set(-1.3,1.55,0);p2.position.set(1.3,1.25,0);root.add(p1,p2);
+ const pts=[];const A=new T.Vector2(-1.3,1.55),B=new T.Vector2(1.3,1.25);for(let i=0;i<=24;i++){const a=Math.PI/2+i/24*Math.PI;pts.push(new T.Vector3(A.x+Math.cos(a)*.67,A.y+Math.sin(a)*.67,0))}for(let i=0;i<=24;i++){const a=-Math.PI/2+i/24*Math.PI;pts.push(new T.Vector3(B.x+Math.cos(a)*.4,B.y+Math.sin(a)*.4,0))}pts.push(pts[0].clone());const belt=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,true),120,.045,6,true),mat(0x3A3F46));root.add(belt);
+ const marks=[p1,p2].map(p=>{const m=box(.08,.3,.38,C.cuD,0,0,0);m.position.set(0,.4*(p===p1?1.3:.7),0);p.add(m);return m});const a1=arrowArc([-1.3,1.55,.4],[0,0,1],.95,1,3);root.add(a1);
+ return{root,dof:[{k:'rz',label:'Turn Z',arrow:a1}],step(t,on){const a=on.rz?t*1.2:0;p1.rotation.z=a;p2.rotation.z=a*.65/.38}}}};
+M.ujoint={name:'Universal joint',dof:1,coupled:true,note:'Passes rotation between shafts that meet at an angle.',build(){const root=grp(box(4,.25,1.6,C.frame,0,-.12,0),box(.4,1.1,.6,C.frame,-1.5,.55,0));const s1=grp(cyl(.13,1.5,C.cu,'x',16,-.75,0,0),box(.12,.55,.12,C.cu,0,.22,0),box(.12,.55,.12,C.cu,0,-.22,0));s1.position.set(0,1.1,0);const cross=grp(cyl(.06,.5,C.steel,'y',10),cyl(.06,.5,C.steel,'z',10));const s2w=new T.Group();s2w.position.set(0,1.1,0);s2w.rotation.z=.4;const s2=grp(cyl(.13,1.5,C.green,'x',16,.75,0,0),box(.12,.12,.55,C.green,0,0,.22),box(.12,.12,.55,C.green,0,0,-.22));s2w.add(s2);cross.position.set(0,1.1,0);root.add(s1,s2w,cross);const a=arrowArc([-1.05,1.1,0],[1,0,0],.45,.3,5.4);root.add(a);
+ return{root,dof:[{k:'rx',label:'Turn X',arrow:a}],step(t,on){const th=on.rx?t*1.3:0;s1.rotation.x=th;s2.rotation.x=Math.atan2(Math.sin(th),Math.cos(th)*Math.cos(.4));cross.rotation.x=th}}}};
+M.cam={name:'Cam and follower',dof:1,coupled:true,note:'Cam shape sets when and how far the follower moves.',build(){const root=grp(box(2.2,3.4,.3,C.frame,0,1.1,-.3));const camG=new T.Group();camG.add(cyl(.75,.35,C.cu,'z',36,.28,0,0),cyl(.07,.6,C.steel,'z',10));camG.position.set(0,0,.3);root.add(camG);const fol=grp(cyl(.07,1.4,C.green,'y',12,0,.7,0),cyl(.18,.1,C.green,'y',18,0,0,0),box(.4,.3,.4,C.frame,0,1.1,0));fol.position.set(0,1.05,.3);root.add(box(.5,.25,.5,C.frame,0,2.25,.15));root.add(fol);const a=arrowArc([0,0,.65],[0,0,1],1.15,.8,2.8),a2=arrowLine([.6,1.4,.3],[.6,2.4,.3]);root.add(a,a2);
+ return{root,dof:[{k:'rz',label:'Turn Z',arrow:a,with:'ty'},{k:'ty',label:'Slide Y',arrow:a2,coupled:'rz'}],step(t,on){const th=on.rz?t*1.2:0;camG.rotation.z=th;fol.position.y=.8+.28*Math.sin(th)}}}};
+M.crank={name:'Slider-crank',dof:1,coupled:true,note:'Turns constant rotation into back and forth sliding.',build(){const root=grp(box(4.4,.25,1.4,C.frame,.4,-.12,0),box(2.4,.3,.2,C.frame,1.3,.28,-.45),box(2.4,.3,.2,C.frame,1.3,.28,.45));const crank=grp(cyl(.6,.2,C.cu,'z',32),cyl(.09,.5,C.steel,'z',10));crank.position.set(-1.2,.75,0);root.add(crank,box(.3,.75,.3,C.frame,-1.2,.37,-.3));const pin=cyl(.07,.4,C.steel,'z',10,.42,0,.15);crank.add(pin);const rod=box(1,.12,.1,C.steel,0,0,.25);root.add(rod);const sl=box(.6,.4,.6,0xE2B33C,0,.5,0);root.add(sl);const a=arrowArc([-1.2,.75,.3],[0,0,1],.85,.4,5.4),a2=arrowLine([.6,1.25,0],[2.2,1.25,0]);root.add(a,a2);
+ return{root,dof:[{k:'rz',label:'Turn Z',arrow:a,with:'tx'},{k:'tx',label:'Slide X',arrow:a2,coupled:'rz'}],step(t,on){const th=on.rz?t*1.3:0,r=.42,L=1.6;crank.rotation.z=th;const px=-1.2+r*Math.cos(th),py=.75+r*Math.sin(th);const sx=px+Math.sqrt(L*L-(py-.5)**2);sl.position.x=sx;rod.position.set((px+sx)/2,(py+.5)/2,.25);rod.scale.x=Math.hypot(sx-px,.5-py);rod.rotation.z=Math.atan2(.5-py,sx-px)}}}};
+M.lever={name:'Lever',dof:1,note:'A long side and a short side trade distance for force.',build(){const root=grp(box(4,.25,1.4,C.frame,0,-.12,0));const tri=new T.Shape();tri.moveTo(-.45,0);tri.lineTo(.45,0);tri.lineTo(0,.6);tri.lineTo(-.45,0);const tg=new T.ExtrudeGeometry(tri,{depth:.9,bevelEnabled:false});tg.translate(0,0,-.45);const fu=edged(tg,C.frame);fu.position.set(-.6,0,0);root.add(fu);const beam=new T.Group();beam.position.set(-.6,.67,0);beam.add(box(3.6,.14,.5,C.cu,.6,0,0),box(.4,.4,.45,C.green,-.95,.27,0));root.add(beam);const a=arrowArc([-.6,.67,0],[0,0,1],1.4,.15,.9,true);root.add(a);
+ return{root,dof:[{k:'rz',label:'Turn Z',arrow:a}],step(t,on){beam.rotation.z=on.rz?S(t,.8)*.2:0}}}};
+M.spring={name:'Spring',dof:1,note:'Stores energy as it deflects and gives it back.',build(){const root=grp(box(2,.25,2,C.frame,0,-.12,0),box(.3,2.6,.3,C.frame,-.7,1.3,-.7));const pts=[];for(let i=0;i<=240;i++){const u=i/240,a=u*Math.PI*2*7;pts.push(new T.Vector3(Math.cos(a)*.45,u,Math.sin(a)*.45))}const sp=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),400,.05,6),mat(C.steel));sp.scale.y=1.4;root.add(sp);const top=box(1.2,.3,1.2,C.cu,0,1.55,0);root.add(top);const a=arrowLine([.95,1,0],[.95,2.2,0]);root.add(a);
+ return{root,dof:[{k:'ty',label:'Slide Y',arrow:a}],step(t,on){const h=on.ty?1.4+S(t,1.1)*.45:1.4;sp.scale.y=h;top.position.y=h+.15}}}};
+M.ratchet={name:'Ratchet and pawl',dof:1,note:'Turns one way only. The pawl blocks the reverse.',build(){const root=grp(box(3,.25,1.6,C.frame,0,-.12,0),box(.3,1.3,.3,C.frame,0,.65,-.4));const w=new T.Group();w.add(edged(ratchetGeo(12,.85,.3),C.cu,35),cyl(.08,.6,C.steel,'z',10));w.position.set(0,1.3,0);root.add(w);const pawl=new T.Group();pawl.position.set(1.15,2.15,0);pawl.add(box(.9,.16,.25,C.green,-.4,0,0),cyl(.08,.4,C.steel,'z',10));pawl.rotation.z=-.62;root.add(pawl);const a=arrowArc([0,1.3,.3],[0,0,1],1.15,3.4,5.4);root.add(a);
+ return{root,dof:[{k:'rz',label:'Turn Z, one way',arrow:a}],step(t,on){if(!on.rz){w.rotation.z=0;pawl.rotation.z=-.62;return}const st=Math.PI*2/12,ph=(t*1.2)%1;const n=Math.floor(t*1.2);w.rotation.z=-(n+Math.min(1,ph*1.6))*st;pawl.rotation.z=-.62+Math.sin(Math.min(1,ph*1.6)*Math.PI)*.18}}}};
+M.wheel={name:'Rolling wheel',dof:1,coupled:true,note:'Rolling without slip links turning and travel.',build(){const root=grp(box(4.4,.2,1.6,C.ground,0,-.1,0));const w=grp(cyl(.6,.35,C.cu,'z',32),cyl(.2,.4,C.steel,'z',16),box(.08,.5,.37,C.cuD,0,.32,0));w.position.set(0,.6,0);root.add(w);const a=arrowArc([0,.6,.35],[0,0,1],.85,.4,2.6),a2=arrowLine([-1.6,1.65,0],[1.6,1.65,0]);root.add(a,a2);
+ return{root,dof:[{k:'rz',label:'Turn Z',arrow:a,with:'tx'},{k:'tx',label:'Slide X',arrow:a2,coupled:'rz'}],step(t,on){const x=on.rz?S(t,.4)*1.4:0;w.position.x=x;w.rotation.z=-x/.6}}}};
+M.spool={name:'Winch spool',dof:1,coupled:true,note:'Winding the cable lifts or pulls the load.',build(){const root=grp(box(2.6,.25,1.8,C.frame,0,-.12,0),box(.2,2.8,.3,C.frame,-1,1.4,0),box(.2,2.8,.3,C.frame,1,1.4,0));const d=grp(cyl(.4,1.7,C.cu,'x',28),cyl(.55,.1,C.cu,'x',28,-.8),cyl(.55,.1,C.cu,'x',28,.8),box(1.5,.08,.06,C.cuD,0,.41,0));d.position.set(0,2.6,0);root.add(d);const cab=cyl(.02,1,0x2E3440,'y',6);root.add(cab);const load=box(.6,.5,.6,C.green,0,1,.4);root.add(load);const a=arrowArc([1.25,2.6,0],[1,0,0],.6,.3,5.4),a2=arrowLine([.75,.7,.4],[.75,1.9,.4]);root.add(a,a2);
+ return{root,dof:[{k:'rx',label:'Turn X',arrow:a,with:'ty'},{k:'ty',label:'Slide Y',arrow:a2,coupled:'rx'}],step(t,on){const u=on.rx?S(t,.5):0;d.rotation.x=-u*2;const y=1.15+u*.75;load.position.y=y-.25;cab.position.set(0,(y+2.6)/2,.4);cab.scale.y=2.6-y}}}};
+M.brake={name:'Brake',dof:1,note:'Resists motion and turns it into heat.',build(){const root=grp(box(2.6,.25,1.6,C.frame,0,-.12,0),box(.4,1.2,.4,C.frame,0,.6,-.45));const d=grp(cyl(.95,.14,C.steel,'z',36),cyl(.3,.3,C.cu,'z',20),box(.08,.5,.16,0x6B737D,0,.6,0));d.position.set(0,1.3,0);root.add(d);const cal=grp(box(.5,.55,.18,C.cu,0,0,.17),box(.5,.55,.18,C.cu,0,0,-.17),box(.5,.2,.52,C.cu,0,.3,0));cal.position.set(.62,1.95,0);cal.rotation.z=-.6;root.add(cal);const a=arrowArc([0,1.3,.2],[0,0,1],1.2,3.2,5);root.add(a);
+ return{root,dof:[{k:'rz',label:'Turn Z, resisted',arrow:a}],v:0,step(t,on){if(!on.rz){return}const ph=(t*.25)%1;const w=ph<.5?1:Math.max(0,1-(ph-.5)*3);d.rotation.z-=w*.12}}}};
+const LIST=Object.keys(M);
+const DOFK=['tx','ty','tz','rx','ry','rz'],DOFL={tx:'Slide X',ty:'Slide Y',tz:'Slide Z',rx:'Turn X',ry:'Turn Y',rz:'Turn Z'};
+/* loader */
+let loading=null;
+function load(){if(window.THREE){T=window.THREE;return Promise.resolve(T)}if(loading)return loading;loading=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=()=>{T=window.THREE;res(T)};s.onerror=()=>{loading=null;rej(new Error('offline'))};document.head.appendChild(s)});return loading}
+function scene(w,h){const sc=new T.Scene();sc.add(new T.HemisphereLight(0xffffff,0x8892A0,.75));const dl=new T.DirectionalLight(0xffffff,.55);dl.position.set(3,6,4);sc.add(dl);const cam=new T.OrthographicCamera(-1,1,1,-1,.1,100);return{sc,cam}}
+function frameCam(cam,root,w,h,az,el){const bb=new T.Box3().setFromObject(root),c=bb.getCenter(new T.Vector3()),sz=bb.getSize(new T.Vector3());const R=Math.max(sz.x,sz.y,sz.z)*.72+.3;const asp=w/h;cam.left=-R*asp;cam.right=R*asp;cam.top=R;cam.bottom=-R;cam.position.set(c.x+Math.cos(el)*Math.sin(az)*12,c.y+Math.sin(el)*12,c.z+Math.cos(el)*Math.cos(az)*12);cam.lookAt(c);cam.updateProjectionMatrix();return c}
+/* live viewer */
+function view(el,id,opt={}){let alive=true;let host=el;host.innerHTML='';const W=()=>host.clientWidth||420,H=()=>host.clientHeight||300;
+ const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:false});r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));r.setSize(W(),H());host.appendChild(r.domElement);r.domElement.setAttribute('aria-hidden','true');
+ const {sc,cam}=scene();const mk=M[id].build();sc.add(mk.root);let az=opt.az??.72,elv=opt.el??.55,c=frameCam(cam,mk.root,W(),H(),az,elv);
+ const on={};const keys=[...new Set(mk.dof.map(d=>d.k))];keys.forEach(k=>on[k]=true);if(opt.on)Object.keys(on).forEach(k=>on[k]=!!opt.on[k]);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let play=opt.play??!reduce,t=0,last=performance.now();
+ function paint(){mk.dof.forEach(d=>{const k=d.coupled||d.k;const lit=!!on[k];d.arrow.visible=true;d.arrow.traverse(o=>{if(o.material&&o.material.transparent){o.material.opacity=lit?1:.18}})});(mk.extra||[]).forEach(a=>a.traverse(o=>{if(o.material&&o.material.transparent)o.material.opacity=on[keys[0]]?1:.18}))}
+ paint();
+ function loop(now){if(!alive)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(play)t+=dt;mk.step(t,on);r.render(sc,cam);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+ let drag=null;const cv=r.domElement;cv.style.touchAction='none';cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,az,elv};cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;az=drag.az-(e.clientX-drag.x)*.01;elv=clamp(drag.elv+(e.clientY-drag.y)*.01,-.2,1.45);frameCam(cam,mk.root,W(),H(),az,elv)});cv.addEventListener('pointerup',()=>drag=null);
+ const ro=new ResizeObserver(()=>{r.setSize(W(),H());frameCam(cam,mk.root,W(),H(),az,elv)});ro.observe(host);
+ return{id,dof:mk.dof,keys,rehost(el2){host=el2;el2.innerHTML='';el2.appendChild(r.domElement);ro.disconnect();ro.observe(el2);r.setSize(W(),H());frameCam(cam,mk.root,W(),H(),az,elv)},set(k,v){on[k]=v;paint()},get on(){return{...on}},play(v){play=v;if(v)last=performance.now()},get playing(){return play},turn(d){az+=d;frameCam(cam,mk.root,W(),H(),az,elv)},reset(){t=0;mk.step(0,on)},destroy(){alive=false;ro.disconnect();r.dispose();sc.traverse(o=>{o.geometry&&o.geometry.dispose()});host.innerHTML=''}}}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* static thumbnails */
+const thumbs={};
+function thumb(id,w=240,h=170){if(thumbs[id])return thumbs[id];const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(2);r.setSize(w,h);const {sc,cam}=scene();const mk=M[id].build();sc.add(mk.root);const on={};mk.dof.forEach(d=>on[d.k]=true);mk.step(.6,on);frameCam(cam,mk.root,w,h,.72,.55);r.render(sc,cam);thumbs[id]=r.domElement.toDataURL('image/png');r.dispose();return thumbs[id]}
+return{M,LIST,DOFK,DOFL,load,view,thumb,get ready(){return !!T}};
+})();
+
+/* ---------- Function Tree tool ---------- */
+V.ft={sel:null,pane:'node',mech:{},libQ:'',libFam:'',libSel:null,guide:{on:false,i:0,seen:false},cov:true,pendingDel:null,collapsed:{}};
+const FT_QUAL=['smoothly','smooth','quietly','quiet','silently','safely','safe','quickly','quick','fast','rapidly','reliably','reliable','efficiently','efficient','accurately','accurate','precisely','precise','gently','gentle','securely','consistently','easily','easy','comfortably','comfortable','stably','steadily','steady','cheaply','cheap','lightly','robustly','durably','firmly','evenly','cleanly','hot','warm','cold','fresh','intact','neatly','well','properly','effectively','strongly','strong','tightly','slowly'];
+const FT_PROBLEM=/\b(needs?|wants?|way to|problem|so that|in order to|because|without having to|struggles?)\b/i;
+const FT_DESIGN=/\b(using|use of|with an? |via|by means of|powered by|made of|made from)\b/i;
+const fnAll=()=>S.ft.nodes;
+const fnById=id=>fnAll().find(n=>n.id===id);
+const fnKids=id=>fnAll().filter(n=>n.parent===id);
+const fnRoot=()=>fnAll().find(n=>!n.parent);
+const fnDepth=n=>{let d=0,p=n;while(p&&p.parent){p=fnById(p.parent);d++;if(d>20)break}return d};
+const fnDesc=n=>{const out=[];const w=id=>fnKids(id).forEach(k=>{out.push(k);w(k.id)});w(n.id);return out};
+const fnText=n=>[n.verb,n.noun,n.ctx].map(x=>String(x||'').trim()).filter(Boolean).join(' ');
+const fnCap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const fnLib=n=>{if(n.lib){const e=FT_LIB.find(x=>x.id===n.lib);if(e&&e.verb.toLowerCase()===String(n.verb||'').trim().toLowerCase())return e}const v=String(n.verb||'').trim().toLowerCase();return v?FT_LIB.find(x=>x.verb.toLowerCase()===v)||null:null};
+const fnTagsDeep=n=>{const s=new Set(n.tags);fnDesc(n).forEach(k=>k.tags.forEach(t=>s.add(t)));return s};
+const fnLevel=d=>d===0?'Primary function':d===1?'Sub-function':'Task';
+const fnNew=(parent,o={})=>({id:uid('fn'),parent:parent||null,verb:'',noun:'',ctx:'',lib:'',dof:null,tags:[],q:[],risk:'',cots:false,deps:[],note:'',...o});
+const DOFK=['tx','ty','tz','rx','ry','rz'],DOFL={tx:'Slide X',ty:'Slide Y',tz:'Slide Z',rx:'Turn X',ry:'Turn Y',rz:'Turn Z'};
+const fnWords=s=>String(s||'').toLowerCase().match(/[a-z][a-z'-]*/g)||[];
+const FT_VERBSET=new Set([...FT_LIB.map(x=>x.verb.toLowerCase()),...FT_VERBS_EXTRA]);
+/* ---------- common mistakes ---------- */
+const FT_OBJ={safety:'Ask which functions make it safe, for example "Detect obstacles", "Stop motion on command", or "Shield people from moving parts".',reliability:'Ask which functions must keep working, and measure how often they do.',durability:'Ask which loads and cycles it must survive. Those become engineering requirement targets.',efficiency:'Ask efficiency of what: energy, time, or cost. That becomes an engineering requirement.',quality:'Quality is the result of meeting the requirements. Identify the need behind it.',performance:'Ask which output must perform, and measure it.',comfort:'Ask what the user feels, for example pressure, heat, or vibration, and measure that.',aesthetics:'Appearance is a customer requirement, not a function.',appearance:'Appearance is a customer requirement, not a function.',usability:'Ask which tasks the user performs, and make those the functions.','ease of use':'Ask which tasks the user performs, and make those the functions.',affordability:'Cost is a constraint. Capture it as a customer requirement and an engineering requirement target.',cost:'Cost is a constraint. Capture it as a customer requirement and an engineering requirement target.',value:'Value is a customer judgment, not a function.',accuracy:'Ask what must be accurate, for example position, and make the function "Position payload" with an accuracy target.',precision:'Ask what must be precise, and set the precision as an engineering requirement target.',stability:'Use the verb instead: "Stabilize vehicle".',robustness:'Ask which loads, impacts, or conditions it must survive.',sustainability:'Capture it as a customer requirement with measurable targets.',portability:'Ask what portable means: mass, size, or carrying. Those are engineering requirements.',convenience:'Ask which tasks the user performs, and make those the functions.',simplicity:'Simplicity is a design goal, not a function.',style:'Style is a customer requirement, not a function.',satisfaction:'Satisfaction is the result of meeting the customer requirements.',success:'Success is the result of meeting the customer requirements.',fun:'Fun is a customer requirement. Ask what makes it fun.',experience:'Experience is a customer requirement. Ask which tasks make it up.',functionality:'Functionality is what the tree breaks down. Name the actual functions.',effectiveness:'Ask effective at what, and name that function.',versatility:'Ask which different tasks it must do, and make each one a function.',maintainability:'Ask which service tasks it must allow, for example "Allow access to battery".',compliance:'Rules are constraints. Capture them in the specification sheet.',lightness:'Mass is an engineering requirement target, not a function.',strength:'Ask which loads it must carry. "Support payload" is the function. The load is the target.'};
+const FT_PART2FN={battery:'Store energy',batteries:'Store energy',motor:'Convert electrical energy to rotation',motors:'Convert electrical energy to rotation',servo:'Rotate arm to a set angle',wheel:'Roll vehicle',wheels:'Roll vehicle',sensor:'Sense position',sensors:'Sense position',camera:'Sense surroundings',frame:'Support loads',chassis:'Support loads',spring:'Store energy',springs:'Store energy',gripper:'Hold payload',claw:'Hold payload',switch:'Start motion',button:'Start motion',led:'Indicate status',hinge:'Rotate lid',gear:'Transmit rotation',gears:'Transmit rotation',arduino:'Decide next action',teensy:'Decide next action',microcontroller:'Decide next action',propeller:'Generate thrust',propellers:'Generate thrust',rotor:'Generate thrust',bracket:'Mount payload to frame',magnet:'Hold payload',solenoid:'Actuate release',piston:'Push payload',ramp:'Guide ball',funnel:'Guide balls to the next step',box:'Contain payload',container:'Contain payload',lid:'Enclose contents',string:'Pull load',belt:'Transmit rotation over a distance',pulley:'Transmit rotation over a distance',linkage:'Convert rotation to back and forth motion',lever:'Amplify force',screw:'Fasten cover to base',bolt:'Fasten cover to base'};
+const FT_PROCESS=['design','build','test','buy','purchase','program','code','assemble','manufacture','fabricate','research','brainstorm','prototype','model','cad','plan','schedule','order','print','solder','wire','debug','sketch','iterate','redesign','calibrate'];
+const FT_CONSTRAINT=['weigh','fit','cost','comply','meet','follow','obey','satisfy','last','survive'];
+const FT_SUBJECT=['user','users','operator','driver','robot','system','it','the','a','an','device','product','drone','vehicle','machine','we','team','student','students'];
+const FT_TARGET=['maximize','minimize','optimize','improve','enhance','boost','achieve','guarantee'];
+function fnMistakes(n,v,vl,nn,ctx,rest,all,d){const M=[],add=(sev,s,msg,verb)=>M.push({sev,s,msg,verb});const W=fnWords(all),w1=fnWords(v)[0]||'',lw=all.toLowerCase();
+ const obj=Object.keys(FT_OBJ).find(k=>k.includes(' ')?lw.includes(k):W.includes(k));
+ if(obj){const t=fnCap(obj);add('crit','Objective, not a function',`"${t}" is an objective, not a function. A product does not "do" ${obj}. Capture it in a customer requirement, measure it with a constellation of engineering requirements, and keep the functions that deliver it in the tree. ${FT_OBJ[obj]}`,!!FT_OBJ[w1]||FT_TARGET.includes(w1)||FT_VAGUE_VERBS.includes(w1));return M}
+ if(FT_PART2FN[w1]||(RX.form.test(v)&&!FT_VERBSET.has(w1))){const sg=FT_PART2FN[w1];add('crit','Part, not a function',`"${fnCap(v)}" is a part, not a function. Ask what the part does${sg?`, for example "${sg}"`:''}. The part itself is a design decision for the Morph Chart.`,true);return M}
+ if(FT_PROCESS.includes(w1))add('crit','Team activity',`"${fnCap(w1)}" is something the team does, not something the product does. The function tree lists what the product must do in use.`,true);
+ if(FT_SUBJECT.includes(w1))add('warn','Has a subject','Drop the subject and start with the verb: "Steer vehicle", not "Robot steers vehicle" or "User steers".',true);
+ if(FT_CONSTRAINT.includes(w1)||/\b(less than|more than|no more than|at most|at least|under|within|below|above)\b[^.]*\d/i.test(rest))add('warn','Constraint, not a function','This is a constraint, not a function. Constraints such as mass, size, cost, and the rules belong in the specification sheet as engineering requirements.',FT_CONSTRAINT.includes(w1));
+ if(FT_TARGET.includes(w1))add('warn','Target, not a function',`"${fnCap(w1)}" sets a target, not a function. Direction and targets belong on engineering requirements. State what the product does, for example "Store energy", and put the amount in the specification sheet.`,true);
+ if(/\b(not|no|don't|doesn't|never|without)\b/i.test(all))add('warn','Negative','State the function positively: "Stabilize vehicle", not "Not tip over". Prevent and Limit are good verbs for unwanted outcomes.',/^(not|no|don't|never)$/.test(w1));
+ if(/^(be|look|feel|seem|appear|become)$/.test(w1))add('warn','Property, not a function',`"${fnCap(v)} ${nn}" describes a property, not an action. Capture the property in a customer requirement, and name what the product does to deliver it.`,true);
+ return M}
+/* ---------- lint ---------- */
+function fnFlags(n){const F=[],d=fnDepth(n),v=String(n.verb||'').trim(),vl=v.toLowerCase(),nn=String(n.noun||'').trim(),ctx=String(n.ctx||'').trim(),rest=(nn+' '+ctx).trim(),all=(v+' '+rest).trim();
+ const add=(sev,s,msg,fix)=>F.push({sev,s,msg,fix});
+ if(!v&&!rest){add('warn','Empty','Empty function. Identify what the system must do, or delete the node.');return F}
+ if(!v)add('crit','No verb','Add an action verb. Use the format [Verb] [noun].');
+ const mist=fnMistakes(n,v,vl,nn,ctx,rest,all,d);mist.forEach(m=>add(m.sev,m.s,m.msg));const mv=mist.some(m=>m.verb);
+ if(!nn&&!mv)add('crit','No noun','Add the noun the verb acts on. What is rotated, stored, sensed, or delivered?');
+ if(v&&!mv){const w1=fnWords(v)[0]||'';
+  if(/ing$/.test(w1)&&!FT_VERBSET.has(w1)){const st=w1.slice(0,-3),base=[st+'e',st,st.slice(0,-1)].find(x=>FT_VERBSET.has(x));add('warn','Gerund',base?`Use the base form of the verb: "${fnCap(base)}", not "${fnCap(w1)}".`:`Use the base form of the verb, not "${fnCap(w1)}".`)}
+  else if(FT_VAGUE_VERBS.includes(w1))add('warn','Vague verb',`"${fnCap(w1)}" hides the function. Identify the transformation: what moves, changes, or is held?`);
+  else if(!FT_VERBSET.has(w1)){if(/(tion|sion|ment|ness|ity|ance|ence|er|or|ism)$/.test(w1))add('warn','Not a verb',`"${v}" reads as a noun. Start with an action verb, for example "Store energy", not "Energy storage".`);else add('note','Unlisted verb',`"${v}" is not in the verb library. Confirm it describes an action, not a part.`)}}
+ if(v.trim().split(/\s+/).length>2)add('note','Long verb','Keep the verb to one word and move the rest into the noun.');
+ const form=[...(all.toLowerCase().match(RX.form)||[]),...FT_FORM_EXTRA.filter(w=>new RegExp('\\b'+w.replace(/[-]/g,'[- ]')+'\\b','i').test(all))];
+ const how=FT_DESIGN.test(rest)||/^(use|utilize)$/.test(vl);
+ if(mist.some(m=>m.s==='Part, not a function'));
+ else if(how)add('crit','Design decision',`${form.length?`"${form[0]}" is a design decision. `:''}This describes how the function is done. Keep design decisions out of the function tree. State what must happen, for example "Store energy", not "Use a battery".`);
+ else if(form.length&&d<2)add('warn','Names a part',`"${form[0]}" names a part. The primary function and sub-functions stay solution neutral. State what must happen without the part.`);
+ else if(form.length)add('note','Names a part',`"${form[0]}" names a part. That is fine when the part is already fixed by the rules or an earlier decision. Otherwise state the function without it.`);
+ const q=[...fnWords(v).slice(1),...fnWords(rest)].filter(w=>FT_QUAL.includes(w));
+ q.forEach(w=>add('warn','Quality word',`"${w}" describes how well, not what. It is not a function. It is a quality the customer cares about. Move it to Qualities, then capture it in a customer requirement measured by independent engineering requirements.`,{act:'ftQual',w}));
+ if(/\b(and|while|plus)\b|&|\//i.test(rest))add('warn','Two functions','This may hold two functions. Split them into sibling nodes.');
+ if(RX.comp.test(all))add('warn','Points',`Points and winning describe the result, not a function. Identify what the design must do to earn them.`);
+ if(RX.vague.test(rest))add('note','Vague word','Use plain, specific words. Vague words cannot be verified.');
+ if(/\d/.test(all)){if(d<2)add('warn','Number','Numbers belong in engineering requirements or lower-level tasks. Keep the primary function and sub-functions qualitative.');else if(!n.tags.some(t=>t.startsWith('er')))add('note','Number','Trace this number to an engineering requirement so the target lives in one place.')}
+ if(all.split(/\s+/).length>8)add('note','Long','Shorten to a verb, a noun, and only the context that matters.');
+ if(d===0&&FT_PROBLEM.test(all))add('warn','Problem statement','This reads like the problem statement, which explains why a need exists. The primary function states what the solution does: "Transport people on roads", not "People need a way to travel".');
+ if(n.parent){const p=fnById(n.parent);if(p&&fnText(p).toLowerCase()===fnText(n).toLowerCase())add('warn','Repeats parent','This repeats its parent. A child must be more specific than the function above it.');
+  const dup=fnKids(n.parent).filter(k=>k!==n&&fnText(k).toLowerCase()===fnText(n).toLowerCase()&&fnText(n));if(dup.length)add('warn','Duplicate','The same function appears twice at this level. Merge them.')}
+ const e=fnLib(n);
+ if(n.dof){const free=n.dof.length;if(e&&e.dof&&e.dof.length&&!free)add('warn','Motion',`"${e.verb}" needs motion, but every degree of freedom is fixed. Free the motion this function needs.`);if(e&&e.dof&&!e.dof.length&&free)add('warn','Motion',`"${e.verb}" removes motion, but ${free} degree${free>1?'s':''} of freedom ${free>1?'are':'is'} free. Fix the tiles or change the verb.`)}
+ const kids=fnKids(n.id);if(kids.length===1)add('note','Single child','Only one function under this one. A complete breakdown usually has two or more, because the children together must do everything the parent does. If this child says the same thing in more detail, merge it into the parent. If siblings are missing, add them.');
+ if(kids.length>7)add('note','Many children','More than seven functions at one level. Group related ones under a new sub-function.');
+ if(d>4)add('note','Deep','Five or more levels deep. Stop once a task is specific enough to guide design or testing.');
+ if(n.q.length&&(!n.tags.some(t=>t.startsWith('cr'))||n.tags.filter(t=>t.startsWith('er')).length<2))add('warn','Quality not traced',`Qualities (${n.q.join(', ')}) need a home. What does the customer care about that requires "${n.q[0]}"? Tag that customer requirement and at least two independent engineering requirements that together predict it.`);
+ return F}
+function fnTreeChecks(){const out=[],R=fnRoot(),N=fnAll(),add=(sev,grp,msg,id)=>out.push({sev,grp,msg,id});
+ if(!R){add('warn','Structure','No primary function yet. Start with one statement of what the product does.');return out}
+ const MK=['Objective, not a function','Part, not a function','Team activity','Has a subject','Constraint, not a function','Target, not a function','Negative','Property, not a function','Quality word','Design decision'];
+ N.forEach(n=>fnFlags(n).forEach(f=>add(f.sev,MK.includes(f.s)?'Common mistakes':f.s==='Motion'?'Motion':['Single child','Many children','Deep','Repeats parent','Duplicate'].includes(f.s)?'Structure':f.s==='Quality not traced'?'Traceability':'Wording',`${fnText(n)||'(empty)'}: ${f.msg}`,n.id)));
+ const subs=fnKids(R.id);if(subs.length<2)add('note','Structure','Break the primary function into three to six sub-functions that are necessary, independent, and together cover everything it must do.');
+ if(subs.length>=3)subs.filter(s=>!fnKids(s.id).length).forEach(s=>add('note','Structure',`${fnText(s)||'(empty)'}: Decompose into tasks specific enough to guide design or testing.`,s.id));
+ const tagged=new Set();N.forEach(n=>n.tags.forEach(t=>tagged.add(t)));const top=new Set(topCRs(S,3).map(c=>c.id));
+ S.crs.filter(c=>c.text.trim()&&!tagged.has(c.id)).forEach(c=>add(top.has(c.id)?'warn':'note','Traceability',`"${c.text}" is not traced to any function. Identify the function that delivers it.`));
+ S.ers.filter(e=>e.name.trim()&&!tagged.has(e.id)).forEach(e=>add('note','Traceability',`"${e.name}" is not traced to any function. Tag the function it measures.`));
+ if(S.crs.length)subs.forEach(s=>{const t=fnTagsDeep(s);if(!t.size)add('note','Traceability',`${fnText(s)||'(empty)'}: Why does the design need this function? Trace it to a requirement, or confirm it enables another function.`,s.id)});
+ N.filter(n=>n.tags.filter(t=>t.startsWith('cr')).length>=4).forEach(n=>add('note','Traceability',`${fnText(n)}: Serves four or more customer requirements. Functions that carry this much are often the riskiest. Consider decomposing it.`,n.id));
+ N.filter(fnCycle).forEach(n=>add('warn','Risk',`${fnText(n)}: Circular dependency. Two functions cannot each need the other first. Remove one of the links.`,n.id));
+ N.filter(n=>n.cots&&n.risk==='high').forEach(n=>add('note','Risk',`${fnText(n)}: Marked both COTS and High risk. A purchased part is usually low risk. If the risk is integration, keep High and clear COTS.`,n.id));
+ if(N.length>=6&&!N.some(n=>n.risk==='high'))add('note','Risk','Identify the killer experiment. Mark the riskiest function, the one to prototype first.');
+ return out}
+function fnDependents(n,deep){const out=[],seen=new Set([n.id]);let q=[n.id];while(q.length){const nx=[];fnAll().forEach(x=>{if(!seen.has(x.id)&&x.deps.some(d=>q.includes(d))){seen.add(x.id);out.push(x);nx.push(x.id)}});q=deep?nx:[]}return out}
+function fnCycle(n){const seen=new Set();const go=id=>{if(id===n.id&&seen.size)return true;if(seen.has(id))return false;seen.add(id);const x=fnById(id);return x?x.deps.some(go):false};return n.deps.some(d=>go(d))}
+function fnPlan(){const R=fnRoot();const N=fnAll().filter(n=>n!==R&&fnText(n));const RK={};[...S.crs].filter(c=>c.text.trim()).sort((a,b)=>(b.weight||0)-(a.weight||0)).forEach((c,i)=>RK[c.id]=i+1);
+ const info=n=>{const dep=fnDependents(n,true);const crs=[...fnTagsDeep(n)].filter(t=>t.startsWith('cr'));const rk=crs.map(c=>RK[c]).filter(Boolean);const w=rk.length?Math.min(...rk):99;const ers=[...fnTagsDeep(n)].filter(t=>t.startsWith('er')).map(t=>S.ers.find(e=>e.id===t)).filter(Boolean);
+  const why=[];if(n.risk==='high')why.push('High risk');if(dep.length)why.push(`${dep.length} function${dep.length>1?'s depend':' depends'} on it`);if(w<99)why.push(w===1?'serves the top-weighted customer requirement':`serves the customer requirement ranked ${w} by weight`);return {n,dep,w,ers,why,leaf:!fnKids(n.id).length}};
+ const A=N.map(info);const by=(a,b)=>(b.dep.length-a.dep.length)||(a.w-b.w);
+ const first=A.filter(x=>x.n.risk==='high'&&!x.n.cots).sort(by);
+ const early=A.filter(x=>x.n.risk!=='high'&&!x.n.cots&&x.dep.length>=2).sort(by);
+ const cots=A.filter(x=>x.n.cots).sort(by);
+ const later=A.filter(x=>x.leaf&&!first.includes(x)&&!early.includes(x)&&!cots.includes(x)).sort(by);
+ return {first,early,cots,later,unset:A.filter(x=>x.leaf&&!x.n.risk&&!x.n.cots).length,hiCots:A.filter(x=>x.n.cots&&x.n.risk==='high')}}
+const FT_PLAN=[['first','1. Prototype first','High-risk functions. Build the cheapest test that proves each one works, before investing in anything else. These are the killer experiments.'],['early','2. Prototype early','Functions that two or more others depend on. A failure here forces rework downstream, so prove them while the design is still cheap to change.'],['cots','3. Buy and verify','Off-the-shelf (COTS) functions. Low risk: check the datasheet against the engineering requirement targets, then verify on arrival. No prototype needed.'],['later','4. Build later','Remaining tasks: low risk, with at most one dependent. Schedule them after the riskier work is proven.']];
+function fnPlanItem(x){const n=x.n,val=x.ers.map(e=>e.validation&&e.validation.trim()?`${e.name}: ${e.validation.trim()}`:'').filter(Boolean);return {t:fnCap(fnText(n)),why:x.why,dep:x.dep.map(d=>fnCap(fnText(d))),ers:x.ers.map(e=>`${e.name}${tgt(e)?` (${tgt(e)})`:''}`),val,note:n.note.trim(),id:n.id}}
+function fnPlanText(){const P=fnPlan();const L=[`Prototyping plan: ${S.meta.title||'project'}`,''];FT_PLAN.forEach(([k,h,d])=>{L.push(h);L.push(d);if(!P[k].length)L.push('  None.');P[k].map(fnPlanItem).forEach(i=>{L.push(`  - ${i.t}${i.why.length?` (${i.why.join(', ')})`:''}`);if(i.ers.length)L.push(`    Measure: ${i.ers.join('; ')}`);if(i.val.length)L.push(`    Validate: ${i.val.join('; ')}`);if(i.note)L.push(`    Note: ${i.note}`);if(i.dep.length&&k!=='later')L.push(`    Needed by: ${i.dep.join('; ')}`)});L.push('')});return L.join('\n').trim()}
+function fnPlanPane(){const P=fnPlan();const blk=([k,h,d])=>`<h3 class="ish">${h}</h3><p class="small">${d}</p>${P[k].length?`<ol class="ft-plan">${P[k].map(fnPlanItem).map(i=>`<li><button class="linkb ft-pt" data-act="ftSel" data-id="${i.id}">${esc(i.t)}</button>${i.why.length?`<span class="small"> ${esc(i.why.join(' · '))}</span>`:''}${i.ers.length?`<div class="small">Measure: ${esc(i.ers.join('; '))}</div>`:''}${i.val.length?`<div class="small">Validate: ${esc(i.val.join('; '))}</div>`:''}${i.note?`<div class="small">Note: ${esc(i.note)}</div>`:''}${i.dep.length&&k!=='later'?`<div class="small">Needed by: ${esc(i.dep.join('; '))}</div>`:''}</li>`).join('')}</ol>`:'<p class="small mut">None.</p>'}`;
+ return `<div class="ft-pane"><div class="ihd"><h2 class="ih" tabindex="-1">Prototyping plan</h2></div><p class="small">Generated from each function's risk, its Off the shelf (COTS) flag, and its dependencies. Measures and validation come from the tagged engineering requirements. Set these in the Function panel. The team owns the order: adjust the flags, not the plan.</p>${P.unset?`<p class="small">${tagH('note')} ${P.unset} task${P.unset>1?'s have':' has'} no risk set and ${P.unset>1?'are':'is'} not COTS. Assess them so the plan is complete.</p>`:''}${P.hiCots.length?`<p class="small">${tagH('warn')} Marked both COTS and High risk: ${esc(P.hiCots.map(x=>fnCap(fnText(x.n))).join('; '))}. A purchased part is usually low risk. If the risk is integration, keep High and clear COTS.</p>`:''}${FT_PLAN.map(blk).join('')}<div class="irow"><button class="ghost sm" data-act="ftPlanCopy">Copy plan as text</button><button class="ghost sm" data-act="ftPlanPrint">Print-ready plan</button></div></div>`}
+/* ---------- view helpers ---------- */
+const fnTagChips=(n,deep)=>{const t=deep?fnTagsDeep(n):new Set(n.tags);const crs=S.crs.filter(c=>t.has(c.id)),ers=S.ers.filter(e=>t.has(e.id));if(!crs.length&&!ers.length)return '';
+ return `<span class="ftn-tags" aria-hidden="true">${crs.map(c=>`<i class="ftd${n.tags.includes(c.id)?'':' inh'}" style="background:${crColor(c)}"></i>`).join('')}${ers.length?`<span class="fte">${ers.length} ER</span>`:''}</span>`};
+function fnDofN(n){if(!n.dof)return null;const e=fnLib(n),m=e&&e.mech.length?FTM.M[e.mech[0]]:null;const k=n.dof.length;return m&&m.coupled&&k>=2&&e.dof&&e.dof.every(x=>n.dof.includes(x))?k-e.dof.length+1:k}
+function fnSev(n){const f=fnFlags(n);return f.some(x=>x.sev==='crit')?'crit':f.some(x=>x.sev==='warn')?'warn':''}
+function fnEdCard(n){const d=fnDepth(n),sev=fnSev(n);const f=(k,lab,ph)=>`<label class="ul ul-${k}"><input data-f="${k}" data-id="${n.id}" value="${esc(n[k])}" placeholder="${ph}" autocomplete="off" spellcheck="true"><span>${lab}</span></label>`;
+ return `<div class="ftn ftn-ed lv${Math.min(d,3)} sel${sev?' f-'+sev:''}" data-id="${n.id}" role="group" aria-label="Edit ${esc(fnLevel(d).toLowerCase())}">${sev?`<span class="ftn-flag" aria-hidden="true">⚠</span>`:''}${f('verb','Verb','Rotate')}${f('noun','Noun','load')}${f('ctx','Context, optional','about the hinge')}<span class="ftn-m">${fnTagChips(n,true)}${n.q.length?`<span class="ftq">${esc(n.q.join(', '))}</span>`:''}${n.dof?`<span class="ftn-dof">${fnDofN(n)} DOF</span>`:''}${n.risk==='high'?'<span class="ftk">Prototype first</span>':''}${n.cots?'<span class="ftn-dof">COTS</span>':''}</span><button class="ftn-done" data-act="ftDesel" aria-label="Done editing">Done</button></div>`}
+function fnCard(n){if(V.ft.sel===n.id)return fnEdCard(n);const d=fnDepth(n),sev=fnSev(n),sel=V.ft.sel===n.id,v=String(n.verb||'').trim(),rest=[n.noun,n.ctx].map(x=>String(x||'').trim()).filter(Boolean).join(' ');
+ const dofs=n.dof?`<span class="ftn-dof" title="Degrees of freedom left free">${fnDofN(n)} DOF</span>`:'';
+ const lab=`${fnLevel(d)}: ${fnText(n)||'empty'}${sev?sev==='crit'?', has a fix':', has a check':''}`;
+ return `<button class="ftn lv${Math.min(d,3)}${sel?' sel':''}${sev?' f-'+sev:''}" data-act="ftSel" data-id="${n.id}" aria-pressed="${sel}" aria-label="${esc(lab)}">${sev?`<span class="ftn-flag" aria-hidden="true">⚠</span>`:''}<span class="ftn-t">${v?`<b>${esc(fnCap(v))}</b> `:''}${rest?esc(rest):(v?'':'<span class="ph">New function</span>')}</span>${(n.q.length||dofs||n.risk==='high'||n.cots||n.tags.length||fnTagsDeep(n).size)?`<span class="ftn-m">${fnTagChips(n,true)}${n.q.length?`<span class="ftq">${esc(n.q.join(', '))}</span>`:''}${dofs}${n.risk==='high'?'<span class="ftk">Prototype first</span>':''}${n.cots?'<span class="ftn-dof">COTS</span>':''}</span>`:''}</button>`}
+function fnListH(id){const K=fnKids(id);if(!K.length)return '';return `<ul class="ftl">${K.map(k=>`<li>${fnCard(k)}${fnListH(k.id)}</li>`).join('')}</ul>`}
+function fnTreeH(){const R=fnRoot();
+ if(!R)return `<div class="ft-empty"><p>Start with the primary function: one statement of what the product does, in the form <b>[Verb] [noun]</b>.</p><button class="pri" data-act="ftAddRoot">Add the primary function</button></div>`;
+ const subs=fnKids(R.id);
+ return `<div class="ftt"><div class="ftt-root">${fnCard(R)}</div>${subs.length?`<ul class="ftt-cols">${subs.map(s=>`<li class="ftt-col">${fnCard(s)}${fnListH(s.id)}<button class="ftt-add" data-act="ftAddChild" data-id="${s.id}" aria-label="Add a task under ${esc(fnText(s)||'this sub-function')}">+ Task</button></li>`).join('')}</ul>`:''}<div class="ftt-addsub"><button class="ghost sm" data-act="ftAddChild" data-id="${R.id}">+ Sub-function</button></div></div>`}
+/* ---------- coverage ---------- */
+function fnCovH(){const R=fnRoot();if(!R||!S.crs.length)return '';const subs=fnKids(R.id);if(!subs.length)return '';
+ const crs=[...S.crs].filter(c=>c.text.trim()).sort((a,b)=>(b.weight||0)-(a.weight||0));
+ const deep=subs.map(s=>{const m={};[s,...fnDesc(s)].forEach(n=>n.tags.forEach(t=>m[t]=(m[t]||0)+1));return m});
+ const rowC=c=>{const tot=deep.reduce((a,m)=>a+(m[c.id]||0),0)+(R.tags.includes(c.id)?1:0);return `<tr><th scope="row"><i class="ftd" style="background:${crColor(c)}"></i>${esc(c.text)} <span class="mut">${c.weight??'–'}</span></th>${deep.map(m=>`<td>${m[c.id]?`<span class="cv" aria-label="${m[c.id]} function${m[c.id]>1?'s':''}">${m[c.id]}</span>`:''}</td>`).join('')}<td class="${tot?'':'gap'}">${tot?tot:'Gap'}</td></tr>`};
+ const ers=S.ers.filter(e=>e.name.trim());
+ const rowE=e=>{const tot=deep.reduce((a,m)=>a+(m[e.id]||0),0)+(R.tags.includes(e.id)?1:0);return `<tr><th scope="row">${esc(e.name)}</th>${deep.map(m=>`<td>${m[e.id]?`<span class="cv e">${m[e.id]}</span>`:''}</td>`).join('')}<td class="${tot?'':'gap'}">${tot?tot:'Gap'}</td></tr>`};
+ const gaps=crs.filter(c=>!deep.some(m=>m[c.id])&&!R.tags.includes(c.id)).length;
+ return `<details class="ft-cov" ${V.ft.cov?'open':''} data-ftcov><summary><h2>Coverage</h2><span class="mut">${gaps?`${gaps} customer requirement${gaps>1?'s':''} not traced`:'Every customer requirement is traced'}</span></summary>
+<p class="small">Counts show how many functions in each branch carry the tag, including tags on tasks. A row with no counts is a gap. A column with no counts is a branch no requirement asks for. One branch carrying most of a row is a single point of failure for that need.</p>
+<div class="ft-covw" tabindex="0" role="region" aria-label="Coverage table"><table class="ft-covt"><thead><tr><th scope="col">Customer requirement <span class="mut">weight</span></th>${subs.map(s=>`<th scope="col">${esc(fnText(s)||'(empty)')}</th>`).join('')}<th scope="col">Total</th></tr></thead><tbody>${crs.map(rowC).join('')}${ers.length?`<tr class="sep"><th scope="row" colspan="${subs.length+2}">Engineering requirements</th></tr>${ers.map(rowE).join('')}`:''}</tbody></table></div></details>`}
+/* ---------- illustrations ---------- */
+const FLOWN={E:'Energy',M:'Material',S:'Signal'};
+function fnFlowSVG(e,big){const [a,b]=(e.flow||'E>E').split('>');const W=big?420:220,H=big?150:90,bx=W*.34,bw=W*.32,by=H*.26,bh=H*.48,cy=H/2;const st=t=>t==='M'?'stroke-width="4"':t==='S'?'stroke-width="1.8" stroke-dasharray="6 4"':'stroke-width="1.8"';const fs=big?14:11;
+ const dots=(x0,x1,t,cls)=>[0,1,2].map(i=>`<circle class="fl-dot ${cls}" r="${t==='M'?4:3}" cx="${x0}" cy="${cy}" style="--dx:${x1-x0}px;animation-delay:${i*-0.6}s"/>`).join('');
+ return `<svg class="ft-flow" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(e.label)}: ${FLOWN[a]} in, ${FLOWN[b]} out"><g fill="none" stroke="currentColor"><line x1="8" y1="${cy}" x2="${bx-8}" y2="${cy}" ${st(a)}/><path d="M${bx-14} ${cy-6} L${bx-4} ${cy} L${bx-14} ${cy+6}" stroke-width="2"/><line x1="${bx+bw+4}" y1="${cy}" x2="${W-12}" y2="${cy}" ${st(b)}/><path d="M${W-18} ${cy-6} L${W-8} ${cy} L${W-18} ${cy+6}" stroke-width="2"/><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="3" stroke-width="1.5"/></g><g class="fl-dots">${dots(8,bx-12,a,'a')}${dots(bx+bw+6,W-16,b,'b')}</g><text x="${bx+bw/2}" y="${cy+fs*.35}" text-anchor="middle" font-size="${fs}" font-weight="500" fill="currentColor">${esc(e.verb)}</text><text x="8" y="${cy-10}" font-size="${fs-2}" fill="currentColor">${FLOWN[a]}</text><text x="${W-12}" y="${cy-10}" font-size="${fs-2}" text-anchor="end" fill="currentColor">${FLOWN[b]}</text></svg>`}
+const fnFlowKey=`<p class="small ft-fkey"><span><svg width="34" height="8" aria-hidden="true"><line x1="0" y1="4" x2="34" y2="4" stroke="currentColor" stroke-width="4"/></svg> Material</span><span><svg width="34" height="8" aria-hidden="true"><line x1="0" y1="4" x2="34" y2="4" stroke="currentColor" stroke-width="1.8"/></svg> Energy</span><span><svg width="34" height="8" aria-hidden="true"><line x1="0" y1="4" x2="34" y2="4" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 4"/></svg> Signal</span></p>`;
+function fnTiles(dof,editable,id){const free=new Set(dof||[]);return `<div class="dof6" role="group" aria-label="Degrees of freedom">${DOFK.map(k=>{const f=free.has(k);return editable?`<button class="dt${f?' free':''}" data-act="ftDof" data-id="${id}" data-k="${k}" aria-pressed="${f}"><span class="dt-k">${DOFL[k]}</span><span class="dt-s">${f?'Free':'Fixed'}</span></button>`:`<span class="dt${f?' free':''}"><span class="dt-k">${DOFL[k]}</span><span class="dt-s">${f?'Free':'Fixed'}</span></span>`}).join('')}</div>`}
+function fnMotionSum(dof,mechId){const n=(dof||[]).length,m=FTM.M[mechId];const cp=m&&m.coupled&&n>=2;
+ return `<p class="ft-dofsum"><b>${cp?`${n} motions linked as 1 DOF`:`${n} of 6 free`}</b>${n===0?' The parts are held together. Nothing moves between them.':cp?` ${esc(m.note||'')}`:n===1?' One motion. The function moves along or about exactly one axis.':` ${n} independent motions.`}</p>`}
+function fnViewerH(key,mechs,cur,live){if(!mechs.length)return '';const m=mechs[cur]||mechs[0];
+ return `<div class="ft-ill"><div class="ft-view" id="ftView" data-key="${esc(key)}" data-mech="${m}" role="img" aria-label="${esc(FTM.M[m]?FTM.M[m].name:m)}, animated. Orange arrows mark each degree of freedom."><span class="mut small">Loading illustration…</span></div>
+<div class="ft-vbar">${mechs.length>1?`<label class="small">One way to embody this motion <select data-ftmech="${esc(key)}">${mechs.map((x,i)=>`<option value="${i}" ${i===cur?'selected':''}>${esc(FTM.M[x]?FTM.M[x].name:x)}</option>`).join('')}</select></label>`:`<span class="small">One way to embody this motion: <b>${esc(FTM.M[m]?FTM.M[m].name:m)}</b></span>`}<span class="ft-vbtn"><button class="ghost sm" data-act="ftPlay" aria-pressed="false" id="ftPlay">Play</button><button class="ghost sm" data-act="ftTurn" data-d="-0.4" aria-label="Turn view left">◀</button><button class="ghost sm" data-act="ftTurn" data-d="0.4" aria-label="Turn view right">▶</button></span></div>
+<p class="small mut">The tree records the motion, not the mechanism. Mechanisms are design decisions, and they belong in the Morph Chart.</p></div>`}
+/* ---------- panes ---------- */
+function fnNodePane(){const n=fnById(V.ft.sel);if(!n)return `<div class="ft-pane"><h2 class="ih" tabindex="-1">Function</h2><p class="mut">Select a function in the tree to edit it, or open the <button class="linkb" data-act="ftPane" data-v="lib">verb library</button>.</p></div>`;
+ const d=fnDepth(n),e=fnLib(n);
+ const sug=fnVerbSug(n.verb);
+ return `<div class="ft-pane"><div class="ihd"><h2 class="ih" tabindex="-1">${fnLevel(d)}</h2><button class="ghost sm" data-act="ftDesel">Close</button></div>
+<p class="ft-prev" id="ftPrev">${esc(fnCap(fnText(n)))||'<span class="ph">[Verb] [noun]</span>'}</p><p class="small mut">Edit the verb, noun, and context in the tree.</p>
+<div id="ftSug" class="ft-sug">${sug}</div>
+<div id="ftMore">${fnMoreH(n)}</div></div>`}
+function fnVerbSug(v){const q=String(v||'').trim().toLowerCase();const L=q?FT_LIB.filter(x=>x.verb.toLowerCase().startsWith(q)||x.label.toLowerCase().startsWith(q)):[];const shown=L.slice(0,8);
+ return shown.length&&!(shown.length===1&&shown[0].verb.toLowerCase()===q&&false)?`<div class="small mut">From the library</div><div class="chips">${shown.map(x=>`<button class="chip" data-act="ftUse" data-lib="${x.id}" title="${esc(x.def)}">${esc(x.label)}</button>`).join('')}</div>`:`<button class="linkb small" data-act="ftPane" data-v="lib">Browse the verb library</button>`}
+function fnMoreH(n){const e=fnLib(n),fl=fnFlags(n);
+ const flags=`<div id="ftFlags">${fl.length?`<ul class="spf">${fl.map(f=>`<li>${tagH(f.sev)} ${esc(f.msg)}${f.fix?` <button class="linkb" data-act="ftQual" data-id="${n.id}" data-w="${esc(f.fix.w)}">Move "${esc(f.fix.w)}" to Qualities</button>`:''}</li>`).join('')}</ul>`:'<p class="ok small">No issues flagged.</p>'}</div>`;
+ const def=e?`<p class="small"><b>${esc(e.label)}.</b> ${esc(e.def)} <span class="mut">Examples: ${esc(e.ex)}</span></p>`:'';
+ const mechs=e?e.mech:[];const motion=n.dof!=null;
+ let mot='';
+ if(motion){const cur=V.ft.mech[n.id]||0;mot=`<h3 class="ish">Motion</h3><p class="small">Set what this function leaves free. A function that moves a part frees only the motion it needs. A function that holds a part frees nothing.</p>${fnTiles(n.dof,true,n.id)}${fnMotionSum(n.dof,mechs[cur])}${mechs.length?fnViewerH('n:'+n.id,mechs,cur):'<p class="small mut">No illustration for this verb yet.</p>'}<button class="linkb small" data-act="ftNoMotion" data-id="${n.id}">This function does not move anything</button>`}
+ else{mot=`${e&&e.flow?`<h3 class="ish">Flow</h3>${fnFlowSVG(e,true)}${fnFlowKey}`:''}<button class="linkb small" data-act="ftMotion" data-id="${n.id}">This function moves a part: define its motion</button>`}
+ const inh=new Set([...fnTagsDeep(n)].filter(t=>!n.tags.includes(t)));
+ const chip=(id,txt,col,w)=>{const on=n.tags.includes(id);return `<button class="tchip${on?' on':''}${inh.has(id)?' inh':''}" data-act="ftTag" data-id="${n.id}" data-t="${id}" aria-pressed="${on}">${col?`<i class="ftd" style="background:${col}"></i>`:''}${esc(txt)}${w!=null?` <span class="mut">${w}</span>`:''}${inh.has(id)&&!on?' <span class="mut">(from a task)</span>':''}</button>`};
+ const trace=`<h3 class="ish">Traces to</h3><p class="small">Tag the requirements this function delivers. Tags on tasks also count for the function above them.</p>${S.crs.length?`<div class="small mut">Customer requirements</div><div class="chips">${[...S.crs].filter(c=>c.text.trim()).sort((a,b)=>(b.weight||0)-(a.weight||0)).map(c=>chip(c.id,c.text,crColor(c),c.weight)).join('')}</div>`:'<p class="small mut">No customer requirements yet. Add them in the HoQ.</p>'}${S.ers.length?`<div class="small mut">Engineering requirements</div><div class="chips">${S.ers.filter(x=>x.name.trim()).map(x=>chip(x.id,x.name,'',null)).join('')}</div>`:''}`;
+ const qual=n.q.length?`<h3 class="ish">Qualities</h3><p class="small">How well this function must work. Qualities are not functions. Each one needs a customer requirement that explains why it matters and a constellation of independent engineering requirements that together predict it.</p><div class="chips">${n.q.map(w=>`<span class="chip static">${esc(w)} <button class="linkb" data-act="ftQdel" data-id="${n.id}" data-w="${esc(w)}" aria-label="Remove ${esc(w)}">×</button></span>`).join('')}</div>`:'';
+ const others=fnAll().filter(x=>x!==n&&!fnDesc(n).includes(x)&&!n.deps.includes(x.id)&&fnText(x));const need=fnDependents(n,false);
+ const deps=`<h3 class="ish">Depends on</h3><p class="small">Functions that must work before this one can be built or tested. The prototyping plan moves functions that many others depend on earlier.</p>${n.deps.length?`<div class="chips">${n.deps.map(id=>fnById(id)).filter(Boolean).map(x=>`<span class="chip static">${esc(fnCap(fnText(x)))} <button class="linkb" data-act="ftDepDel" data-id="${n.id}" data-d="${x.id}" aria-label="Remove dependency on ${esc(fnText(x))}">×</button></span>`).join('')}</div>`:''}<label class="ftf wide"><span class="sr">Add a dependency</span><select data-ftdep="${n.id}"><option value="">Add a function this one depends on…</option>${others.map(x=>`<option value="${x.id}">${esc('  '.repeat(fnDepth(x))+fnCap(fnText(x)))}</option>`).join('')}</select></label>${need.length?`<p class="small">Needed by: ${need.map(x=>esc(fnCap(fnText(x)))).join('; ')}</p>`:''}`;
+ const risk=`<h3 class="ish">Risk</h3><span class="seg" role="group" aria-label="Risk">${[['','Not set'],['low','Low'],['high','High: prototype first']].map(([v,l])=>`<button data-act="ftRisk" data-id="${n.id}" data-v="${v}" aria-pressed="${n.risk===v}">${l}</button>`).join('')}</span><label class="ft-cots"><input type="checkbox" data-ftcots="${n.id}" ${n.cots?'checked':''}> Off the shelf (COTS): a purchased part or proven module already does this</label>`+deps;
+ const isRoot=!n.parent;
+ const struct=`<h3 class="ish">Structure</h3><div class="irow ft-struct"><button class="ghost sm" data-act="ftAddChild" data-id="${n.id}">+ ${fnDepth(n)===0?'Sub-function':'Task'} under this</button>${isRoot?'':`<button class="ghost sm" data-act="ftAddSib" data-id="${n.id}">+ Sibling</button><button class="ghost sm" data-act="ftMove" data-id="${n.id}" data-d="-1" aria-label="Move up">Move up</button><button class="ghost sm" data-act="ftMove" data-id="${n.id}" data-d="1" aria-label="Move down">Move down</button>${fnDepth(n)>1?`<button class="ghost sm" data-act="ftOut" data-id="${n.id}">Move out a level</button>`:''}${fnPrevSib(n)?`<button class="ghost sm" data-act="ftIn" data-id="${n.id}">Move under the one above</button>`:''}`}<button class="ghost sm del" data-act="ftDel" data-id="${n.id}">${V.ft.pendingDel===n.id?`Confirm: delete${fnDesc(n).length?` with ${fnDesc(n).length} below`:''}`:'Delete'}</button></div>`;
+ return flags+def+mot+qual+trace+risk+`<h3 class="ish">Note</h3><label class="ftf wide"><span class="sr">Note</span><textarea data-f="note" data-id="${n.id}" rows="2" placeholder="Assumptions, open questions, test ideas">${esc(n.note)}</textarea></label>`+struct}
+function fnPrevSib(n){const sib=fnKids(n.parent);const i=sib.indexOf(n);return i>0?sib[i-1]:null}
+function fnLibPane(){const q=V.ft.libQ.trim().toLowerCase(),fam=V.ft.libFam;
+ const L=FT_LIB.filter(x=>(!fam||x.fam===fam)&&(!q||(x.label+' '+x.def+' '+x.ex).toLowerCase().includes(q)));
+ const sel=V.ft.libSel&&FT_LIB.find(x=>x.id===V.ft.libSel);
+ let det='';if(sel){const cur=V.ft.mech['l:'+sel.id]||0;const n=fnById(V.ft.sel);
+  det=`<div class="ft-libdet" id="ftLibDet"><div class="ihd"><h3 class="ish" tabindex="-1" id="ftLibH">${esc(sel.label)}</h3><button class="ghost sm" data-act="ftLibSel" data-lib="">Close</button></div><p class="small">${esc(sel.def)} <span class="mut">Examples: ${esc(sel.ex)}</span></p>
+${sel.dof!=null?`${fnTiles(sel.dof,false)}${fnMotionSum(sel.dof,sel.mech[cur])}${fnViewerH('l:'+sel.id,sel.mech,cur)}`:''}${sel.flow?`${fnFlowSVG(sel,true)}${fnFlowKey}`:''}
+<div class="irow">${n?`<button class="pri sm" data-act="ftUse" data-lib="${sel.id}">Use for "${esc(fnText(n)||'the selected function')}"</button>`:''}${fnRoot()?`<button class="ghost sm" data-act="ftUseNew" data-lib="${sel.id}">Add as a new ${n?(fnDepth(n)===0?'sub-function':'task')+' under the selected function':'sub-function'}</button>`:`<button class="ghost sm" data-act="ftUseNew" data-lib="${sel.id}">Use as the primary function</button>`}</div></div>`}
+ const card=x=>`<button class="ft-lc${V.ft.libSel===x.id?' on':''}" data-act="ftLibSel" data-lib="${x.id}" aria-pressed="${V.ft.libSel===x.id}">${x.mech.length?`<img alt="" data-thumb="${x.mech[0]}" width="120" height="85">`:x.flow?fnFlowSVG(x,false).replace('role="img"','aria-hidden="true"'):''}<span class="ft-lt"><b>${esc(x.label)}</b><span class="small">${esc(x.def)}</span>${x.dof!=null?`<span class="ftn-dof">${fnDofN({dof:x.dof,verb:x.verb,lib:x.id})} DOF</span>`:''}</span></button>`;
+ return `<div class="ft-pane"><div class="ihd"><h2 class="ih" tabindex="-1">Verb library</h2></div><p class="small">Verbs grouped by the functional basis (Hirtz et al., 2002). Motion verbs show the degrees of freedom they define, with an animated example. Other verbs show the flow they act on.</p>
+<label class="ftf wide"><span class="sr">Search verbs</span><input type="search" data-ftlib="q" value="${esc(V.ft.libQ)}" placeholder="Search verbs, for example rotate, store, sense"></label>
+<div class="chips ft-fams" role="group" aria-label="Verb family"><button class="chip${!fam?' on':''}" data-act="ftFam" data-v="" aria-pressed="${!fam}">All</button>${FT_FAM.map(f=>`<button class="chip${fam===f.id?' on':''}" data-act="ftFam" data-v="${f.id}" aria-pressed="${fam===f.id}" title="${esc(f.desc)}">${esc(f.name)}</button>`).join('')}</div>
+${det}${FT_FAM.filter(f=>L.some(x=>x.fam===f.id)).map(f=>`<h3 class="ish">${esc(f.name)}</h3><p class="small mut">${esc(f.desc)}</p><div class="ft-lg">${L.filter(x=>x.fam===f.id).map(card).join('')}</div>`).join('')||'<p class="mut">No verbs match.</p>'}</div>`}
+function fnChecksPane(){const A=fnTreeChecks();const G=['Common mistakes','Structure','Wording','Motion','Traceability','Risk'];
+ return `<div class="ft-pane"><div class="ihd"><h2 class="ih" tabindex="-1">Function tree checks</h2></div>${A.length?G.filter(g=>A.some(x=>x.grp===g)).map(g=>`<h3 class="ish">${g}</h3>${A.filter(x=>x.grp===g).map(x=>`<div class="t gi">${tagH(x.sev)}<span>${esc(x.msg)}${x.id?` <button class="linkb" data-act="ftSel" data-id="${x.id}">Show</button>`:''}</span></div>`).join('')}`).join(''):'<p class="ok">No issues flagged.</p>'}</div>`}
+function fnExportPane(){return `<div class="ft-pane"><div class="ihd"><h2 class="ih" tabindex="-1">Export</h2></div>${FT_FIGS.map(f=>`<div class="ft-fig"><h3 class="ish">${f.title}</h3><p class="small">${f.desc}</p><div class="irow"><button class="ghost sm" data-act="ftPrint" data-fig="${f.id}">Preview</button><button class="ghost sm" data-act="ftSvg" data-fig="${f.id}">SVG</button><button class="ghost sm" data-act="ftPng" data-fig="${f.id}">PNG</button></div></div>`).join('')}
+<h3 class="ish">Text version</h3><p class="small">The accessible alternative to every figure. Paste it under the figure in a report.</p><div class="irow"><button class="ghost sm" data-act="ftCopy">Copy text version</button></div><pre class="ft-out" tabindex="0" aria-label="Text version of the function tree">${esc(fnOutline())}</pre></div>`}
+function fnOutline(){const R=fnRoot();if(!R)return '';const L=[`Primary function: ${fnCap(fnText(R))}.`];fnKids(R.id).forEach(s=>{L.push(`${fnCap(fnText(s))}:`);const w=(id,ind)=>fnKids(id).forEach(k=>{L.push(`${'  '.repeat(ind)}${fnCap(fnText(k))}.`);w(k.id,ind+1)});w(s.id,1)});return L.join('\n')}
+/* ---------- figure ---------- */
+function fnWrap(t,max){const W=String(t).split(/\s+/),L=[];let c='';W.forEach(w=>{if((c+' '+w).trim().length>max&&c){L.push(c);c=w}else c=(c+' '+w).trim()});if(c)L.push(c);return L}
+const fnTagIds=()=>{const m={};S.crs.forEach((c,i)=>m[c.id]='C'+(i+1));S.ers.forEach((e,i)=>m[e.id]='E'+(i+1));return m};
+function fnSVG(mode){const R=fnRoot();if(!R)return '';const paper=mode==='paper';const subs=fnKids(R.id),CW=paper?200:190,G=18,PAD=24,FS=12.5,LH=16,max=paper?28:26;const ID=fnTagIds();
+ const tagLine=n=>{if(!paper)return '';const c=n.tags.filter(t=>t.startsWith('cr')).map(t=>ID[t]).filter(Boolean),e=n.tags.filter(t=>t.startsWith('er')).map(t=>ID[t]).filter(Boolean);const p=[c.join(' '),e.join(' ')].filter(Boolean).join(' · ');const extra=[n.dof?`${fnDofN(n)} DOF`:'',n.q.length?n.q.join(', '):''].filter(Boolean).join(' · ');return [p,extra].filter(Boolean).join(' · ')};
+ const box=(x,y,w,n,b)=>{const t=fnCap(fnText(n));const L=fnWrap(t,b==='root'?Math.round(max*1.6):max);const tl=tagLine(n);const h=L.length*LH+14+(tl?13:0);const k=n.risk==='high';return{h,s:`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#fff" stroke="#0E2236" stroke-width="${k?2.6:b?1.6:1}"/>`+L.map((l,i)=>`<text x="${x+w/2}" y="${y+18+i*LH}" text-anchor="middle" font-size="${FS}" font-weight="${b?500:400}" fill="#0E2236">${esc(l)}</text>`).join('')+(tl?`<text x="${x+w/2}" y="${y+16+L.length*LH+6}" text-anchor="middle" font-size="10" fill="#44505E">${esc(tl)}</text>`:'')+(k&&paper?`<text x="${x+w-6}" y="${y+12}" text-anchor="end" font-size="11" fill="#0E2236">★</text>`:'')}};
+ const W=Math.max(subs.length,1)*(CW+G)-G+PAD*2;let s='',y=PAD;const rw=Math.min(W-PAD*2,440),rb=box((W-rw)/2,y,rw,R,'root');s+=rb.s;y+=rb.h;
+ const yb=y+26;s+=`<line x1="${W/2}" y1="${y}" x2="${W/2}" y2="${y+13}" stroke="#0E2236"/>`;if(subs.length>1)s+=`<line x1="${PAD+CW/2}" y1="${y+13}" x2="${PAD+(subs.length-1)*(CW+G)+CW/2}" y2="${y+13}" stroke="#0E2236"/>`;
+ let H=yb;subs.forEach((sb,i)=>{const x=PAD+i*(CW+G);s+=`<line x1="${x+CW/2}" y1="${y+13}" x2="${x+CW/2}" y2="${yb}" stroke="#0E2236"/>`;const b=box(x,yb,CW,sb,true);s+=b.s;let cy=yb+b.h+10;
+  const walk=(id,ind)=>fnKids(id).forEach(k=>{const ix=x+10+ind*12,w=CW-10-ind*12;const bb=box(ix,cy,w,k,false);s+=`<path d="M${ix-6} ${cy-10} V${cy+bb.h/2} H${ix}" fill="none" stroke="#5A6573"/>`;s+=bb.s;cy+=bb.h+8;walk(k.id,ind+1)});walk(sb.id,0);H=Math.max(H,cy)});
+ if(paper){const crs=S.crs.filter(c=>c.text.trim()),ers=S.ers.filter(e=>e.name.trim());let ly=H+18;const colW=(W-PAD*2-24)/2;const lx1=PAD,lx2=PAD+colW+24;
+  s+=`<line x1="${PAD}" y1="${ly-8}" x2="${W-PAD}" y2="${ly-8}" stroke="#C8CFD7"/>`;
+  s+=`<text x="${lx1}" y="${ly+12}" font-size="11.5" font-weight="500" fill="#0E2236">Customer requirements (weight)</text><text x="${lx2}" y="${ly+12}" font-size="11.5" font-weight="500" fill="#0E2236">Engineering requirements (target)</text>`;
+  const rows=(arr,x,lab,txt)=>{let yy=ly+30;arr.forEach(it=>{fnWrap(`${lab(it)}  ${txt(it)}`,Math.floor(colW/6.1)).forEach((l,i)=>{s+=`<text x="${x+(i?22:0)}" y="${yy}" font-size="10.5" fill="#0E2236">${esc(l)}</text>`;yy+=14})});return yy};
+  const h1=rows(crs,lx1,c=>ID[c.id],c=>`${c.text}${c.weight?` (${c.weight})`:''}`),h2=rows(ers,lx2,e=>ID[e.id],e=>`${e.name}${tgt(e)?`: ${tgt(e)}`:''}`);
+  H=Math.max(h1,h2)+8;s+=`<text x="${lx1}" y="${H}" font-size="10" fill="#44505E">Each box lists the requirements it delivers: customer requirements, then engineering requirements, then DOF and qualities. ★ and a heavy border mark the function to prototype first.</text>`;H+=6}
+ H+=PAD;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Roboto, Arial, sans-serif" role="img" aria-label="Function tree for ${esc(S.meta.title||'the project')}${paper?', with traceability to customer and engineering requirements':''}"><rect width="${W}" height="${H}" fill="#fff"/>${s}</svg>`}
+const FT_SLIDE=['#5B7FA6','#B9785A','#7E9F7A','#8E7CA3','#C4A55E','#5E9C9C','#B5707E','#8C949C'];
+const fnTint=(h,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)+(255-parseInt(h.slice(i,i+2),16))*k).toString(16).padStart(2,'0')).join('');
+function fnSlideSVG(){const R=fnRoot();if(!R)return '';const subs=fnKids(R.id),W=1600,H=900,M=48,G=28,n=Math.max(subs.length,1);const INK='#1a1a1a';
+ const draw=k=>{let o='';const T=(x,y,t,sz,wt,anc)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${wt||'normal'}" fill="${INK}" text-anchor="${anc||'middle'}">${esc(t)}</text>`;
+  const fp=Math.round(30*k),fs=Math.round(23*k),ft=Math.round(20*k),fm=Math.round(15*k);
+  const cw=Math.min(340,(W-M*2-G*(n-1))/n),x0=(W-(n*cw+(n-1)*G))/2,cx=i=>x0+i*(cw+G)+cw/2;
+  const pl=fnWrap(fnCap(fnText(R)),Math.floor(1000/(fp*.56))),pw=Math.min(W-M*2,Math.max(...pl.map(l=>l.length))*fp*.56+80),ph=pl.length*fp*1.3+30;
+  o+=`<rect x="${(W-pw)/2}" y="${M}" width="${pw}" height="${ph}" rx="10" fill="#f3f5f7" stroke="${INK}" stroke-width="2.4"/>`+pl.map((l,i)=>T(W/2,M+15+fp*1.3*(i+.8),l,fp,'bold')).join('');
+  const bus=M+ph+34,sy=bus+34;o+=`<line x1="${W/2}" y1="${M+ph}" x2="${W/2}" y2="${bus}" stroke="${INK}" stroke-width="1.8"/>`;if(n>1)o+=`<line x1="${cx(0)}" y1="${bus}" x2="${cx(n-1)}" y2="${bus}" stroke="${INK}" stroke-width="1.8"/>`;
+  let maxY=sy;const cpl=w=>Math.max(8,Math.floor((w-24)/(ft*.5)));
+  subs.forEach((sb,i)=>{const c=FT_SLIDE[i%FT_SLIDE.length],x=cx(i);o+=`<line x1="${x}" y1="${bus}" x2="${x}" y2="${sy}" stroke="${INK}" stroke-width="1.8"/>`;
+   const sl=fnWrap(fnCap(fnText(sb)),Math.max(8,Math.floor((cw-28)/(fs*.5)))),sh=sl.length*fs*1.3+26;
+   o+=`<rect x="${x-cw/2}" y="${sy}" width="${cw}" height="${sh}" rx="9" fill="#fff" stroke="${INK}" stroke-width="2"/>`+sl.map((l,j)=>T(x,sy+15+fs*1.3*(j+.85),l,fs,'500')).join('');
+   const K=fnKids(sb.id);let y=sy+sh;if(K.length){const tw=cw*.88;const boxes=[];let yy=y+26;K.forEach(t=>{const hi=t.risk==='high'||fnDesc(t).some(z=>z.risk==='high');const tl=fnWrap(fnCap(fnText(t)),cpl(tw)-(hi?3:0)),more=fnDesc(t).length;const th=tl.length*ft*1.3+22+(more?fm*1.3:0);boxes.push({t,tl,th,y:yy,hi,more});yy+=th+18});
+    const last=boxes[boxes.length-1];o+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${last.y+last.th/2}" stroke="${INK}" stroke-width="1.8"/>`;
+    boxes.forEach(b=>{o+=`<rect x="${x-tw/2}" y="${b.y}" width="${tw}" height="${b.th}" rx="9" fill="${fnTint(c,.82)}" stroke="${c}" stroke-width="3"/>`+b.tl.map((l,j)=>T(x,b.y+11+ft*1.3*(j+.85),l,ft)).join('')+(b.more?`<text x="${x}" y="${b.y+b.th-11}" font-size="${fm}" fill="#555555" text-anchor="middle">+${b.more} more</text>`:'');
+     if(b.hi)o+=`<text x="${x+tw/2-12}" y="${b.y+ft*1.05}" text-anchor="end" font-size="${ft}" fill="${c}">★</text>`});
+    y=last.y+last.th}
+   maxY=Math.max(maxY,y)});
+  return {o,maxY}};
+ let k=1.3,r=draw(k);while(r.maxY>H-M&&k>.5){k-=.05;r=draw(k)}
+ const dy=Math.max(0,(H-M-r.maxY)/4);
+ const leg=fnAll().some(z=>z.risk==='high')?`<text x="${W-M}" y="${H-22}" text-anchor="end" font-size="18" fill="#555555">★ Prototype first</text>`:'';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Roboto, Arial, sans-serif" role="img" aria-label="Function tree for ${esc(S.meta.title||'the project')}, slide version"><rect width="${W}" height="${H}" fill="#fff"/><g transform="translate(0 ${dy.toFixed(0)})">${r.o}</g>${leg}</svg>`}
+const FT_FIGS=[
+ {id:'paper',title:'Report figure with traceability',desc:'Monochrome, sized for a report page. Each box lists the customer requirements (C1, C2) and engineering requirements (E1, E2) it delivers, with a key below. ★ marks the function to prototype first.',svg:()=>fnSVG('paper')},
+ {id:'slide',title:'Slide figure',desc:'16:9 for PowerPoint or Google Slides, in the style of the Canvas figures. One muted color per sub-function, tinted task cards, large type, no tags. Deeper levels show as "+n more". A star marks the function to prototype first.',svg:fnSlideSVG},
+ {id:'plain',title:'Plain tree',desc:'Monochrome tree with no tags, matching the Canvas example figure.',svg:()=>fnSVG('plain')}
+];
+/* ---------- guide ---------- */
+const FGUIDE=[
+ {sel:'.ftt-root>.ftn,.ft-empty .pri',title:'Define the primary function',body:`<p>Identify the main goal of the product in one statement: <b>[Verb] [noun]</b>. The primary function defines what the solution does and sets the scope of the design project: every function below it must serve it, and anything outside it is out of scope. The problem statement defines the problem.</p><p>Car example. Problem statement: "People with young children need a way to safely transport the entire family." Primary function: "Transport people on roads."</p><p>Keep it broad, qualitative, and focused on what the product does, not how.</p>`,stat:()=>{const R=fnRoot();return R?`Primary function: ${fnCap(fnText(R))||'empty'}.`:'No primary function yet.'}},
+ {sel:'.ftt-cols>li>.ftn,.ftt-addsub button',title:'Break it into sub-functions',body:`<p>Ask: what must the system do to accomplish the primary function? Each sub-function is an independent task that, together with the others, fulfills it.</p><p>Check that sub-functions are <b>necessary</b> (each contributes directly), <b>independent</b> (no overlap), and <b>comprehensive</b> (together they cover everything). Three to six is typical.</p><p>Avoid design decisions: "Provide power", not "Use a battery".</p>`,stat:()=>{const R=fnRoot();return R?`${fnKids(R.id).length} sub-functions.`:'Add the primary function first.'}},
+ {sel:'.ftl .ftn,.ftt-add',title:'Decompose into tasks',body:`<p>For each sub-function, identify the tasks required to achieve it, in the same format: <b>[Verb] [noun] [context]</b>.</p><p>Tasks should be specific enough to guide design or testing, and still solution neutral: "Store energy", not "Use a lithium-ion battery". Stop decomposing when a task is specific enough to test.</p><p>A node with a single child restates its parent. Add its siblings or merge it.</p>`,stat:()=>`${fnAll().filter(n=>fnDepth(n)>=2).length} tasks.`},
+ {sel:'.ftn.f-crit,.ftn.f-warn',title:'Check the wording',body:`<p>Flagged nodes show ⚠. Select one to see why.</p><p>Watch for the common traps:</p><ul><li>An objective instead of a function: "Ensure safety". Safety is an objective. Capture it in a customer requirement and keep the functions that deliver it: "Detect obstacles", "Stop motion on command".</li><li>A part instead of a function: "Battery". Ask what it does: "Store energy".</li><li>A design decision: "Use a servo".</li><li>A team activity: "Design robot", "Test prototype".</li><li>A constraint or target: "Weigh less than 2 kg", "Maximize speed". Those belong in the specification sheet.</li><li>A property or a negative: "Be lightweight", "Not tip over".</li><li>Two functions in one node.</li></ul><p>A quality word describes how well, not what. "Smooth" is not a function. Ask what the customer cares about that requires it, capture that in a customer requirement, and measure it with a constellation of independent engineering requirements.</p>`,stat:()=>{const n=fnAll().filter(n=>fnSev(n)).length;return n?`${n} node${n>1?'s':''} flagged.`:'No wording flags.'}},
+ {sel:'.ftn-dof,.dof6',title:'Define the motion',body:`<p>Some functions move a part. Select one and set the six tiles: <b>Slide X, Y, Z</b> and <b>Turn X, Y, Z</b>. A free tile is a degree of freedom the function needs. Every other motion must be removed.</p><p>The animation shows one way to embody that motion, using the same joints as SolidWorks mates. It is an example, not a decision. Mechanisms are chosen later in the Morph Chart.</p>`,stat:()=>`${fnAll().filter(n=>n.dof).length} functions with motion defined.`},
+ {sel:'.ft-cov',title:'Trace to requirements',body:`<p>Tag each function with the customer requirements it delivers and the engineering requirements that measure it. Tags are manual on purpose. The tree and the HoQ describe the same design from two directions, and the team decides how they connect.</p><p>Read the coverage table. A customer requirement with no functions is a gap. A sub-function no requirement asks for needs a reason to exist, or it enables another function.</p>`,stat:()=>{const t=new Set();fnAll().forEach(n=>n.tags.forEach(x=>t.add(x)));const g=S.crs.filter(c=>c.text.trim()&&!t.has(c.id)).length;return S.crs.length?(g?`${g} customer requirement${g>1?'s':''} not traced.`:'Every customer requirement is traced.'):'Add customer requirements in the HoQ first.'}},
+ {sel:'.ftk',title:'Identify the killer experiment',body:`<p>Some functions are easy to solve with a trivial embodiment, such as a spring that returns a lever. Others are risky or depend on subsystems that are not yet defined.</p><p>Mark the riskiest function <b>High: prototype first</b>. That is the killer experiment. Prove it early, before investing in the easy subsystems.</p><p>Mark functions a purchased part or proven module already performs as <b>Off the shelf (COTS)</b>. They are low risk: verify them, do not prototype them. Add <b>Depends on</b> links where one function cannot be built or tested until another works. The <b>Plan</b> tab turns these flags into a prototyping plan: prototype first, prototype early, buy and verify, build later.</p><p>The function tree is a living document. Update it as requirements and constraints change.</p>`,stat:()=>{const h=fnAll().filter(n=>n.risk==='high');return h.length?`Prototype first: ${h.map(n=>fnCap(fnText(n))).join('; ')}.`:'No function marked high risk yet.'}}
+];
+function fnGuideH(){if(!V.ft.guide.on)return '';const g=FGUIDE[V.ft.guide.i];
+ return `<div class="ft-guide" id="ftGuide"><div class="gh"><span class="gk">Guided walkthrough · ${V.ft.guide.i+1} of ${FGUIDE.length}</span><button class="ghost sm" data-act="guideClose" aria-label="Close guide">Close</button></div><h2 id="gT" tabindex="-1">${g.title}</h2>${g.body}<p class="gstat">${esc(g.stat())}</p><div class="gn"><button class="ghost sm" data-act="guidePrev" ${V.ft.guide.i?'':'disabled'}>Back</button><button class="pri sm" data-act="guideNext" ${V.ft.guide.i<FGUIDE.length-1?'':'disabled'}>Next</button></div></div>`}
+function fnSpot(){document.querySelectorAll('#pFt .gspot').forEach(e=>e.classList.remove('gspot'));if(!V.ft.guide.on)return;const g=FGUIDE[V.ft.guide.i];const el=[...document.querySelectorAll(g.sel.split(',').map(x=>'#pFt '+x).join(','))];el.slice(0,12).forEach(e=>e.classList.add('gspot'))}
+/* ---------- render ---------- */
+function ftH(){const A=fnTreeChecks(),nw=A.filter(x=>x.sev!=='note').length;const P=V.ft.pane;
+ const tab=(v,l)=>`<button role="tab" class="ftab" data-act="ftPane" data-v="${v}" aria-selected="${P===v}" tabindex="${P===v?0:-1}" id="ftt-${v}" aria-controls="ftPaneB">${l}</button>`;
+ return `<div class="ft"><div class="ft-main"><div class="sp-top"><div><div class="kicker">Function tree</div><h1>${esc(S.meta.title||'Untitled project')}</h1><p class="lead">A functions tree breaks the primary function into sub-functions and tasks, from what the product does down to tasks specific enough to guide design or testing. Every node is <b>[Verb] [noun]</b>, solution neutral, with no design decisions.</p></div></div>
+<section class="ft-tree" aria-label="Function tree">${fnTreeH()}</section>${fnCovH()}</div>
+<aside class="ft-side" aria-label="Function tree tools">${fnGuideH()}<div class="ftabs" role="tablist" aria-label="Function tree panels">${tab('node','Function')}${tab('lib','Library')}${tab('checks',`Checks${nw?` <span class="cnt">${nw}</span>`:''}`)}${tab('plan','Plan')}${tab('export','Export')}</div><div id="ftPaneB" role="tabpanel" aria-labelledby="ftt-${P}">${P==='lib'?fnLibPane():P==='checks'?fnChecksPane():P==='export'?fnExportPane():P==='plan'?fnPlanPane():fnNodePane()}</div></aside></div>`}
+let ftViewer=null;
+function renderFt(){const el=$('#pFt');if(!el)return;const old=ftViewer;el.innerHTML=ftH();fnSpot();ftMount(old);ftThumbs()}
+function fnOnMap(viewer,dof){const free=new Set(dof||[]);const keys=viewer.keys;const on={};const used=new Set();keys.forEach(k=>{if(free.has(k)){on[k]=true;used.add(k)}});keys.forEach(k=>{if(on[k])return;const alt=[...free].find(f=>f[0]===k[0]&&!used.has(f)&&!keys.includes(f));if(alt){on[k]=true;used.add(alt)}else on[k]=false});return on}
+function ftMount(old){const host=document.getElementById('ftView');if(!host){if(old){old.destroy();ftViewer=null}return}
+ const key=host.dataset.key,mech=host.dataset.mech;const dof=key.startsWith('n:')?(fnById(key.slice(2))||{}).dof:(FT_LIB.find(x=>'l:'+x.id===key)||{}).dof;
+ FTM.load().then(()=>{if(!document.body.contains(host))return;let v=old&&old.key===key&&old.id===mech?old:null;if(old&&!v){old.destroy()}
+  if(v)v.rehost(host);else{host.innerHTML='';v=FTM.view(host,mech,{play:false});v.key=key}
+  ftViewer=v;const on=fnOnMap(v,dof);v.keys.forEach(k=>v.set(k,!!on[k]));const pb=$('#ftPlay');if(pb){pb.setAttribute('aria-pressed',v.playing);pb.textContent=v.playing?'Pause':'Play'}
+ }).catch(()=>{host.innerHTML='<p class="small mut">The animation needs an internet connection the first time it loads. The degree of freedom tiles above still describe the motion.</p>'})}
+function ftThumbs(){const imgs=document.querySelectorAll('#pFt img[data-thumb]');if(!imgs.length)return;FTM.load().then(()=>{let i=0;const step=()=>{const b=[...imgs].slice(i,i+4);b.forEach(im=>{if(document.body.contains(im))im.src=FTM.thumb(im.dataset.thumb)});i+=4;if(i<imgs.length)requestAnimationFrame(step)};step()}).catch(()=>{})}
+function ftLight(n,f){persist();const card=document.querySelector(`#pFt .ftn[data-id="${n.id}"]`);if(card&&!card.classList.contains('ftn-ed')){const t=document.createElement('div');t.innerHTML=fnCard(n);card.replaceWith(t.firstChild)}
+ const p=$('#ftPrev');if(p)p.innerHTML=esc(fnCap(fnText(n)))||'<span class="ph">[Verb] [noun]</span>';
+ if(f==='verb'){const sg=$('#ftSug');if(sg)sg.innerHTML=fnVerbSug(n.verb)}
+ clearTimeout(ftLight.t);ftLight.t=setTimeout(()=>{const ec=document.querySelector(`#pFt .ftn-ed[data-id="${n.id}"]`);if(ec){const sv=fnSev(n);ec.classList.toggle('f-crit',sv==='crit');ec.classList.toggle('f-warn',sv==='warn');let fg=ec.querySelector('.ftn-flag');if(sv&&!fg){fg=document.createElement('span');fg.className='ftn-flag';fg.setAttribute('aria-hidden','true');fg.textContent='⚠';ec.prepend(fg)}else if(!sv&&fg)fg.remove()}const m=$('#ftMore');if(m&&!m.contains(document.activeElement)){const old=ftViewer;m.innerHTML=fnMoreH(n);ftMount(old)}else{const fl=$('#ftFlags');if(fl){const t=document.createElement('div');t.innerHTML=fnMoreH(n);const nf=t.querySelector('#ftFlags');if(nf)fl.replaceWith(nf)}}fnSpot()},300)}
+document.addEventListener('input',ev=>{const t=ev.target;if(!t.closest||!t.closest('#pFt'))return;
+ if(t.dataset.ftlib==='q'){V.ft.libQ=t.value;clearTimeout(ftLight.q);ftLight.q=setTimeout(()=>{const pos=t.selectionStart;renderFt();const i=document.querySelector('#pFt [data-ftlib="q"]');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}},250);return}
+ const f=t.dataset.f,n=f&&fnById(t.dataset.id);if(!n)return;n[f]=t.value;
+ if(f==='verb'){const e=fnLib(n);const was=n.lib;n.lib=e?e.id:'';if(e&&e.id!==was&&!n.dofSet)n.dof=e.dof?[...e.dof]:null}
+ ftLight(n,f)});
+document.addEventListener('change',ev=>{const t=ev.target;if(!t.dataset||!t.dataset.ftmech)return;const key=t.dataset.ftmech;V.ft.mech[key.startsWith('n:')?key.slice(2):key]=+t.value;renderFt();const s=document.querySelector(`#pFt [data-ftmech="${CSS.escape(key)}"]`);if(s)s.focus()});
+document.addEventListener('change',ev=>{const t=ev.target;if(!t.dataset)return;if(t.dataset.ftdep!==undefined){const n=fnById(t.dataset.ftdep);if(n&&t.value&&!n.deps.includes(t.value)){n.deps.push(t.value);persist();renderFt();const s=document.querySelector(`#pFt [data-ftdep="${n.id}"]`);if(s)s.focus()}}else if(t.dataset.ftcots!==undefined){const n=fnById(t.dataset.ftcots);if(n){n.cots=t.checked;persist();renderFt();const c=document.querySelector(`#pFt [data-ftcots="${n.id}"]`);if(c)c.focus()}}});
+document.addEventListener('toggle',ev=>{const d=ev.target;if(d&&d.dataset&&'ftcov' in d.dataset)V.ft.cov=d.open},true);
+document.addEventListener('keydown',ev=>{const t=ev.target;if(!t.classList||!t.classList.contains('ftab'))return;const T=[...document.querySelectorAll('#pFt .ftab')],i=T.indexOf(t);const j=ev.key==='ArrowRight'?(i+1)%T.length:ev.key==='ArrowLeft'?(i-1+T.length)%T.length:ev.key==='Home'?0:ev.key==='End'?T.length-1:-1;if(j<0)return;ev.preventDefault();V.ft.pane=T[j].dataset.v;renderFt();const nt=document.getElementById('ftt-'+V.ft.pane);if(nt)nt.focus()});
+document.addEventListener('keydown',ev=>{const t=ev.target;if(!t.closest||!t.closest('#pFt .ftn-ed'))return;if(ev.key==='Escape'){ev.preventDefault();act.ftDesel();return}if(ev.key==='Enter'){ev.preventDefault();const o=['verb','noun','ctx'],i=o.indexOf(t.dataset.f);if(i<2){const nx=t.closest('.ftn-ed').querySelector(`[data-f="${o[i+1]}"]`);if(nx){nx.focus();nx.select()}}else act.ftDesel()}});
+const ftSel=(id,pane)=>{V.ft.sel=id;V.ft.pendingDel=null;if(pane!==false)V.ft.pane='node'};
+Object.assign(act,{
+ ftAddRoot(){const n=fnNew(null);S.ft.nodes.unshift(n);ftSel(n.id);persist();renderFt();const i=document.querySelector('#pFt .ftn-ed [data-f="verb"]');if(i)i.focus()},
+ ftSel(b){ftSel(b.dataset.id);renderFt();const i=document.querySelector('#pFt .ftn-ed [data-f="verb"]');if(i){i.scrollIntoView({block:'nearest',inline:'nearest'});i.focus({preventScroll:true});const L=i.value.length;try{i.setSelectionRange(L,L)}catch(e){}}},
+ ftDesel(){const id=V.ft.sel;V.ft.sel=null;V.ft.pendingDel=null;renderFt();const c=document.querySelector(`#pFt .ftn[data-id="${id}"]`);if(c)c.focus()},
+ ftPane(b){V.ft.pane=b.dataset.v;renderFt();const h=document.querySelector('#pFt .ft-pane .ih');if(h)h.focus({preventScroll:true})},
+ ftAddChild(b){const p=fnById(b.dataset.id);if(!p)return;const n=fnNew(p.id);const D=fnDesc(p);const last=D.length?D[D.length-1]:p;S.ft.nodes.splice(S.ft.nodes.indexOf(last)+1,0,n);ftSel(n.id);persist();renderFt();const i=document.querySelector('#pFt .ftn-ed [data-f="verb"]');if(i)i.focus()},
+ ftAddSib(b){const s=fnById(b.dataset.id);if(!s)return;const n=fnNew(s.parent);const D=fnDesc(s);const last=D.length?D[D.length-1]:s;S.ft.nodes.splice(S.ft.nodes.indexOf(last)+1,0,n);ftSel(n.id);persist();renderFt();const i=document.querySelector('#pFt .ftn-ed [data-f="verb"]');if(i)i.focus()},
+ ftMove(b){const n=fnById(b.dataset.id),d=+b.dataset.d;const sib=fnKids(n.parent),i=sib.indexOf(n),j=i+d;if(j<0||j>=sib.length)return;const o=sib[j];const A=S.ft.nodes;const blk=x=>[x,...fnDesc(x)];const bn=blk(n),bo=blk(o);const rest=A.filter(x=>!bn.includes(x)&&!bo.includes(x));const anchor=A.indexOf(d<0?o:n);const pre=A.slice(0,anchor).filter(x=>rest.includes(x)),post=rest.filter(x=>!pre.includes(x));S.ft.nodes=[...pre,...(d<0?[...bn,...bo]:[...bo,...bn]),...post];persist();renderFt();const t=document.querySelector(`#pFt [data-act="ftMove"][data-d="${d}"]`);if(t)t.focus()},
+ ftOut(b){const n=fnById(b.dataset.id);const p=fnById(n.parent);if(!p||!p.parent)return;n.parent=p.parent;const blk=[n,...fnDesc(n)];S.ft.nodes=S.ft.nodes.filter(x=>!blk.includes(x));const D=fnDesc(p);const last=D.length?D[D.length-1]:p;S.ft.nodes.splice(S.ft.nodes.indexOf(last)+1,0,...blk);persist();renderFt()},
+ ftIn(b){const n=fnById(b.dataset.id),p=fnPrevSib(n);if(!p)return;n.parent=p.id;persist();renderFt()},
+ ftDel(b){const n=fnById(b.dataset.id);if(!n)return;const D=fnDesc(n);if(V.ft.pendingDel!==n.id&&(D.length||fnText(n))){V.ft.pendingDel=n.id;renderFt();const c=document.querySelector('#pFt [data-act="ftDel"]');if(c)c.focus();return}
+  const gone=new Set([n.id,...D.map(x=>x.id)]);S.ft.nodes=S.ft.nodes.filter(x=>!gone.has(x.id));S.ft.nodes.forEach(x=>x.deps=x.deps.filter(d=>!gone.has(d)));V.ft.sel=n.parent||null;V.ft.pendingDel=null;persist();renderFt();toast('Deleted');const c=document.querySelector(`#pFt .ftn[data-id="${V.ft.sel}"]`)||document.querySelector('#pFt .ftt-addsub button,#pFt [data-act="ftAddRoot"]');if(c)c.focus()},
+ ftDof(b){const n=fnById(b.dataset.id),k=b.dataset.k;if(!n||!n.dof)return;n.dof=n.dof.includes(k)?n.dof.filter(x=>x!==k):[...n.dof,k];n.dofSet=true;persist();renderFt();const t=document.querySelector(`#pFt [data-act="ftDof"][data-k="${k}"]`);if(t)t.focus()},
+ ftMotion(b){const n=fnById(b.dataset.id);const e=fnLib(n);n.dof=e&&e.dof?[...e.dof]:[];n.dofSet=true;persist();renderFt();const t=document.querySelector('#pFt .dof6 .dt');if(t)t.focus()},
+ ftNoMotion(b){const n=fnById(b.dataset.id);n.dof=null;n.dofSet=true;persist();renderFt();const t=document.querySelector('#pFt [data-act="ftMotion"]');if(t)t.focus()},
+ ftTag(b){const n=fnById(b.dataset.id),t=b.dataset.t;n.tags=n.tags.includes(t)?n.tags.filter(x=>x!==t):[...n.tags,t];persist();renderFt();const c=document.querySelector(`#pFt [data-act="ftTag"][data-t="${t}"]`);if(c)c.focus()},
+ ftRisk(b){const n=fnById(b.dataset.id);n.risk=b.dataset.v;persist();renderFt();const c=document.querySelector(`#pFt [data-act="ftRisk"][data-v="${b.dataset.v}"]`);if(c)c.focus()},
+ ftQual(b){const n=fnById(b.dataset.id),w=b.dataset.w;const re=new RegExp('\\s*\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');['verb','noun','ctx'].forEach(f=>{n[f]=String(n[f]||'').replace(re,'').replace(/\s{2,}/g,' ').trim()});if(!n.q.includes(w.toLowerCase()))n.q.push(w.toLowerCase());persist();renderFt();toast(`Moved "${w}" to Qualities`);const c=document.querySelector('#pFt [data-act="ftQdel"]');if(c)c.focus()},
+ ftDepDel(b){const n=fnById(b.dataset.id);n.deps=n.deps.filter(x=>x!==b.dataset.d);persist();renderFt();const s=document.querySelector(`#pFt [data-ftdep="${n.id}"]`);if(s)s.focus()},
+ ftPlanCopy(){copyText(fnPlanText())},
+ ftPlanPrint(b){V.ovFrom=b;$('#ovT').textContent='Prototyping plan';$('#ovB').innerHTML='<button class="ghost sm" data-act="ftPlanCopy">Copy as text</button>';$('#ovS').innerHTML=`<div class="prpage ft-planp"><h1>Prototyping plan</h1><p>${esc(S.meta.title||'')}${S.meta.team?' · '+esc(S.meta.team):''}</p>${fnPlanPane().replace(/<div class="irow">[\s\S]*?<\/div><\/div>$/,'</div>').replace(/<button class="linkb ft-pt"[^>]*>([^<]*)<\/button>/g,'<b>$1</b>').replace(/<h2[^>]*>Prototyping plan<\/h2>/,'')}</div>`;$('#ov').hidden=false;document.body.style.overflow='hidden';const c=document.querySelector('#ov [data-act="closeOv"]');if(c)c.focus()},
+ ftQdel(b){const n=fnById(b.dataset.id);n.q=n.q.filter(x=>x!==b.dataset.w);persist();renderFt()},
+ ftUse(b){const e=FT_LIB.find(x=>x.id===b.dataset.lib),n=fnById(V.ft.sel);if(!e||!n)return;n.verb=e.verb;if(!String(n.noun||'').trim())n.noun=e.noun;n.lib=e.id;n.dof=e.dof?[...e.dof]:null;n.dofSet=false;V.ft.pane='node';persist();renderFt();const i=document.querySelector('#pFt .ftn-ed [data-f="noun"]');if(i){i.focus();i.select()}},
+ ftUseNew(b){const e=FT_LIB.find(x=>x.id===b.dataset.lib);if(!e)return;const R=fnRoot();const par=R?(fnById(V.ft.sel)||R):null;const n=fnNew(par?par.id:null,{verb:e.verb,noun:e.noun,lib:e.id,dof:e.dof?[...e.dof]:null});if(!par)S.ft.nodes.unshift(n);else{const D=fnDesc(par);const last=D.length?D[D.length-1]:par;S.ft.nodes.splice(S.ft.nodes.indexOf(last)+1,0,n)}ftSel(n.id);persist();renderFt();const i=document.querySelector('#pFt .ftn-ed [data-f="noun"]');if(i){i.focus();i.select()}},
+ ftLibSel(b){V.ft.libSel=b.dataset.lib||null;renderFt();const h=document.getElementById(V.ft.libSel?'ftLibH':'');if(h){h.focus();h.scrollIntoView({block:'nearest'})}else{const c=document.querySelector('#pFt .ft-lc');if(c)c.focus()}},
+ ftFam(b){V.ft.libFam=b.dataset.v;renderFt();const c=document.querySelector(`#pFt [data-act="ftFam"][data-v="${b.dataset.v}"]`);if(c)c.focus()},
+ ftPlay(b){if(!ftViewer)return;ftViewer.play(!ftViewer.playing);b.setAttribute('aria-pressed',ftViewer.playing);b.textContent=ftViewer.playing?'Pause':'Play'},
+ ftTurn(b){if(ftViewer)ftViewer.turn(+b.dataset.d)},
+ ftCopy(){copyText(fnOutline())},
+ ftSvg(b){const f=FT_FIGS.find(x=>x.id===(b&&b.dataset.fig))||FT_FIGS[0];saveFile(`${slug()}_function-tree-${f.id}.svg`,f.svg())},
+ async ftPng(b){const f=FT_FIGS.find(x=>x.id===(b&&b.dataset.fig))||FT_FIGS[0];try{saveFile(`${slug()}_function-tree-${f.id}.png`,await pngOf(f.svg(),f.id==='slide'?1.2:3))}catch(e){toast('PNG export failed. Use SVG.')}},
+ ftPrint(b){const f=FT_FIGS.find(x=>x.id===b.dataset.fig)||FT_FIGS[0];V.ovFrom=b;$('#ovT').textContent=f.title;$('#ovB').innerHTML=`<button class="ghost sm" data-act="ftSvg" data-fig="${f.id}">SVG</button><button class="ghost sm" data-act="ftPng" data-fig="${f.id}">PNG</button>`;$('#ovS').innerHTML=`<div class="prpage ft-prv">${f.svg()}</div><div class="alt"><b>Text version</b><pre>${esc(fnOutline())}</pre></div>`;$('#ov').hidden=false;document.body.style.overflow='hidden';const c=document.querySelector('#ov [data-act="closeOv"]');if(c)c.focus()}
+});
+
+SAMPLE.ft={nodes:[
+ {id:'fn-r',parent:null,verb:'Deliver',noun:'food',ctx:'to a study spot',lib:'deliver',dof:null,tags:['cr-c3','cr-c7','er-e2','er-e9'],q:[],risk:'',note:'Primary function. The problem statement is about lost study time. This is what the solution does.'},
+ {id:'fn-a',parent:'fn-r',verb:'Generate',noun:'lift',ctx:'',lib:'generate',dof:null,tags:['er-e7'],q:[],risk:'',note:''},
+ {id:'fn-a1',parent:'fn-a',verb:'Store',noun:'energy',ctx:'',lib:'store-energy',dof:null,tags:['er-e12'],q:[],risk:'',note:'',cots:true,risk:'low'},
+ {id:'fn-a2',parent:'fn-a',verb:'Convert',noun:'electrical energy to thrust',ctx:'',lib:'convert-electrical-to-mechanical',dof:null,tags:['er-e3','er-e12'],q:[],risk:'',note:'',cots:true,risk:'low'},
+ {id:'fn-a3',parent:'fn-a',verb:'Regulate',noun:'thrust',ctx:'',lib:'regulate',dof:null,tags:['cr-c6','er-e6'],q:[],risk:'',note:'',risk:'low'},
+ {id:'fn-b',parent:'fn-r',verb:'Navigate',noun:'to the study spot',ctx:'',lib:'',dof:null,tags:['cr-c4','er-e4'],q:[],risk:'',note:''},
+ {id:'fn-b1',parent:'fn-b',verb:'Sense',noun:'position',ctx:'',lib:'sense',dof:null,tags:['er-e4'],q:[],risk:'',note:'',cots:true,risk:'low'},
+ {id:'fn-b2',parent:'fn-b',verb:'Detect',noun:'obstacles',ctx:'',lib:'detect',dof:null,tags:['cr-c1'],q:[],risk:'',note:'',risk:'high'},
+ {id:'fn-b3',parent:'fn-b',verb:'Decide',noun:'flight path',ctx:'',lib:'decide',dof:null,tags:['cr-c3','er-e2'],q:[],risk:'',note:'',deps:['fn-b1','fn-b2']},
+ {id:'fn-c',parent:'fn-r',verb:'Contain',noun:'food',ctx:'',lib:'contain',dof:null,tags:['cr-c5'],q:[],risk:'',note:''},
+ {id:'fn-c1',parent:'fn-c',verb:'Insulate',noun:'food',ctx:'',lib:'insulate',dof:null,tags:['cr-c2','er-e1'],q:[],risk:'',note:'',risk:'low'},
+ {id:'fn-c2',parent:'fn-c',verb:'Hold',noun:'box level',ctx:'in flight',lib:'hold',dof:[],tags:['cr-c5','er-e5'],q:[],risk:'',note:'',risk:'low'},
+ {id:'fn-c3',parent:'fn-c',verb:'Shield',noun:'food from rain',ctx:'',lib:'',dof:null,tags:['cr-c9','er-e11'],q:[],risk:'',note:'',risk:'low'},
+ {id:'fn-c4',parent:'fn-c',verb:'Load',noun:'payload',ctx:'between trips',lib:'load',dof:null,tags:['cr-c8','er-e10'],q:[],risk:'',note:'',deps:['fn-d2'],risk:'low'},
+ {id:'fn-d',parent:'fn-r',verb:'Release',noun:'payload',ctx:'at the study spot',lib:'release',dof:null,tags:['cr-c4'],q:[],risk:'',note:''},
+ {id:'fn-d1',parent:'fn-d',verb:'Lower',noun:'payload to the ground',ctx:'',lib:'lower',dof:['rx','ty'],dofSet:false,tags:['cr-c1','er-e8','er-e5'],q:['gently'],risk:'high',note:'Killer experiment: lower a full box on the tether and measure descent speed and tilt at touchdown.',deps:['fn-c2']},
+ {id:'fn-d2',parent:'fn-d',verb:'Detach',noun:'payload',ctx:'',lib:'',dof:null,tags:['cr-c4'],q:[],risk:'',note:'',deps:['fn-d1']},
+ {id:'fn-d3',parent:'fn-d',verb:'Retract',noun:'tether',ctx:'',lib:'',dof:null,tags:['er-e2'],q:[],risk:'',note:'',deps:['fn-d1'],risk:'low'},
+ {id:'fn-e',parent:'fn-r',verb:'Protect',noun:'people below',ctx:'',lib:'protect',dof:null,tags:['cr-c1'],q:[],risk:'',note:''},
+ {id:'fn-e1',parent:'fn-e',verb:'Stop',noun:'rotors',ctx:'on command',lib:'stop',dof:['rz'],tags:['cr-c1'],q:[],risk:'',note:'',risk:'low'},
+ {id:'fn-e2',parent:'fn-e',verb:'Indicate',noun:'approach',ctx:'to people nearby',lib:'indicate',dof:null,tags:['cr-c1'],q:[],risk:'',note:'',cots:true,risk:'low'}
+]};
+
+/* FTJS:END */
 syncTheme();render();
 if(V.guide.on)setTimeout(()=>{const h=$('#gT');if(h)h.focus({preventScroll:true})},50);
 }

@@ -1,12 +1,12 @@
 # ME2110 Design Tools
 
-Browser-based design tools for Georgia Tech ME2110 (Creative Decisions and Design), built to match the course's Canvas design-tool pages. The app is a single HTML file with no build step, no server, and no AI. All coaching is rule-based.
+Browser-based design tools for Georgia Tech ME2110 (Creative Decisions and Design), built to match the course's Canvas design-tool pages. The app is a single HTML file with no server and no AI. All coaching is rule-based. The Function Tree's 3D illustrations load Three.js from cdnjs on first use. Everything else works offline.
 
 | Tool | Status |
 |---|---|
 | House of Quality (HoQ) | Active |
 | Specification Sheet (ME2110 and Capstone formats) | Active |
-| Function Tree | Later |
+| Function Tree | Active |
 | Morph Chart | Later |
 | Evaluation Matrices | Later |
 
@@ -14,7 +14,7 @@ Browser-based design tools for Georgia Tech ME2110 (Creative Decisions and Desig
 
 1. Open `index.html` in a current browser, or serve the repository with GitHub Pages.
 2. Select **Sample** to load the worked pizza drone project, or **New** to start blank.
-3. Select **Guided build** in the HoQ or **Guided walkthrough** in the Specification Sheet for step-by-step coaching.
+3. Select **Guided build** in the HoQ or **Guided walkthrough** in the Specification Sheet and Function Tree for step-by-step coaching.
 4. Select **Save file** to download the project as JSON. **Open file** loads it again. Work also autosaves in the browser.
 
 ## Repository layout
@@ -25,6 +25,8 @@ Browser-based design tools for Georgia Tech ME2110 (Creative Decisions and Desig
 | `docs/lint-rules.md` | Every check and lint rule, with triggers and severity |
 | `docs/house-of-quality.md` | HoQ behavior, layout, guide, and design principles |
 | `docs/specification-sheet.md` | Spec sheet formats, data flow with the HoQ, and exports |
+| `docs/function-tree.md` | Function tree, verb library, DOF illustrations, traceability |
+| `src/function-tree/` | Function Tree source, injected into `index.html` by `build.py` |
 | `docs/data-model.md` | Project JSON format |
 | `samples/finals_pizza_drone.json` | Complete sample project |
 | `tests/` | Browser tests (Playwright and axe-core) |
@@ -35,6 +37,8 @@ Browser-based design tools for Georgia Tech ME2110 (Creative Decisions and Desig
 - Weighted priority is the only ranking. Priority numbers stay inside the HoQ, and every other view uses rank.
 - Stakeholder importance and influence inform advice and traceability only, never the priority math.
 - Competition rules are a valid source. Overuse is flagged.
+- Engineering requirements form a constellation: independent parameters that each pass verification and together predict validation. Quality words (smooth, quiet, safe) are coached toward that.
+- The function tree stays solution neutral. Mechanisms appear only as examples of a motion, never as the function.
 - Exports are monochrome and print legibly.
 - Accessibility target is WCAG 2.1 AA (ADA Title II), in light and dark mode.
 

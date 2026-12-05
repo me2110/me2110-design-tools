@@ -1,0 +1,23 @@
+SAMPLE.ft={nodes:[
+ {id:'fn-r',parent:null,verb:'Deliver',noun:'food',ctx:'to a study spot',lib:'deliver',dof:null,tags:['cr-c3','cr-c7','er-e2','er-e9'],q:[],risk:'',note:'Primary function. The problem statement is about lost study time. This is what the solution does.'},
+ {id:'fn-a',parent:'fn-r',verb:'Generate',noun:'lift',ctx:'',lib:'generate',dof:null,tags:['er-e7'],q:[],risk:'',note:''},
+ {id:'fn-a1',parent:'fn-a',verb:'Store',noun:'energy',ctx:'',lib:'store-energy',dof:null,tags:['er-e12'],q:[],risk:'',note:'',cots:true,risk:'low'},
+ {id:'fn-a2',parent:'fn-a',verb:'Convert',noun:'electrical energy to thrust',ctx:'',lib:'convert-electrical-to-mechanical',dof:null,tags:['er-e3','er-e12'],q:[],risk:'',note:'',cots:true,risk:'low'},
+ {id:'fn-a3',parent:'fn-a',verb:'Regulate',noun:'thrust',ctx:'',lib:'regulate',dof:null,tags:['cr-c6','er-e6'],q:[],risk:'',note:'',risk:'low'},
+ {id:'fn-b',parent:'fn-r',verb:'Navigate',noun:'to the study spot',ctx:'',lib:'',dof:null,tags:['cr-c4','er-e4'],q:[],risk:'',note:''},
+ {id:'fn-b1',parent:'fn-b',verb:'Sense',noun:'position',ctx:'',lib:'sense',dof:null,tags:['er-e4'],q:[],risk:'',note:'',cots:true,risk:'low'},
+ {id:'fn-b2',parent:'fn-b',verb:'Detect',noun:'obstacles',ctx:'',lib:'detect',dof:null,tags:['cr-c1'],q:[],risk:'',note:'',risk:'high'},
+ {id:'fn-b3',parent:'fn-b',verb:'Decide',noun:'flight path',ctx:'',lib:'decide',dof:null,tags:['cr-c3','er-e2'],q:[],risk:'',note:'',deps:['fn-b1','fn-b2']},
+ {id:'fn-c',parent:'fn-r',verb:'Contain',noun:'food',ctx:'',lib:'contain',dof:null,tags:['cr-c5'],q:[],risk:'',note:''},
+ {id:'fn-c1',parent:'fn-c',verb:'Insulate',noun:'food',ctx:'',lib:'insulate',dof:null,tags:['cr-c2','er-e1'],q:[],risk:'',note:'',risk:'low'},
+ {id:'fn-c2',parent:'fn-c',verb:'Hold',noun:'box level',ctx:'in flight',lib:'hold',dof:[],tags:['cr-c5','er-e5'],q:[],risk:'',note:'',risk:'low'},
+ {id:'fn-c3',parent:'fn-c',verb:'Shield',noun:'food from rain',ctx:'',lib:'',dof:null,tags:['cr-c9','er-e11'],q:[],risk:'',note:'',risk:'low'},
+ {id:'fn-c4',parent:'fn-c',verb:'Load',noun:'payload',ctx:'between trips',lib:'load',dof:null,tags:['cr-c8','er-e10'],q:[],risk:'',note:'',deps:['fn-d2'],risk:'low'},
+ {id:'fn-d',parent:'fn-r',verb:'Release',noun:'payload',ctx:'at the study spot',lib:'release',dof:null,tags:['cr-c4'],q:[],risk:'',note:''},
+ {id:'fn-d1',parent:'fn-d',verb:'Lower',noun:'payload to the ground',ctx:'',lib:'lower',dof:['rx','ty'],dofSet:false,tags:['cr-c1','er-e8','er-e5'],q:['gently'],risk:'high',note:'Killer experiment: lower a full box on the tether and measure descent speed and tilt at touchdown.',deps:['fn-c2']},
+ {id:'fn-d2',parent:'fn-d',verb:'Detach',noun:'payload',ctx:'',lib:'',dof:null,tags:['cr-c4'],q:[],risk:'',note:'',deps:['fn-d1']},
+ {id:'fn-d3',parent:'fn-d',verb:'Retract',noun:'tether',ctx:'',lib:'',dof:null,tags:['er-e2'],q:[],risk:'',note:'',deps:['fn-d1'],risk:'low'},
+ {id:'fn-e',parent:'fn-r',verb:'Protect',noun:'people below',ctx:'',lib:'protect',dof:null,tags:['cr-c1'],q:[],risk:'',note:''},
+ {id:'fn-e1',parent:'fn-e',verb:'Stop',noun:'rotors',ctx:'on command',lib:'stop',dof:['rz'],tags:['cr-c1'],q:[],risk:'',note:'',risk:'low'},
+ {id:'fn-e2',parent:'fn-e',verb:'Indicate',noun:'approach',ctx:'to people nearby',lib:'indicate',dof:null,tags:['cr-c1'],q:[],risk:'',note:'',cots:true,risk:'low'}
+]};

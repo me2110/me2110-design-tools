@@ -7,3 +7,4 @@ OUT = os.environ.get('TEST_OUT', str(pathlib.Path(__file__).resolve().parent / '
 os.makedirs(OUT, exist_ok=True)
 _chrome = os.environ.get('CHROME_PATH') or shutil.which('google-chrome') or shutil.which('chromium')
 LAUNCH = {'executable_path': _chrome} if _chrome else {}
+THREE = os.environ.get('THREE_PATH', str(pathlib.Path(__file__).resolve().parent / 'node_modules' / 'three' / 'build' / 'three.min.js'))

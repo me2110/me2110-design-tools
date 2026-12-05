@@ -2,5 +2,5 @@
   "name": "me2110-design-tools-tests",
   "private": true,
   "description": "axe-core for the accessibility checks in the browser tests",
-  "devDependencies": { "axe-core": "^4.10.0" }
+  "devDependencies": { "axe-core": "^4.10.0", "three": "0.128.0" }
 }

@@ -27,7 +27,7 @@ The HoQ is the editable document. There is no step-by-step form. A guided build 
 4. Engineering requirements
 5. Targets
 6. Relationships
-7. Review each row (**Highlight next row**)
+7. Review each row (**Highlight next row**). Coaches the constellation principle: the heaviest needs are measured by two or more independent engineering requirements that together predict validation.
 8. Review each column (**Highlight next column**)
 9. Roof and directions
 10. Priorities (design strategy)

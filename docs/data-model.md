@@ -13,7 +13,8 @@ Projects save as JSON (`schema: "me2110-design"`, `version: 1`) through **Save f
 | `rel` | Relationship matrix: `"crId\|erId": 9, 3, or 1` |
 | `roof` | Correlations: `"erIdA\|erIdB": "+" or "-"` |
 | `snapshots[]` | Saved versions of the HoQ |
-| `ext` | Reserved for later tools (Function Tree, Morph Chart, Evaluation Matrices) |
+| `ft` | Function tree: `nodes[]` in display order, each with `id`, `parent` (null for the primary function), `verb`, `noun`, `ctx`, `lib` (library entry id), `dof` (free DOF keys `tx ty tz rx ry rz`, or null when the function moves nothing), `dofSet` (edited by hand), `tags[]` (CR and ER ids), `q[]` (qualities), `risk` (low or high), `cots` (off the shelf), `deps[]` (ids of functions this one depends on), `note` |
+| `ext` | Reserved for later tools (Morph Chart, Evaluation Matrices) |
 | `spec` | `format` (me2110 or capstone), `issued`, `forName`, `groups[]` (order), `hide` (minimized ME2110 columns), `rows[]` (added rows: `id`, `group`, `text`, `dw`, `responsible`, `source`, `rationale`, `validation`, `updated`, `cr`) |
 
 Older files load unchanged. `mitigation` maps to `validation`, and the older stakeholder interest and High/Medium/Low ratings map to the 1 to 4 scale.

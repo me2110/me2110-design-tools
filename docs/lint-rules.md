@@ -17,6 +17,7 @@ Where checks appear:
 - **Design strategy box**: `lintStrategy`.
 - **Spec sheet rows and Checks panel**: `specFlags` per row, `specSheetFlags` for the sheet. Flags show in a full-width band under each row.
 - **Insights tab**: risk factors from `risks`.
+- **Function Tree**: node flags in the Function panel and on each card (⚠), and every check in the Checks tab, grouped as Common mistakes, Structure, Wording, Motion, Traceability, and Risk.
 
 Design rules that apply to every message:
 
@@ -60,6 +61,7 @@ Runs on each customer requirement's text. The empty check returns alone. The abs
 | Top weight with no rationale | One of the 3 highest-weighted customer requirements has no rationale | Check | Panel, audit |
 | Not addressed | Engineering requirements exist and no cell in the row is filled | Fix | Panel, audit |
 | No strong relationship | Row is filled but has no 9 | Check | Panel, audit |
+| Single-metric need (constellation) | One of the 3 highest-weighted customer requirements has a strong relationship but fewer than two engineering requirements at 3 or 9 | Check | Panel, audit (stage 5) |
 | Duplicate | Exact same text as another row (case-insensitive) | Check | Audit |
 | Too few | Fewer than 4 customer requirements | Note | Audit |
 | Too many | More than 12 customer requirements | Note | Audit |
@@ -90,6 +92,7 @@ Runs on name, unit, and target. The empty check returns alone.
 | Component | Name matches the form list (A.1) | Check | Refer to the function, not the shape or material. |
 | Direction in name | `maximize` or `minimize` in the name | Note | Set direction in the roof step. |
 | Vague term | Name matches the vague list (A.2) | Check | Use a measurable variable. |
+| Quality, not a variable | Name contains smooth(ness), quiet(ness), reliable/reliability, comfort(able), stable/stability, durable/durability, usable/usability, ease of use, quality, performance, robust(ness), or safety | Check | A quality is predicted by several independent measurements. Measure its facets (for smooth motion: vibration amplitude, speed variation, peak jerk). Together they form a constellation. |
 
 ## 5. Engineering requirement checks (`erFlags`, audit stages 4 and 5)
 
@@ -236,6 +239,85 @@ In the ME2110 format, Rationale and How validated are not required but are recom
 
 ---
 
+## 16. Constellation principle (HoQ and Function Tree)
+
+A customer need is rarely predicted by one number. Engineering requirements should form a **constellation**: several independent parameters, each passing its own verification test, that together predict validation, whether the customer's need is met. Quality words such as smooth, quiet, safe, or reliable are the usual signal that a constellation is needed. The rules that apply this principle:
+
+- Single-metric need (section 2): a top-3 customer requirement measured by fewer than two engineering requirements.
+- Quality, not a variable (section 4): an engineering requirement named for a quality.
+- Quality word and Quality not traced (section 17): a quality word in a function, and a function quality with fewer than two engineering requirement tags.
+- The HoQ guide step "Review each row" coaches the idea for the heaviest rows.
+
+## 17. Function tree nodes (`fnFlags`)
+
+Each node is [Verb] [noun] [optional context]. Depth 0 is the primary function, depth 1 a sub-function, depth 2 and below a task. The empty check returns alone.
+
+| Rule | Trigger | Level |
+|---|---|---|
+| Empty | No verb, noun, or context | Check |
+| No verb | Verb blank | Fix |
+| No noun | Noun blank, unless a common-mistake rule already explains the verb | Fix |
+
+### Common mistakes (`fnMistakes`, run first)
+
+When one of these explains the verb, the generic verb checks below are skipped so the student sees one clear message.
+
+| Rule | Trigger | Level | Coaching |
+|---|---|---|---|
+| Objective, not a function | Any word is an objective: safety, reliability, durability, efficiency, quality, performance, comfort, aesthetics, appearance, usability, ease of use, affordability, cost, value, accuracy, precision, stability, robustness, sustainability, portability, convenience, simplicity, style, satisfaction, success, fun, experience, functionality, effectiveness, versatility, maintainability, compliance, lightness, strength | Fix | Capture it in a customer requirement, measure it with a constellation of engineering requirements, and keep the functions that deliver it. Each objective has its own hint, for example safety: "Detect obstacles", "Stop motion on command", "Shield people from moving parts". |
+| Part, not a function | The verb is a part (battery, motor, servo, wheel, sensor, frame, spring, gripper, gear, propeller, magnet, and others) or any form word (A.1) | Fix | Ask what the part does. Each common part maps to a suggested function, for example Battery → "Store energy", Motor → "Convert electrical energy to rotation". |
+| Team activity | Verb is design, build, test, buy, purchase, program, code, assemble, manufacture, fabricate, research, brainstorm, prototype, model, CAD, plan, schedule, order, print, solder, wire, debug, sketch, iterate, redesign, calibrate | Fix | The tree lists what the product does in use, not what the team does. |
+| Has a subject | First word is user, operator, driver, robot, system, it, the, a, device, product, drone, vehicle, machine, we, team, student(s) | Check | Start with the verb: "Steer vehicle", not "Robot steers vehicle". |
+| Constraint, not a function | Verb is weigh, fit, cost, comply, meet, follow, obey, satisfy, last, survive, or the text has less than, more than, at most, at least, under, within, below, or above followed by a number | Check | Constraints belong in the specification sheet. |
+| Target, not a function | Verb is maximize, minimize, optimize, improve, enhance, boost, achieve, guarantee | Check | Direction and amounts belong on engineering requirements. Increase, decrease, and reduce are allowed (functional basis Change magnitude). |
+| Negative | not, no, don't, doesn't, never, without | Check | State it positively. Prevent and Limit are good verbs for unwanted outcomes. |
+| Property, not a function | Verb is be, look, feel, seem, appear, become | Check | Capture the property in a customer requirement and name the action that delivers it. |
+
+### Other node rules
+
+| Gerund | Verb ends in -ing and is not a listed verb. Suggests the base form when it can find one. | Check |
+| Vague verb | make, do, handle, manage, use, utilize, have, be, get, work, deal, perform, ensure, go, put (skipped when a common-mistake rule fires) | Check |
+| Not a verb | Verb not in the library or the extra verb list (A.7) and ends like a noun (-tion, -sion, -ment, -ness, -ity, -ance, -ence, -er, -or, -ism) | Check |
+| Unlisted verb | Verb not in the library or the extra verb list, otherwise | Note |
+| Long verb | Verb field has more than two words | Note |
+| Design decision | "using", "use of", "with a", "via", "by means of", "powered by", "made of/from" in the noun or context, or the verb is Use or Utilize | Fix |
+| Names a part | A form or component word (A.1 plus A.8), with no design-decision phrase. Primary function or sub-function: Check. Task: Note (fine when the part is fixed by the rules or an earlier decision). | Check or Note |
+| Quality word | A quality word (A.9) in the noun or context. Offers "Move to Qualities", which strips the word and stores it on the node. | Check |
+| Two functions | `and`, `while`, `plus`, `&`, `/` in the noun or context | Check |
+| Points | Matches the competition list (A.3) | Check |
+| Vague word | Noun or context matches the vague list (A.2) | Note |
+| Number above task level | Any digit at depth 0 or 1 | Check |
+| Number not traced | Any digit at depth 2 or more, and the node has no engineering requirement tag | Note |
+| Long | More than 8 words | Note |
+| Problem statement | Primary function contains need(s), want(s), way to, problem, so that, in order to, because, without having to, struggle(s). Naming who receives the function (students, people) is allowed. | Check |
+| Repeats parent | Same text as the parent | Check |
+| Duplicate | Same text as a sibling | Check |
+| Motion needed | The verb's library entry frees motion, and every DOF tile on the node is fixed | Check |
+| Motion not removed | The verb's library entry removes all motion (hold, fasten, mount), and a DOF tile is free | Check |
+| Single child | Exactly one child. Coaching only: the children of a node must together do everything the parent does (the 100% rule), so one child usually restates the parent or has missing siblings. | Note |
+| Many children | More than 7 children | Note |
+| Deep | Depth greater than 4 | Note |
+| Quality not traced | The node has Qualities and lacks a customer requirement tag or has fewer than two engineering requirement tags | Check |
+
+## 18. Function tree as a whole (`fnTreeChecks`)
+
+| Rule | Trigger | Level |
+|---|---|---|
+| No primary function | Tree empty | Check |
+| Too few sub-functions | Fewer than 2 sub-functions | Note |
+| Sub-function not decomposed | 3 or more sub-functions, and one has no tasks | Note |
+| Top need not traced | One of the 3 highest-weighted customer requirements is not tagged on any node | Check |
+| Need not traced | Any other customer requirement not tagged on any node | Note |
+| Engineering requirement not traced | Not tagged on any node | Note |
+| Branch with no reason | Customer requirements exist and a sub-function's whole branch has no tags | Note |
+| Overloaded function | A node tagged with 4 or more customer requirements | Note |
+| No killer experiment | 6 or more nodes and none marked High risk | Note |
+| Circular dependency | Following Depends on links from a node leads back to it | Check |
+| COTS and High risk | A node marked both COTS and High risk. A purchased part is usually low risk; if the risk is integration, keep High and clear COTS. | Note |
+| Tasks not assessed | Shown in the Plan tab: leaf tasks with no risk set and not COTS | Note |
+
+Tags roll up: a tag on a task also counts for every function above it in the coverage table and the branch checks. Tags are never generated automatically.
+
 ## Appendix A. Word lists
 
 Matching is case-insensitive and whole-word unless noted.
@@ -251,3 +333,9 @@ Matching is case-insensitive and whole-word unless noted.
 **A.5 Engineering variable in a customer requirement (`RXC.engvar`).** torque, rpm, voltage, volt, amp, amperage, current draw, watt, wattage, horsepower, acceleration, velocity, friction, stiffness, inertia, newton, joule, psi, decibel.
 
 **A.6 Overlap key words (`crKeys`).** Words are lowercased. Stop words are removed (articles, prepositions, and common verbs such as keep, make, operate, work, stay, get, do). Common suffixes are stripped and each word is cut to 5 letters. Synonym groups are merged: quick, fast, rapid, speed → fast; cheap, cost, inexpensive, affordable → cost; safe, safety, secure → safe; quiet, silent, noise → quiet. Two customer requirements overlap when the shared keys are 67% or more of the shorter list.
+
+**A.7 Extra accepted verbs (`FT_VERBS_EXTRA`).** About 120 common action verbs that are not in the illustrated library (accept, adjust, align, clamp, deploy, detach, eject, extend, grip, launch, lock, navigate, retract, seal, shield, steer, trigger, and so on). The full list is in `src/function-tree/lib.js`.
+
+**A.8 Extra form words for the function tree (`FT_FORM_EXTRA`).** steel, aluminium, wood, plastic, PLA, ABS, foam, cardboard, velcro, zip tie, glue, tape, hot glue, propeller(s), rotor, quadcopter, Raspberry Pi, camera, ultrasonic, servos, motors, batteries, wheels, gears, springs, PCB, breadboard, microcontroller, solenoids, pneumatics, rubber, string, fishing line, magnets.
+
+**A.9 Quality words (`FT_QUAL`).** smoothly, smooth, quietly, quiet, silently, safely, safe, quickly, quick, fast, rapidly, reliably, reliable, efficiently, efficient, accurately, accurate, precisely, precise, gently, gentle, securely, consistently, easily, easy, comfortably, comfortable, stably, steadily, steady, cheaply, cheap, lightly, robustly, durably, firmly, evenly, cleanly, hot, warm, cold, fresh, intact, neatly, well, properly, effectively, strongly, strong, tightly, slowly.
