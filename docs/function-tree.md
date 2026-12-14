@@ -48,6 +48,15 @@ There are 80 entries in 10 families based on the NIST functional basis (Hirtz et
 
 Each entry has a verb, a default noun, a definition, example nouns, and either default DOF with example mechanisms or an input and output flow. The library supports search and filtering by family. Selecting a card opens it large, with "Use for the selected function" or "Add as a new function".
 
+### Working together
+
+The Library has two views, **Verbs** and **Working together**. Working together shows that no function is useful on its own. Each example is a small mechanism with its function tree beside it, and every leaf names a part and the one job it does.
+
+- **Rotate:** a lever on a pin joint. Joint branch: pin (locate lever radially), retaining clip (constrain axial travel), upright (carry radial load to ground), bushing (minimize friction during rotation). Lever branch: amplify input force. The pin is only the fulcrum and carries radial load, not torque.
+- **Slide:** a carriage on a dovetail rail with a return spring. Joint branch: rail (guide carriage in a straight line), dovetail (hold carriage down on the rail), end stop (limit travel), wear strips (minimize friction while sliding). Spring branch: return carriage to start.
+
+Hovering a leaf highlights its feature. Clicking a leaf, or the feature on the model, removes it and plays the failure (the lever walks off the pin, the carriage overruns the rail, and so on). **Guess first** hides the leaves until students click each feature on the model. The models are isometric SVG drawn in the mechanism colors, so this view needs no download. Source: the `FTSYS` module in `src/function-tree/ft.js`.
+
 ## Animated mechanisms
 
 There are 19 mechanisms, built from primitives in Three.js r128. The script is loaded from cdnjs the first time an illustration is needed. Without a connection, the DOF tiles still describe the motion.
