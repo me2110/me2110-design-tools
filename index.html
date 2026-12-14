@@ -725,6 +725,22 @@ span.dt{cursor:default}
 .ft-plan .small{display:block;margin-top:1px}
 .ft-planp h1{font-size:20px;margin:0 0 4px}
 .ftab{padding:8px 8px}
+/* Library: Working together */
+.fs-view{margin:2px 0 10px}
+.fs-ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 8px}.fs-sp{flex:1}
+.fs-ctl .chip[aria-pressed=true],.fs-view .chip.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.fs-vp{background:#EEF1F4;border-radius:8px;overflow:hidden}.fs-vp svg{display:block;width:100%;height:auto}.fs-vp [data-part]{cursor:pointer}
+.fs-tree{margin-top:10px;font-size:13.5px;line-height:1.3}
+.fs-root{background:var(--acc);color:var(--acc-ink);border-radius:6px;padding:8px 10px;font-weight:500}
+.fs-br{margin:8px 0 0 12px;padding-left:12px;border-left:1.5px solid var(--hair)}
+.fs-bh{font-size:12px;color:var(--mute);margin:2px 0 6px}
+.fs-leaf{display:flex;gap:8px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--hair);border-radius:6px;padding:7px 9px;margin-bottom:5px;min-height:40px;position:relative;cursor:pointer}
+.fs-leaf::before{content:"";position:absolute;left:-13px;top:50%;width:11px;border-top:1.5px solid var(--hair)}
+.fs-leaf i{flex:none;width:11px;height:11px;border-radius:2px}.fs-leaf b{font-weight:500}
+.fs-leaf[aria-pressed=true]{border-color:#B3261E;box-shadow:inset 0 0 0 1.5px #B3261E}
+.fs-leaf .x{display:none;margin-left:auto;font-size:11.5px;font-weight:500;color:#B3261E}.fs-leaf[aria-pressed=true] .x{display:inline}
+.fs-leaf.hid{color:var(--mute);cursor:default}
+.fs-cap{min-height:4.2em;margin-top:8px}.fs-rm{color:#B3261E}
 
 /* FTCSS:END */
 </style>
@@ -2368,7 +2384,7 @@ return{M,LIST,DOFK,DOFL,load,view,thumb,get ready(){return !!T}};
 })();
 
 /* ---------- Function Tree tool ---------- */
-V.ft={sel:null,pane:'node',mech:{},libQ:'',libFam:'',libSel:null,guide:{on:false,i:0,seen:false},cov:true,pendingDel:null,collapsed:{}};
+V.ft={sel:null,pane:'node',mech:{},libQ:'',libFam:'',libSel:null,libView:'verbs',guide:{on:false,i:0,seen:false},cov:true,pendingDel:null,collapsed:{}};
 const FT_QUAL=['smoothly','smooth','quietly','quiet','silently','safely','safe','quickly','quick','fast','rapidly','reliably','reliable','efficiently','efficient','accurately','accurate','precisely','precise','gently','gentle','securely','consistently','easily','easy','comfortably','comfortable','stably','steadily','steady','cheaply','cheap','lightly','robustly','durably','firmly','evenly','cleanly','hot','warm','cold','fresh','intact','neatly','well','properly','effectively','strongly','strong','tightly','slowly'];
 const FT_PROBLEM=/\b(needs?|wants?|way to|problem|so that|in order to|because|without having to|struggles?)\b/i;
 const FT_DESIGN=/\b(using|use of|with an? |via|by means of|powered by|made of|made from)\b/i;
@@ -2539,7 +2555,224 @@ function fnMoreH(n){const e=fnLib(n),fl=fnFlags(n);
  const struct=`<h3 class="ish">Structure</h3><div class="irow ft-struct"><button class="ghost sm" data-act="ftAddChild" data-id="${n.id}">+ ${fnDepth(n)===0?'Sub-function':'Task'} under this</button>${isRoot?'':`<button class="ghost sm" data-act="ftAddSib" data-id="${n.id}">+ Sibling</button><button class="ghost sm" data-act="ftMove" data-id="${n.id}" data-d="-1" aria-label="Move up">Move up</button><button class="ghost sm" data-act="ftMove" data-id="${n.id}" data-d="1" aria-label="Move down">Move down</button>${fnDepth(n)>1?`<button class="ghost sm" data-act="ftOut" data-id="${n.id}">Move out a level</button>`:''}${fnPrevSib(n)?`<button class="ghost sm" data-act="ftIn" data-id="${n.id}">Move under the one above</button>`:''}`}<button class="ghost sm del" data-act="ftDel" data-id="${n.id}">${V.ft.pendingDel===n.id?`Confirm: delete${fnDesc(n).length?` with ${fnDesc(n).length} below`:''}`:'Delete'}</button></div>`;
  return flags+def+mot+qual+trace+risk+`<h3 class="ish">Note</h3><label class="ftf wide"><span class="sr">Note</span><textarea data-f="note" data-id="${n.id}" rows="2" placeholder="Assumptions, open questions, test ideas">${esc(n.note)}</textarea></label>`+struct}
 function fnPrevSib(n){const sib=fnKids(n.parent);const i=sib.indexOf(n);return i>0?sib[i-1]:null}
-function fnLibPane(){const q=V.ft.libQ.trim().toLowerCase(),fam=V.ft.libFam;
+/* ---------- functions working together (Library > Working together) ---------- */
+const FTSYS=(()=>{
+let hover=null,fail=null,failT=0,guess=false,found=new Set(),t=0,last=0,held=null,cur='rotate',paused=matchMedia('(prefers-reduced-motion:reduce)').matches,raf=0,host=null;
+const D=Math.PI/180,K=2.5,OX=520,OY=305,CS=Math.cos(30*D);
+const P=(x,y,z)=>[(x-z)*CS*K+OX,(-y+(x+z)*.5)*K+OY];
+const P3=p=>P(p[0],p[1],p[2]);
+const LT=[.35,.85,.55],LN=Math.hypot(...LT);
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const shade=(h,n)=>{const d=(n[0]*LT[0]+n[1]*LT[1]+n[2]*LT[2])/LN;const f=.6+.5*Math.max(0,d);return 'rgb('+hex(h).map(c=>Math.min(255,Math.round(c*f))).join(',')+')'};
+const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const nrm=a=>{const m=Math.hypot(...a)||1;return a.map(v=>v/m)};
+// general convex prism: face A (3D points) swept by vector v
+function ext(A,v,col,smooth){
+ const n=A.length,B=A.map(p=>add(p,v)),c=A.reduce((s,p)=>add(s,p.map(q=>q/n)),[0,0,0]);
+ let s='';
+ for(let i=0;i<n;i++){
+  const a=A[i],b=A[(i+1)%n];let nn=cross(sub(b,a),v);
+  if(dot(nn,sub(add(a,b).map(q=>q/2),c))<0)nn=nn.map(q=>-q);
+  if(nn[0]+nn[1]+nn[2]<=1e-6)continue;
+  const f=shade(col,nrm(nn));
+  s+=`<polygon points="${pts([P3(a),P3(b),P3(B[(i+1)%n]),P3(B[i])])}" fill="${f}"${smooth?` stroke="${f}"`:''}/>`;
+ }
+ const vn=nrm(v),sg=vn[0]+vn[1]+vn[2];
+ const cap=sg>0?B:A,cn=sg>0?vn:vn.map(q=>-q);
+ return s+`<polygon points="${pts(cap.map(P3))}" fill="${shade(col,cn)}" stroke="#1B2633"/>`;
+}
+// z-extruded prism from an XY outline
+const prism=(xy,z0,z1,col,sm)=>ext(xy.map(p=>[p[0],p[1],z0]),[0,0,z1-z0],col,sm);
+const box=(x0,x1,y0,y1,z0,z1,col)=>ext([[x0,y0,z0],[x0,y1,z0],[x0,y1,z1],[x0,y0,z1]],[x1-x0,0,0],col);
+const rect=(x0,y0,x1,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+const circ=(cx,cy,r,n=30)=>Array.from({length:n},(_,i)=>[cx+r*Math.cos(i/n*2*Math.PI),cy+r*Math.sin(i/n*2*Math.PI)]);
+function stadium(px,py,len,w,th){
+ const o=[];
+ for(let i=0;i<=12;i++){const a=-90+i*15;o.push([len+w*Math.cos(a*D),w*Math.sin(a*D)])}
+ for(let i=0;i<=12;i++){const a=90+i*15;o.push([w*Math.cos(a*D),w*Math.sin(a*D)])}
+ const c=Math.cos(th),s=Math.sin(th);
+ return o.map(([x,y])=>[px+x*c-y*s,py+x*s+y*c]);
+}
+function arrow(a,b,col,w=3.5,lab,lx=8,ly=-8){
+ const an=Math.atan2(b[1]-a[1],b[0]-a[0]),h=12;
+ const p1=[b[0]-h*Math.cos(an-.45),b[1]-h*Math.sin(an-.45)],p2=[b[0]-h*Math.cos(an+.45),b[1]-h*Math.sin(an+.45)];
+ return `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${(b[0]-8*Math.cos(an)).toFixed(1)}" y2="${(b[1]-8*Math.sin(an)).toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${pts([b,p1,p2])}" fill="${col}"/>`+(lab?`<text x="${(b[0]+lx).toFixed(1)}" y="${(b[1]+ly).toFixed(1)}" font-size="15" font-weight="600" fill="${col}" font-family="Inter,sans-serif">${lab}</text>`:'');
+}
+const ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
+
+// highlight helpers: ids = feature ids this geometry belongs to
+function att(ids){ids=[].concat(ids);const dim=hover&&!ids.includes(hover);return `data-part="${ids[0]}" opacity="${dim?.3:1}" stroke-linejoin="round" stroke-width="1"`}
+function col(ids,base){ids=[].concat(ids);const sel=hover||fail;const l=EX[cur].leaves.find(x=>x.id===sel);return l&&ids.includes(sel)?l.col:base}
+
+const EX={
+rotate:{
+ root:'Rotate: swing the lever on a fixed axis',
+ br:['Revolute joint: allow rotation about one axis','Lever: transmit motion to the load'],
+ leaves:[
+ {id:'pin',br:0,part:'Pin',fn:'Locate lever radially',col:'#0f9d8a',
+  on:'The pin fills the lever bore, so the only motion left is rotation about the pin axis.',
+  off:'Bore too loose or pin missing. The lever rattles, drops off center and the swing wanders.'},
+ {id:'clip',br:0,part:'Retaining clip',fn:'Constrain axial travel',col:'#7a4fd6',
+  on:'The clip, or a shoulder on the pin, stops the lever from sliding along the axis.',
+  off:'Nothing holds the lever along the axis. It walks off the end of the pin and falls.'},
+ {id:'upright',br:0,part:'Upright',fn:'Carry radial load to ground',col:'#1f6fe0',
+  on:'Every load on the lever passes through the pin into the upright and base. Red arrow shows the reaction.',
+  off:'With no upright, the pin has nothing to push against. The whole joint drops.'},
+ {id:'bush',br:0,part:'Bushing',fn:'Minimize friction during rotation',col:'#d99a00',
+  on:'A smooth sleeve, or a clearance hole with a slick material, lets the lever swing evenly.',
+  off:'Plastic on plastic grabs and lets go. The lever stick-slips in jerks and the bore heats and wears.'},
+ {id:'lever',br:1,part:'Lever',fn:'Amplify input force',col:'#e8590c',
+  on:'Force F at the tip, 60 mm from the pin, delivers 3.3F at 18 mm. The pin is only the fulcrum.',
+  off:'Arm shortened to 18 mm. Input and output sit at the same radius, so the gain drops to 1x.'}],
+ draw(){
+  let th=(-30+35*Math.sin(t*1.1))*D,lx=0,ly=0,lz=0,fall=0,len=60;
+  const ft=t-failT;
+  if(fail==='pin'){lx=2.5*Math.sin(t*9);ly=-3-2.5*Math.abs(Math.sin(t*6));th+=7*D*Math.sin(t*7.3)}
+  if(fail==='clip'){const u=ft%4.5;lz=Math.min(u*14,27);if(u*14>27){const v=u-27/14;ly=-Math.min(v*v*90,60)}}
+  if(fail==='upright'){const u=ft%3.5;fall=-Math.min(u*u*30,40)}
+  if(fail==='bush'){if(held===null||Math.abs(th-held)>10*D)held=th;th=held}else held=null;
+  if(fail==='lever')len=18;
+  const px=-20,py=56+fall;
+  let s=`<g ${att('base')}>${prism(rect(-55,-8,60,0),-40,40,'#4E77A3')}</g>`;
+  s+=fail==='upright'
+   ?`<polygon points="${pts([P(-50,0,-28),P(10,0,-28),P(10,70,-28),P(-50,70,-28)])}" fill="none" stroke="#b3261e" stroke-dasharray="6 5" stroke-width="2" data-part="upright"/>`
+   :`<g ${att('upright')}>${prism(rect(-50,0,10,70),-40,-28,col('upright','#3B5E86'))}</g>`;
+  const pc=col('pin','#A3ABB5'),pinFull=fail==='clip'&&lz>0;
+  s+=`<g ${att('pin')}>${prism(circ(px,py,4),-28,pinFull?-6:-25,pc,1)}</g>`;
+  s+=`<g ${att('lever')}>${prism(stadium(px+lx,py+ly,len,8,th),-25+lz,-15+lz,col('lever','#B4704F'),1)}</g>`;
+  s+=`<g ${att('bush')}>${prism(circ(px+lx,py+ly,6.8),-25+lz,-14.4+lz,fail==='bush'?'#b3261e':col('bush','#b8a27a'),1)}</g>`;
+  if(!pinFull)s+=`<g ${att('pin')}>${prism(circ(px,py,4),-15,-6,pc,1)}</g>`;
+  if(fail!=='clip')s+=`<g ${att('clip')}>${prism(circ(px,py,7.5),-13,-11,col('clip','#7E8794'),1)}</g>`+(pinFull?'':`<g ${att('pin')}>${prism(circ(px,py,4),-11,-6,pc,1)}</g>`);
+  if(fail==='bush'){const c=P(px,py,-14),r=1+.5*Math.abs(Math.sin(t*8));s+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${24*r}" ry="${17*r}" fill="none" stroke="#b3261e" stroke-width="2.5" opacity=".7"/>`}
+  if(!fail||fail==='bush'||fail==='lever'){
+   const a=[];for(let k=0;k<=20;k++){const g=(20+k*4.5)*D;a.push(P(px+30*Math.cos(g),py+30*Math.sin(g),-6))}
+   s+=`<polyline points="${pts(a)}" fill="none" stroke="#F08A00" stroke-width="4" stroke-linecap="round"/>`+arrow(a[18],a[20],'#F08A00',4);
+  }
+  const sel=hover||fail;
+  if(sel==='lever'){
+   const c=Math.cos(th),sn=Math.sin(th),d=[sn,-c],tip=[px+len*c,py+len*sn],out=[px+18*c,py+18*sn];
+   s+=arrow(P(tip[0]-28*d[0],tip[1]-28*d[1],-15),P(tip[0],tip[1],-15),'#e8590c',4,'F',8,0);
+   if(len>18)s+=arrow(P(out[0],out[1],-15),P(out[0]-40*d[0],out[1]-40*d[1],-15),'#0E2236',4,'3.3F',8,6);
+  }
+  if(sel==='upright'&&fail!=='upright')s+=arrow(P(px,py+30,-30),P(px,py+6,-30),'#b3261e',4,'radial load',10,-14);
+  return s;
+ }
+},
+slide:{
+ root:'Slide: move the carriage along a fixed line',
+ br:['Prismatic joint: allow translation along one axis','Spring: store and return energy'],
+ leaves:[
+ {id:'rail',br:0,part:'Rail',fn:'Guide carriage in a straight line',col:'#0f9d8a',
+  on:'The rail fits the carriage slot, so side-to-side motion and yaw are gone. Only travel along the rail is left.',
+  off:'No rail. The carriage skates on the base, yaws and drifts sideways under the push.'},
+ {id:'dove',br:0,part:'Dovetail',fn:'Hold carriage down on the rail',col:'#7a4fd6',
+  on:'The undercut profile wraps the carriage around the rail, so it cannot lift or roll.',
+  off:'Plain rectangular rail. The push sits above the rail, so the carriage lifts and tips as it moves.'},
+ {id:'stops',br:0,part:'End stop',fn:'Limit travel',col:'#1f6fe0',
+  on:'The right stop catches the carriage at the end of the return stroke. Red arrow shows the reaction.',
+  off:'Nothing ends the stroke. The spring throws the carriage past the end of the rail and it falls.'},
+ {id:'pads',br:0,part:'Wear strips',fn:'Minimize friction while sliding',col:'#d99a00',
+  on:'Slick strips between carriage and rail keep the stroke smooth and protect the printed surfaces.',
+  off:'Printed plastic on printed plastic grabs and lets go. The carriage stick-slips in jerks.'},
+ {id:'spring',br:1,part:'Spring',fn:'Return carriage to start',col:'#e8590c',
+  on:'The push compresses the spring. Its stored energy drives the carriage back to the stop.',
+  off:'No return force. The carriage stays wherever the push leaves it.'}],
+ draw(){
+  const u=(t-(fail?failT:0))%3.4,sel=hover||fail;
+  let cx,push=false,y=0,z=0,yaw=0,roll=0,cxs;
+  if(u<1.3){cx=42-52*ease(u/1.3);push=true}else if(u<1.6)cx=-10;else cx=-10+52*ease((u-1.6)/1);
+  if(fail==='spring')cx=u<1.3?42-52*ease(u/1.3):-10;
+  if(fail==='stops'&&u>=1.6){cx=-10+95*(u-1.6);if(cx>72){const d=cx-72;y=-Math.min(d*d*.06,70);roll=-Math.min(d*.9,50)*D}}
+  if(fail==='pads'){if(held===null||Math.abs(cx-held)>9)held=cx;cx=held}else held=null;
+  if(fail==='rail'){yaw=14*D*Math.sin(t*3.1);z=7*Math.sin(t*1.9);y=-10}
+  if(fail==='dove'){const m=push?Math.sin(Math.PI*u/1.3):0;y=7*m;roll=12*D*m}
+  // carriage transform about its center
+  const cc=[cx,12+y,z];
+  const T=p=>{let [a,b,c]=sub(p,[cx,12,0]);
+   let b1=b*Math.cos(roll)-c*Math.sin(roll),c1=b*Math.sin(roll)+c*Math.cos(roll);b=b1;c=c1;
+   let a1=a*Math.cos(yaw)+c*Math.sin(yaw);c1=-a*Math.sin(yaw)+c*Math.cos(yaw);a=a1;c=c1;
+   return add([a,b,c],cc)};
+  const TV=v=>sub(T(add(v,[cx,12,0])),T([cx,12,0]));
+  let s=`<g ${att('base')}>${box(-70,70,-8,0,-30,30,'#4E77A3')}</g>`;
+  // rail
+  const rc=col(['rail','dove'],'#A3ABB5');
+  if(fail!=='rail'){
+   const prof=fail==='dove'?[[-56,0,-8],[-56,0,8],[-56,10,8],[-56,10,-8]]:[[-56,0,-6],[-56,0,6],[-56,10,9],[-56,10,-9]];
+   s+=`<g ${att(['rail','dove'])}>${ext(prof,[112,0,0],rc)}</g>`;
+  }
+  // left stop
+  s+=`<g ${att('seat')}>${box(-62,-56,0,26,-14,14,'#3B5E86')}</g>`;
+  // spring
+  if(fail!=='spring'){
+   const x0=-56,x1=Math.min(T([cx-14,16,0])[0],cx-14,28),n=9,q=[];
+   for(let k=0;k<=n*16;k++){const f=k/(n*16),ph=f*n*2*Math.PI;q.push(P(x0+(x1-x0)*f,18+4*Math.sin(ph),z*f+4*Math.cos(ph)))}
+   s+=`<polyline ${att('spring')} points="${pts(q)}" fill="none" stroke="${col('spring','#6b7380')}" stroke-width="3" stroke-linejoin="round"/>`;
+  }
+  // carriage with dovetail slot hidden inside
+  const A=[[cx-14,3,-16],[cx-14,24,-16],[cx-14,24,16],[cx-14,3,16]].map(T);
+  s+=`<g ${att('carriage')}>${ext(A,TV([28,0,0]),'#B4704F')}</g>`;
+  // wear strip on the visible side
+  if(fail!=='pads'){const W=[[cx-12,3,16],[cx-12,7,16],[cx-12,7,17.5],[cx-12,3,17.5]].map(T);s+=`<g ${att('pads')}>${ext(W,TV([24,0,0]),col('pads','#b8a27a'))}</g>`}
+  else{const c=P3(T([cx,3,16]));const r=1+.4*Math.abs(Math.sin(t*8));s+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="${42*r}" ry="${16*r}" fill="none" stroke="#b3261e" stroke-width="2.5" opacity=".7"/>`}
+  // right stop
+  if(fail!=='stops')s+=`<g ${att('stops')}>${box(56,62,0,26,-14,14,col('stops','#3B5E86'))}</g>`;
+  // push arrow
+  if(push){const f=T([cx+14,16,0]);s+=arrow(P(f[0]+30,f[1],f[2]),P3(f),'#F08A00',4,'push',-10,-16)}
+  // travel arrow on base
+  if(!fail||fail==='pads'){s+=arrow(P(-10,0,25),P(44,0,25),'#F08A00',4)+arrow(P(44,0,25),P(-14,0,25),'#F08A00',4)}
+  if(sel==='spring'&&fail!=='spring'){const f=T([cx-14,18,0]);s+=arrow(P3(f),P(f[0]+28,f[1]+12,f[2]),'#e8590c',4,'spring force',8,-6)}
+  if(sel==='stops'&&fail!=='stops'&&!push&&cx>40)s+=arrow(P(56,18,14),P(40,18,14),'#b3261e',4,'reaction',-60,-14);
+  if(fail==='dove'&&push)s+=`<polygon points="${pts([P(-56,0,-8),P(-56,0,8),P(-56,10,8),P(-56,10,-8)])}" fill="none" stroke="#b3261e" stroke-width="2"/>`;
+  return s;
+ }
+}
+};
+
+const VB={rotate:'290 0 470 470',slide:'290 105 470 400'};
+const st=()=>V.ft.sys||(V.ft.sys={ex:'rotate',fail:null,guess:false,found:[]});
+function load(){const s=st();cur=s.ex;fail=s.fail;guess=s.guess;found=new Set(s.found)}
+function save(){const s=st();s.ex=cur;s.fail=fail;s.guess=guess;s.found=[...found]}
+const q=sel=>host&&host.querySelector(sel);
+function treeH(){const E=EX[cur];
+ const leaf=l=>{const hid=guess&&!found.has(l.id);
+  return `<button class="fs-leaf${hid?' hid':''}" data-id="${l.id}" aria-pressed="${fail===l.id}"${hid?' aria-disabled="true"':''}><i style="background:${l.col}"></i><span>${hid?'? Click a feature on the model':`<b>${l.part}:</b> ${l.fn}`}</span><span class="x">removed</span></button>`};
+ return `<div class="fs-root">${E.root}</div>`+E.br.map((b,i)=>`<div class="fs-br"><div class="fs-bh">${b}</div>${E.leaves.filter(l=>l.br===i).map(leaf).join('')}</div>`).join('')}
+function capH(){const L=EX[cur].leaves,id=hover||fail,l=L.find(x=>x.id===id);
+ if(!l)return guess?`<b>Guess first.</b> Click each feature on the model and say its job before the leaf appears. <span class="mut">${found.size} of ${L.length} found.</span>`:`<b>Hover a leaf</b> to light up its feature. Click it to remove that feature. Every leaf is needed: take any one away and the motion fails.`;
+ const off=fail===l.id;return `<b style="color:${l.col}">${l.part}: ${l.fn}.</b> ${off?l.off:l.on}${off?' <span class="fs-rm">Removed. Click again to restore.</span>':''}`}
+function paint(){if(!host)return;const T=q('.fs-tree');if(T)T.innerHTML=treeH();const c=q('.fs-cap');if(c)c.innerHTML=capH();
+ host.querySelectorAll('[data-fsex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fsex===cur));const g=q('[data-fsg]');if(g)g.setAttribute('aria-pressed',guess);save()}
+function capOnly(){const c=q('.fs-cap');if(c)c.innerHTML=capH()}
+function frame(now){const svg=document.getElementById('fsVp');if(!svg){raf=0;host=null;return}
+ const dt=Math.min((now-(last||now))/1000,.05);last=now;if(!paused)t+=dt;svg.setAttribute('viewBox',VB[cur]);svg.innerHTML=EX[cur].draw();raf=requestAnimationFrame(frame)}
+function setFail(id){fail=fail===id?null:id;failT=t;held=null;paint()}
+function mount(){const h=document.getElementById('ftSys');if(!h)return;host=h;load();
+ h.innerHTML=`<div class="fs-ctl" role="group" aria-label="Example"><button class="chip" data-fsex="rotate">Rotate</button><button class="chip" data-fsex="slide">Slide</button><span class="fs-sp"></span><button class="chip" data-fsg>Guess first</button><button class="chip" data-fsp aria-pressed="${paused}">${paused?'Play':'Pause'}</button></div>
+<div class="fs-vp"><svg id="fsVp" viewBox="${VB[cur]}" role="img" aria-label="Animated mechanism with each feature in its function tree"></svg></div>
+<div class="fs-tree"></div><p class="small fs-cap" aria-live="polite"></p>`;
+ paint();
+ h.addEventListener('click',e=>{const b=e.target.closest('button');
+  if(b&&b.dataset.fsex){cur=b.dataset.fsex;fail=null;hover=null;found.clear();held=null;t=0;paint();return}
+  if(b&&'fsg' in b.dataset){guess=!guess;found.clear();fail=null;hover=null;paint();return}
+  if(b&&'fsp' in b.dataset){paused=!paused;b.setAttribute('aria-pressed',paused);b.textContent=paused?'Play':'Pause';return}
+  if(b&&b.classList.contains('fs-leaf')){if(!b.classList.contains('hid'))setFail(b.dataset.id);return}
+  const g=e.target.closest('[data-part]');if(!g)return;const id=g.dataset.part,L=EX[cur].leaves;if(!L.some(l=>l.id===id))return;
+  if(guess&&!found.has(id)){found.add(id);hover=null;fail=null;paint();const l=L.find(x=>x.id===id);q('.fs-cap').innerHTML=`<b style="color:${l.col}">Found: ${l.part}.</b> ${l.fn}. ${l.on} <span class="mut">${found.size} of ${L.length} found.</span>`;return}
+  setFail(id)});
+ const T=q('.fs-tree');
+ T.addEventListener('mouseover',e=>{const b=e.target.closest('.fs-leaf');const id=b&&!b.classList.contains('hid')?b.dataset.id:null;if(id!==hover){hover=id;capOnly()}});
+ T.addEventListener('mouseleave',()=>{hover=null;capOnly()});
+ T.addEventListener('focusin',e=>{const b=e.target.closest('.fs-leaf');if(b&&!b.classList.contains('hid')){hover=b.dataset.id;capOnly()}});
+ T.addEventListener('focusout',()=>{hover=null;capOnly()});
+ if(!raf){last=0;raf=requestAnimationFrame(frame)}}
+return {mount};
+})();
+function fnSysPane(){return `<div class="ft-pane"><div class="ihd"><h2 class="ih" tabindex="-1">Functions work together</h2></div>${fnLibViewH()}<p class="small">No function is useful on its own. A pin that locates the lever does nothing without the clip that keeps it on, the upright that carries the load, and the bushing that lets it turn. Each example lists every function its motion needs. Remove any one leaf and the motion fails.</p><div id="ftSys"></div></div>`}
+function fnLibViewH(){const v=V.ft.libView||'verbs';return `<div class="chips fs-view" role="group" aria-label="Library view"><button class="chip${v==='verbs'?' on':''}" data-act="ftLibView" data-v="verbs" aria-pressed="${v==='verbs'}">Verbs</button><button class="chip${v==='sys'?' on':''}" data-act="ftLibView" data-v="sys" aria-pressed="${v==='sys'}">Working together</button></div>`}
+
+function fnLibPane(){if(V.ft.libView==='sys')return fnSysPane();const q=V.ft.libQ.trim().toLowerCase(),fam=V.ft.libFam;
  const L=FT_LIB.filter(x=>(!fam||x.fam===fam)&&(!q||(x.label+' '+x.def+' '+x.ex).toLowerCase().includes(q)));
  const sel=V.ft.libSel&&FT_LIB.find(x=>x.id===V.ft.libSel);
  let det='';if(sel){const cur=V.ft.mech['l:'+sel.id]||0;const n=fnById(V.ft.sel);
@@ -2547,7 +2780,7 @@ function fnLibPane(){const q=V.ft.libQ.trim().toLowerCase(),fam=V.ft.libFam;
 ${sel.dof!=null?`${fnTiles(sel.dof,false)}${fnMotionSum(sel.dof,sel.mech[cur])}${fnViewerH('l:'+sel.id,sel.mech,cur)}`:''}${sel.flow?`${fnFlowSVG(sel,true)}${fnFlowKey}`:''}
 <div class="irow">${n?`<button class="pri sm" data-act="ftUse" data-lib="${sel.id}">Use for "${esc(fnText(n)||'the selected function')}"</button>`:''}${fnRoot()?`<button class="ghost sm" data-act="ftUseNew" data-lib="${sel.id}">Add as a new ${n?(fnDepth(n)===0?'sub-function':'task')+' under the selected function':'sub-function'}</button>`:`<button class="ghost sm" data-act="ftUseNew" data-lib="${sel.id}">Use as the primary function</button>`}</div></div>`}
  const card=x=>`<button class="ft-lc${V.ft.libSel===x.id?' on':''}" data-act="ftLibSel" data-lib="${x.id}" aria-pressed="${V.ft.libSel===x.id}">${x.mech.length?`<img alt="" data-thumb="${x.mech[0]}" width="120" height="85">`:x.flow?fnFlowSVG(x,false).replace('role="img"','aria-hidden="true"'):''}<span class="ft-lt"><b>${esc(x.label)}</b><span class="small">${esc(x.def)}</span>${x.dof!=null?`<span class="ftn-dof">${fnDofN({dof:x.dof,verb:x.verb,lib:x.id})} DOF</span>`:''}</span></button>`;
- return `<div class="ft-pane"><div class="ihd"><h2 class="ih" tabindex="-1">Verb library</h2></div><p class="small">Verbs grouped by the functional basis (Hirtz et al., 2002). Motion verbs show the degrees of freedom they define, with an animated example. Other verbs show the flow they act on.</p>
+ return `<div class="ft-pane"><div class="ihd"><h2 class="ih" tabindex="-1">Verb library</h2></div>${fnLibViewH()}<p class="small">Verbs grouped by the functional basis (Hirtz et al., 2002). Motion verbs show the degrees of freedom they define, with an animated example. Other verbs show the flow they act on.</p>
 <label class="ftf wide"><span class="sr">Search verbs</span><input type="search" data-ftlib="q" value="${esc(V.ft.libQ)}" placeholder="Search verbs, for example rotate, store, sense"></label>
 <div class="chips ft-fams" role="group" aria-label="Verb family"><button class="chip${!fam?' on':''}" data-act="ftFam" data-v="" aria-pressed="${!fam}">All</button>${FT_FAM.map(f=>`<button class="chip${fam===f.id?' on':''}" data-act="ftFam" data-v="${f.id}" aria-pressed="${fam===f.id}" title="${esc(f.desc)}">${esc(f.name)}</button>`).join('')}</div>
 ${det}${FT_FAM.filter(f=>L.some(x=>x.fam===f.id)).map(f=>`<h3 class="ish">${esc(f.name)}</h3><p class="small mut">${esc(f.desc)}</p><div class="ft-lg">${L.filter(x=>x.fam===f.id).map(card).join('')}</div>`).join('')||'<p class="mut">No verbs match.</p>'}</div>`}
@@ -2622,7 +2855,7 @@ function ftH(){const A=fnTreeChecks(),nw=A.filter(x=>x.sev!=='note').length;cons
 <section class="ft-tree" aria-label="Function tree">${fnTreeH()}</section>${fnCovH()}</div>
 <aside class="ft-side" aria-label="Function tree tools">${fnGuideH()}<div class="ftabs" role="tablist" aria-label="Function tree panels">${tab('node','Function')}${tab('lib','Library')}${tab('checks',`Checks${nw?` <span class="cnt">${nw}</span>`:''}`)}${tab('plan','Plan')}${tab('export','Export')}</div><div id="ftPaneB" role="tabpanel" aria-labelledby="ftt-${P}">${P==='lib'?fnLibPane():P==='checks'?fnChecksPane():P==='export'?fnExportPane():P==='plan'?fnPlanPane():fnNodePane()}</div></aside></div>`}
 let ftViewer=null;
-function renderFt(){const el=$('#pFt');if(!el)return;const old=ftViewer;el.innerHTML=ftH();fnSpot();ftMount(old);ftThumbs()}
+function renderFt(){const el=$('#pFt');if(!el)return;const old=ftViewer;el.innerHTML=ftH();fnSpot();ftMount(old);ftThumbs();FTSYS.mount()}
 function fnOnMap(viewer,dof){const free=new Set(dof||[]);const keys=viewer.keys;const on={};const used=new Set();keys.forEach(k=>{if(free.has(k)){on[k]=true;used.add(k)}});keys.forEach(k=>{if(on[k])return;const alt=[...free].find(f=>f[0]===k[0]&&!used.has(f)&&!keys.includes(f));if(alt){on[k]=true;used.add(alt)}else on[k]=false});return on}
 function ftMount(old){const host=document.getElementById('ftView');if(!host){if(old){old.destroy();ftViewer=null}return}
  const key=host.dataset.key,mech=host.dataset.mech;const dof=key.startsWith('n:')?(fnById(key.slice(2))||{}).dof:(FT_LIB.find(x=>'l:'+x.id===key)||{}).dof;
@@ -2671,6 +2904,7 @@ Object.assign(act,{
  ftUse(b){const e=FT_LIB.find(x=>x.id===b.dataset.lib),n=fnById(V.ft.sel);if(!e||!n)return;n.verb=e.verb;if(!String(n.noun||'').trim())n.noun=e.noun;n.lib=e.id;n.dof=e.dof?[...e.dof]:null;n.dofSet=false;V.ft.pane='node';persist();renderFt();const i=document.querySelector('#pFt .ftn-ed [data-f="noun"]');if(i){i.focus();i.select()}},
  ftUseNew(b){const e=FT_LIB.find(x=>x.id===b.dataset.lib);if(!e)return;const R=fnRoot();const par=R?(fnById(V.ft.sel)||R):null;const n=fnNew(par?par.id:null,{verb:e.verb,noun:e.noun,lib:e.id,dof:e.dof?[...e.dof]:null});if(!par)S.ft.nodes.unshift(n);else{const D=fnDesc(par);const last=D.length?D[D.length-1]:par;S.ft.nodes.splice(S.ft.nodes.indexOf(last)+1,0,n)}ftSel(n.id);persist();renderFt();const i=document.querySelector('#pFt .ftn-ed [data-f="noun"]');if(i){i.focus();i.select()}},
  ftLibSel(b){V.ft.libSel=b.dataset.lib||null;renderFt();const h=document.getElementById(V.ft.libSel?'ftLibH':'');if(h){h.focus();h.scrollIntoView({block:'nearest'})}else{const c=document.querySelector('#pFt .ft-lc');if(c)c.focus()}},
+ ftLibView(b){V.ft.libView=b.dataset.v;renderFt();const c=document.querySelector(`#pFt [data-act="ftLibView"][data-v="${b.dataset.v}"]`);if(c)c.focus()},
  ftFam(b){V.ft.libFam=b.dataset.v;renderFt();const c=document.querySelector(`#pFt [data-act="ftFam"][data-v="${b.dataset.v}"]`);if(c)c.focus()},
  ftPlay(b){if(!ftViewer)return;ftViewer.play(!ftViewer.playing);b.setAttribute('aria-pressed',ftViewer.playing);b.textContent=ftViewer.playing?'Pause':'Play'},
  ftTurn(b){if(ftViewer)ftViewer.turn(+b.dataset.d)},
