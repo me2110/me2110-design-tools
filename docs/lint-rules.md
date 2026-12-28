@@ -13,17 +13,18 @@ This document defines every rule-based check in ME2110 Design Tools. All checks 
 Where checks appear:
 
 - **HoQ panel** (CR or ER selected): `crFlags` / `erFlags`. Updates while typing.
-- **Audit panel** (HoQ): `analyze`. Every check across the project, grouped by guide stage (1 Problem, 2 Customer needs, 3 Weights, 4 Engineering reqs, 5 Relationships, 6 Roof, 7 Strategy), each with "Show in HoQ".
+- **Audit panel** (HoQ): `analyze`. Every check across the project, grouped by guide stage (1 Problem, 2 Customer needs, 3 Weights, 4 Engineering reqs, 5 Relationships, 6 Roof, 7 Strategy, 8 Existing products), each with "Show in HoQ".
 - **Design strategy box**: `lintStrategy`.
 - **Spec sheet rows and Checks panel**: `specFlags` per row, `specSheetFlags` for the sheet. Flags show in a full-width band under each row.
 - **Insights tab**: risk factors from `risks`.
+- **Morph Chart and Evaluation Matrices**: the Checks tab in each tool.
 - **Function Tree**: node flags in the Function panel and on each card (⚠), and every check in the Checks tab, grouped as Common mistakes, Structure, Wording, Motion, Traceability, and Risk.
 
 Design rules that apply to every message:
 
 - Messages use canonical course terms: customer requirement, engineering requirement, design inputs, function not form, how good is good enough.
 - Student-facing text is imperative and sophomore level, with no em or en dashes.
-- Priority scores and percentages never appear outside the HoQ. Messages refer to rank only.
+- Priority scores and percentages never appear outside the HoQ. Messages refer to rank only. Evaluation messages refer to order and reasons, never to totals.
 - Stakeholder ratings drive advice only. They never enter the priority math.
 - Competition rules are a valid source. Overuse is flagged, single use is not.
 
@@ -223,7 +224,7 @@ Applies to every engineering requirement row (`er`) and every row added in the s
 | No trials or threshold | Both | Validation text has no number | Note |
 | No owner | Both | Responsibility blank | Note |
 | Not grouped | Both | No subsystem or group | Note |
-| Source/Rationale empty | Both, Capstone only | Rationale blank | Note |
+| Source/Rationale empty | Both, Capstone only | Rationale blank, and no benchmark product cited | Note |
 | Key metric with no basis | er | Priority rank 1 to 3 and no target basis | Check |
 | Key metric is an estimate | er | Priority rank 1 to 3 and basis is Estimate | Note |
 
@@ -317,6 +318,43 @@ When one of these explains the verb, the generic verb checks below are skipped s
 | Tasks not assessed | Shown in the Plan tab: leaf tasks with no risk set and not COTS | Note |
 
 Tags roll up: a tag on a task also counts for every function above it in the coverage table and the branch checks. Tags are never generated automatically.
+
+## 19. Morph chart (`mcRowFlags`, `mcChecks`)
+
+| Rule | Trigger | Level |
+|---|---|---|
+| No rows | The function tree has no sub-functions | Check |
+| No options | A row has no options | Check |
+| Few options | One or two options. Note when the function is COTS. | Check or Note |
+| One working principle | 3 or more options, all with the same working principle | Check |
+| Many options | More than 7 options in a row | Note |
+| No label | An option label is blank | Check |
+| Duplicate option | The same label twice in a row | Check |
+| Placeholder | The label matches the placeholder list (`MC_VAGUE`) | Check |
+| No image credit | An added image has no credit | Note |
+| No working principle | An option has none set | Note |
+| Long chart | More than 15 rows | Note |
+| Few concepts | Options exist and there are fewer than 3 concepts | Note |
+| Incomplete concept | A concept has a row with no option chosen | Check |
+| Identical concepts | 3 or more shared rows, all with the same choice | Check |
+| Near-identical concepts | 4 or more shared rows, one different choice | Note |
+
+## 20. Benchmarking and evaluation (`prFlags`, `evChecks`, `evDecisionFlags`)
+
+| Rule | Trigger | Level |
+|---|---|---|
+| Product ratings have no source | An existing product has a rating and a blank source. Shown in the HoQ panel and audit. | Check |
+| Nothing to evaluate | No customer requirements, no concepts, or no datum | Check |
+| Few concepts | Fewer than 2 concepts compared with the datum | Note |
+| Unnamed criterion | An added criterion has no text | Check |
+| Concept changed | A concept's options differ from when it was first rated. "Ratings still hold" clears it. | Check |
+| Criterion does not separate | 2 or more concepts, all with the same sign and, for HoQ criteria, no difference in rating | Note |
+| Rating contradicts the sign | Marked + with a rating at or below the datum, or marked − with a rating at or above it | Check |
+| No reason | Compared on one of the 3 highest-weighted criteria with no reason | Check |
+| Best on everything | 3 or more criteria, and one concept is best or tied on all of them and better on at least one | Check |
+| Order is sensitive | Level 3 complete, and changing one rating by one step would tie or reverse the two leading concepts | Check |
+| Does not meet a Demand | A Demand is marked Does not meet | Check |
+| Total used as the reason | The decision contains score, points, or total, or a number equal to a level 3 total above 10 | Check |
 
 ## Appendix A. Word lists
 

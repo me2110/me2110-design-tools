@@ -1,1 +1,78 @@
-/* evaluation */
+/* benchmarking: right side and bottom of the house */
+.gc{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:38px;display:grid;place-items:center;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;color:inherit}
+.gc:hover{background:light-dark(#EEF2F7,#252B33)}
+.gc:focus-visible{outline:3px solid light-dark(#0E2236,#E8ECF1);outline-offset:-3px}
+.gc .ph{color:light-dark(#5A6573,#A7B1BD)}
+.c-bn{padding:0}
+.cell.blank.c-gap{border-right-color:light-dark(#D5DBE2,#2F363F)}
+.c-bn .gc{height:100%}
+.cell.lab.c-bnt{gap:8px;flex-wrap:wrap;justify-content:center;padding:0 2px;text-transform:none;letter-spacing:0}
+.c-bnt .linkb{color:inherit}
+.c-msh .lc{text-transform:none;letter-spacing:0}
+.c-ms{padding:0}
+.msin{all:unset;box-sizing:border-box;width:100%;height:100%;min-height:34px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums;color:inherit;cursor:text}
+.msin:hover{background:light-dark(#EEF2F7,#252B33)}
+.msin:focus-visible{outline:3px solid light-dark(#0E2236,#E8ECF1);outline-offset:-3px}
+/* specification sheet: linked values */
+.sp-lnk{font-size:12px;color:light-dark(#5A6573,#A7B1BD);margin:4px 0 0}
+.sp-more{font-size:12px}
+.sp-more summary{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.sp-more summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.tchip.sug{border-style:dashed}
+/* evaluation matrices */
+#pEv{padding:28px max(3vw,16px) 96px}
+#pEv .mut,#pEv .small{color:var(--mute)}
+#pEv .ft-guide p{color:var(--ink)}
+#pEv .gspot{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+#pEv .gc.gspot{outline-offset:-3px}
+#pEv .ish{margin-top:16px}
+.ev-set{border:1px solid var(--hair);border-radius:6px;padding:12px 14px;margin:0 0 18px}
+.evsr{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-end}
+.evsr .ftf{flex:0 1 340px}
+.evsr .small{flex:1 1 260px;margin:0}
+.evpick{margin-top:10px;font-size:13.5px}
+.evpick summary{cursor:pointer;min-height:24px}
+.evpick summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.evcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 24px;margin-top:8px}
+.evcols fieldset{border:0;margin:0;padding:0}
+.evcols legend{font-size:12px;color:var(--mute);padding:0;margin-bottom:4px}
+.evck{display:flex;gap:8px;align-items:center;min-height:28px}
+.evck input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--ink)}
+.evlv{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 10px}
+.evlv .small{margin:0;flex:1 1 300px}
+.evw{overflow-x:auto;margin-bottom:12px}
+.evt{border-collapse:collapse;width:100%;font-size:14px}
+.evt th,.evt td{border:1px solid var(--line);padding:6px 8px;text-align:center;vertical-align:middle}
+.evt thead th{font-weight:500;font-size:13px;min-width:104px;max-width:170px;vertical-align:bottom}
+.evt thead th:first-child,.evt tbody th,.evt tfoot th{text-align:left;min-width:200px}
+.evt tbody th{font-weight:400}
+.evt th .small{display:block;font-weight:400}
+.evt td:has(>.gc){padding:0;height:42px}
+.evt .evd,.evt [data-dt]{background:var(--plane)}
+.evt .same{color:var(--mute)}
+.evt .sg{font-size:18px;font-weight:600}
+.evt .gt{font-size:13px}
+.evt .gt.no{font-weight:700}
+.evt td.gap,.evt .gap{color:var(--crit);font-size:13px}
+.evt .n{min-width:60px}
+.evt tfoot th,.evt tfoot td{border-top-width:1.5px}
+.evt tr.cur>th{box-shadow:inset 3px 0 0 var(--ink)}
+.evrb{all:unset;cursor:pointer;min-height:24px}
+.evrb:hover{text-decoration:underline;text-underline-offset:2px}
+.evrb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.evrb .sw{display:inline-block;vertical-align:-1px;margin-right:6px}
+.evtop{display:block;font-size:11.5px;color:var(--mute)}
+.gate thead th:first-child,.gate tbody th{min-width:240px}
+.ev-gate,.ev-dec{margin-top:28px}
+.ev-gate h2,.ev-dec h2{font-size:17px;font-weight:500;margin:0 0 4px}
+.ev-dec textarea{margin-top:8px}
+.evnav{justify-content:space-between;margin:6px 0 10px}
+.evev{margin:4px 0 12px;padding-left:18px;font-size:13.5px}
+.evev li{margin:4px 0}
+.evc{border-top:1px solid var(--line);padding:12px 0}
+.evch{margin-bottom:4px;font-size:14px}
+.evc p.small{margin:2px 0 8px}
+.evc .ftf{margin-top:8px}
+.evimp{border-left:3px solid var(--hair);padding:2px 0 2px 10px;margin-top:10px;font-size:13px}
+.evimp ul{margin:4px 0 0;padding-left:16px}
+@media (max-width:560px){#pEv .seg button{padding:4px 9px}}
