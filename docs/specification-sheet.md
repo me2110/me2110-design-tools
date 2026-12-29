@@ -44,9 +44,9 @@ The format toggle at the top right switches at any time without losing data.
 
 ## Guided walkthrough (10 steps)
 
-1. What is already here (12 requirements came from the HoQ, add owner, D/W, and validation)
+1. Requirements imported from the HoQ (12 requirements came from the HoQ, add owner, D/W, and validation)
 2. Choose the format
-3. Reword where it helps
+3. Editing requirement statements
 4. Group by subsystem (function, not form)
 5. Add what the HoQ does not cover
 6. Demands and Wants

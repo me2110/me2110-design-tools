@@ -40,7 +40,7 @@ The HoQ is the editable document. There is no step-by-step form. A guided build 
 
 - **HoQ:** the editable house.
 - **Insights:** evidence lines, risk factors, stakeholder coverage, and trade-offs.
-- **Figures and export:** relationship matrix for print, full HoQ, "Where the focus comes from" (Sankey), trade-off tug-of-war, targets and priorities, existing products compared, report scaffold, CSV, and print pages. Exports are monochrome and legible. The Sankey keeps its original palette.
+- **Figures and export:** relationship matrix for print, full HoQ, "Sources of the design focus" (Sankey), trade-off tug-of-war, targets and priorities, existing products compared, report scaffold, CSV, and print pages. Exports are monochrome and legible. The Sankey keeps its original palette.
 
 ## Visual design
 

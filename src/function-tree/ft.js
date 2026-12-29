@@ -29,7 +29,7 @@ function fnMistakes(n,v,vl,nn,ctx,rest,all,d){const M=[],add=(sev,s,msg,verb)=>M
  const obj=Object.keys(FT_OBJ).find(k=>k.includes(' ')?lw.includes(k):W.includes(k));
  if(obj){const t=fnCap(obj);add('crit','Objective, not a function',`"${t}" is an objective, not a function. A product does not "do" ${obj}. Capture it in a customer requirement, measure it with a constellation of engineering requirements, and keep the functions that deliver it in the tree. ${FT_OBJ[obj]}`,!!FT_OBJ[w1]||FT_TARGET.includes(w1)||FT_VAGUE_VERBS.includes(w1));return M}
  if(FT_PART2FN[w1]||(RX.form.test(v)&&!FT_VERBSET.has(w1))){const sg=FT_PART2FN[w1];add('crit','Part, not a function',`"${fnCap(v)}" is a part, not a function. Ask what the part does${sg?`, for example "${sg}"`:''}. The part itself is a design decision for the Morph Chart.`,true);return M}
- if(FT_PROCESS.includes(w1))add('crit','Team activity',`"${fnCap(w1)}" is something the team does, not something the product does. The function tree lists what the product must do in use.`,true);
+ if(FT_PROCESS.includes(w1))add('crit','Team activity',`"${fnCap(w1)}" is an action of the team, not of the product. The function tree lists what the product must do in use.`,true);
  if(FT_SUBJECT.includes(w1))add('warn','Has a subject','Drop the subject and start with the verb: "Steer vehicle", not "Robot steers vehicle" or "User steers".',true);
  if(FT_CONSTRAINT.includes(w1)||/\b(less than|more than|no more than|at most|at least|under|within|below|above)\b[^.]*\d/i.test(rest))add('warn','Constraint, not a function','This is a constraint, not a function. Constraints such as mass, size, cost, and the rules belong in the specification sheet as engineering requirements.',FT_CONSTRAINT.includes(w1));
  if(FT_TARGET.includes(w1))add('warn','Target, not a function',`"${fnCap(w1)}" sets a target, not a function. Direction and targets belong on engineering requirements. State what the product does, for example "Store energy", and put the amount in the specification sheet.`,true);
@@ -69,7 +69,7 @@ function fnFlags(n){const F=[],d=fnDepth(n),v=String(n.verb||'').trim(),vl=v.toL
   const dup=fnKids(n.parent).filter(k=>k!==n&&fnText(k).toLowerCase()===fnText(n).toLowerCase()&&fnText(n));if(dup.length)add('warn','Duplicate','The same function appears twice at this level. Merge them.')}
  const e=fnLib(n);
  if(n.dof){const free=n.dof.length;if(e&&e.dof&&e.dof.length&&!free)add('warn','Motion',`"${e.verb}" needs motion, but every degree of freedom is fixed. Free the motion this function needs.`);if(e&&e.dof&&!e.dof.length&&free)add('warn','Motion',`"${e.verb}" removes motion, but ${free} degree${free>1?'s':''} of freedom ${free>1?'are':'is'} free. Fix the tiles or change the verb.`)}
- const kids=fnKids(n.id);if(kids.length===1)add('note','Single child','Only one function under this one. A complete breakdown usually has two or more, because the children together must do everything the parent does. If this child says the same thing in more detail, merge it into the parent. If siblings are missing, add them.');
+ const kids=fnKids(n.id);if(kids.length===1)add('note','Single child','Only one function under this one. A complete breakdown usually has two or more, because the children together must do everything the parent does. If this child repeats the parent in more detail, merge it into the parent. If siblings are missing, add them.');
  if(kids.length>7)add('note','Many children','More than seven functions at one level. Group related ones under a new sub-function.');
  if(d>4)add('note','Deep','Five or more levels deep. Stop once a task is specific enough to guide design or testing.');
  if(n.q.length&&(!n.tags.some(t=>t.startsWith('cr'))||n.tags.filter(t=>t.startsWith('er')).length<2))add('warn','Quality not traced',`Qualities (${n.q.join(', ')}) need a home. What does the customer care about that requires "${n.q[0]}"? Tag that customer requirement and at least two independent engineering requirements that together predict it.`);
@@ -125,7 +125,7 @@ function fnTreeH(){const R=fnRoot();
 function fnCovH(){const R=fnRoot();if(!R||!S.crs.length)return '';const subs=fnKids(R.id);if(!subs.length)return '';
  const crs=[...S.crs].filter(c=>c.text.trim()).sort((a,b)=>(b.weight||0)-(a.weight||0));
  const deep=subs.map(s=>{const m={};[s,...fnDesc(s)].forEach(n=>n.tags.forEach(t=>m[t]=(m[t]||0)+1));return m});
- const rowC=c=>{const tot=deep.reduce((a,m)=>a+(m[c.id]||0),0)+(R.tags.includes(c.id)?1:0);return `<tr><th scope="row"><i class="ftd" style="background:${crColor(c)}"></i>${esc(c.text)} <span class="mut">${c.weight??'–'}</span></th>${deep.map(m=>`<td>${m[c.id]?`<span class="cv" aria-label="${m[c.id]} function${m[c.id]>1?'s':''}">${m[c.id]}</span>`:''}</td>`).join('')}<td class="${tot?'':'gap'}">${tot?tot:'Gap'}</td></tr>`};
+ const rowC=c=>{const tot=deep.reduce((a,m)=>a+(m[c.id]||0),0)+(R.tags.includes(c.id)?1:0);return `<tr><th scope="row"><i class="ftd" style="background:${crColor(c)}"></i>${esc(c.text)} <span class="mut">${c.weight??'none'}</span></th>${deep.map(m=>`<td>${m[c.id]?`<span class="cv" aria-label="${m[c.id]} function${m[c.id]>1?'s':''}">${m[c.id]}</span>`:''}</td>`).join('')}<td class="${tot?'':'gap'}">${tot?tot:'Gap'}</td></tr>`};
  const ers=S.ers.filter(e=>e.name.trim());
  const rowE=e=>{const tot=deep.reduce((a,m)=>a+(m[e.id]||0),0)+(R.tags.includes(e.id)?1:0);return `<tr><th scope="row">${esc(e.name)}</th>${deep.map(m=>`<td>${m[e.id]?`<span class="cv e">${m[e.id]}</span>`:''}</td>`).join('')}<td class="${tot?'':'gap'}">${tot?tot:'Gap'}</td></tr>`};
  const gaps=crs.filter(c=>!deep.some(m=>m[c.id])&&!R.tags.includes(c.id)).length;
@@ -230,16 +230,16 @@ rotate:{
  leaves:[
  {id:'pin',br:0,part:'Pin',fn:'Locate lever radially',col:'#0f9d8a',
   on:'The pin fills the lever bore, so the only motion left is rotation about the pin axis.',
-  off:'Bore too loose or pin missing. The lever rattles, drops off center and the swing wanders.'},
+  off:'Bore too loose or pin missing. The lever has radial play, sits off center and does not repeat its path.'},
  {id:'clip',br:0,part:'Retaining clip',fn:'Constrain axial travel',col:'#7a4fd6',
   on:'The clip, or a shoulder on the pin, stops the lever from sliding along the axis.',
-  off:'Nothing holds the lever along the axis. It walks off the end of the pin and falls.'},
+  off:'Nothing holds the lever along the axis. It slides off the end of the pin and falls.'},
  {id:'upright',br:0,part:'Upright',fn:'Carry radial load to ground',col:'#1f6fe0',
   on:'Every load on the lever passes through the pin into the upright and base. Red arrow shows the reaction.',
-  off:'With no upright, the pin has nothing to push against. The whole joint drops.'},
+  off:'With no upright, the pin has no reaction force. The whole joint falls.'},
  {id:'bush',br:0,part:'Bushing',fn:'Minimize friction during rotation',col:'#d99a00',
   on:'A smooth sleeve, or a clearance hole with a slick material, lets the lever swing evenly.',
-  off:'Plastic on plastic grabs and lets go. The lever stick-slips in jerks and the bore heats and wears.'},
+  off:'Plastic on plastic alternates between sticking and slipping. The lever moves in jerks, and the bore heats and wears.'},
  {id:'lever',br:1,part:'Lever',fn:'Amplify input force',col:'#e8590c',
   on:'Force F at the tip, 60 mm from the pin, delivers 3.3F at 18 mm. The pin is only the fulcrum.',
   off:'Arm shortened to 18 mm. Input and output sit at the same radius, so the gain drops to 1x.'}],
@@ -282,20 +282,20 @@ slide:{
  br:['Prismatic joint: allow translation along one axis','Spring: store and return energy'],
  leaves:[
  {id:'rail',br:0,part:'Rail',fn:'Guide carriage in a straight line',col:'#0f9d8a',
-  on:'The rail fits the carriage slot, so side-to-side motion and yaw are gone. Only travel along the rail is left.',
-  off:'No rail. The carriage skates on the base, yaws and drifts sideways under the push.'},
+  on:'The rail fits the carriage slot, which removes side-to-side motion and yaw. Only travel along the rail remains.',
+  off:'No rail. The carriage yaws and drifts sideways on the base under the push.'},
  {id:'dove',br:0,part:'Dovetail',fn:'Hold carriage down on the rail',col:'#7a4fd6',
   on:'The undercut profile wraps the carriage around the rail, so it cannot lift or roll.',
   off:'Plain rectangular rail. The push sits above the rail, so the carriage lifts and tips as it moves.'},
  {id:'stops',br:0,part:'End stop',fn:'Limit travel',col:'#1f6fe0',
   on:'The right stop catches the carriage at the end of the return stroke. Red arrow shows the reaction.',
-  off:'Nothing ends the stroke. The spring throws the carriage past the end of the rail and it falls.'},
+  off:'Nothing ends the stroke. The spring drives the carriage past the end of the rail and it falls.'},
  {id:'pads',br:0,part:'Wear strips',fn:'Minimize friction while sliding',col:'#d99a00',
   on:'Slick strips between carriage and rail keep the stroke smooth and protect the printed surfaces.',
-  off:'Printed plastic on printed plastic grabs and lets go. The carriage stick-slips in jerks.'},
+  off:'Printed plastic on printed plastic alternates between sticking and slipping. The carriage moves in jerks.'},
  {id:'spring',br:1,part:'Spring',fn:'Return carriage to start',col:'#e8590c',
   on:'The push compresses the spring. Its stored energy drives the carriage back to the stop.',
-  off:'No return force. The carriage stays wherever the push leaves it.'}],
+  off:'No return force. The carriage stays at the end of the push.'}],
  draw(){
   const u=(t-(fail?failT:0))%3.4,sel=hover||fail;
   let cx,push=false,y=0,z=0,yaw=0,roll=0,cxs;
@@ -357,7 +357,7 @@ function treeH(){const E=EX[cur];
   return `<button class="fs-leaf${hid?' hid':''}" data-id="${l.id}" aria-pressed="${fail===l.id}"${hid?' aria-disabled="true"':''}><i style="background:${l.col}"></i><span>${hid?'? Click a feature on the model':`<b>${l.part}:</b> ${l.fn}`}</span><span class="x">removed</span></button>`};
  return `<div class="fs-root">${E.root}</div>`+E.br.map((b,i)=>`<div class="fs-br"><div class="fs-bh">${b}</div>${E.leaves.filter(l=>l.br===i).map(leaf).join('')}</div>`).join('')}
 function capH(){const L=EX[cur].leaves,id=hover||fail,l=L.find(x=>x.id===id);
- if(!l)return guess?`<b>Guess first.</b> Click each feature on the model and say its job before the leaf appears. <span class="mut">${found.size} of ${L.length} found.</span>`:`<b>Hover a leaf</b> to light up its feature. Click it to remove that feature. Every leaf is needed: take any one away and the motion fails.`;
+ if(!l)return guess?`<b>Guess first.</b> Click each feature on the model and name its function before the leaf appears. <span class="mut">${found.size} of ${L.length} found.</span>`:`<b>Hover a leaf</b> to light up its feature. Click it to remove that feature. Every leaf is required. The motion fails if any one is removed.`;
  const off=fail===l.id;return `<b style="color:${l.col}">${l.part}: ${l.fn}.</b> ${off?l.off:l.on}${off?' <span class="fs-rm">Removed. Click again to restore.</span>':''}`}
 function paint(){if(!host)return;const T=q('.fs-tree');if(T)T.innerHTML=treeH();const c=q('.fs-cap');if(c)c.innerHTML=capH();
  host.querySelectorAll('[data-fsex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fsex===cur));const g=q('[data-fsg]');if(g)g.setAttribute('aria-pressed',guess);save()}
@@ -460,7 +460,7 @@ const FGUIDE=[
  {sel:'.ftn.f-crit,.ftn.f-warn',title:'Check the wording',body:`<p>Flagged nodes show ⚠. Select one to see why.</p><p>Watch for the common traps:</p><ul><li>An objective instead of a function: "Ensure safety". Safety is an objective. Capture it in a customer requirement and keep the functions that deliver it: "Detect obstacles", "Stop motion on command".</li><li>A part instead of a function: "Battery". Ask what it does: "Store energy".</li><li>A design decision: "Use a servo".</li><li>A team activity: "Design robot", "Test prototype".</li><li>A constraint or target: "Weigh less than 2 kg", "Maximize speed". Those belong in the specification sheet.</li><li>A property or a negative: "Be lightweight", "Not tip over".</li><li>Two functions in one node.</li></ul><p>A quality word describes how well, not what. "Smooth" is not a function. Ask what the customer cares about that requires it, capture that in a customer requirement, and measure it with a constellation of independent engineering requirements.</p>`,stat:()=>{const n=fnAll().filter(n=>fnSev(n)).length;return n?`${n} node${n>1?'s':''} flagged.`:'No wording flags.'}},
  {sel:'.ftn-dof,.dof6',title:'Define the motion',body:`<p>Some functions move a part. Select one and set the six tiles: <b>Slide X, Y, Z</b> and <b>Turn X, Y, Z</b>. A free tile is a degree of freedom the function needs. Every other motion must be removed.</p><p>The animation shows one way to embody that motion, using the same joints as SolidWorks mates. It is an example, not a decision. Mechanisms are chosen later in the Morph Chart.</p>`,stat:()=>`${fnAll().filter(n=>n.dof).length} functions with motion defined.`},
  {sel:'.ft-cov',title:'Trace to requirements',body:`<p>Tag each function with the customer requirements it delivers and the engineering requirements that measure it. Tags are manual on purpose. The tree and the HoQ describe the same design from two directions, and the team decides how they connect.</p><p>Read the coverage table. A customer requirement with no functions is a gap. A sub-function no requirement asks for needs a reason to exist, or it enables another function.</p>`,stat:()=>{const t=new Set();fnAll().forEach(n=>n.tags.forEach(x=>t.add(x)));const g=S.crs.filter(c=>c.text.trim()&&!t.has(c.id)).length;return S.crs.length?(g?`${g} customer requirement${g>1?'s':''} not traced.`:'Every customer requirement is traced.'):'Add customer requirements in the HoQ first.'}},
- {sel:'.ftk',title:'Identify the killer experiment',body:`<p>Some functions are easy to solve with a trivial embodiment, such as a spring that returns a lever. Others are risky or depend on subsystems that are not yet defined.</p><p>Mark the riskiest function <b>High: prototype first</b>. That is the killer experiment. Prove it early, before investing in the easy subsystems.</p><p>Mark functions a purchased part or proven module already performs as <b>Off the shelf (COTS)</b>. They are low risk: verify them, do not prototype them. Add <b>Depends on</b> links where one function cannot be built or tested until another works. The <b>Plan</b> tab turns these flags into a prototyping plan: prototype first, prototype early, buy and verify, build later.</p><p>The function tree is a living document. Update it as requirements and constraints change.</p>`,stat:()=>{const h=fnAll().filter(n=>n.risk==='high');return h.length?`Prototype first: ${h.map(n=>fnCap(fnText(n))).join('; ')}.`:'No function marked high risk yet.'}}
+ {sel:'.ftk',title:'Identify the killer experiment',body:`<p>Some functions have a simple, low-risk solution, such as a spring that returns a lever. Others are risky or depend on subsystems that are not yet defined.</p><p>Mark the riskiest function <b>High: prototype first</b>. That is the killer experiment. Test it early, before spending time on the low-risk subsystems.</p><p>Mark functions a purchased part or proven module already performs as <b>Off the shelf (COTS)</b>. They are low risk: verify them, do not prototype them. Add <b>Depends on</b> links where one function cannot be built or tested until another works. The <b>Plan</b> tab turns these flags into a prototyping plan: prototype first, prototype early, buy and verify, build later.</p><p>The function tree is a living document. Update it as requirements and constraints change.</p>`,stat:()=>{const h=fnAll().filter(n=>n.risk==='high');return h.length?`Prototype first: ${h.map(n=>fnCap(fnText(n))).join('; ')}.`:'No function marked high risk yet.'}}
 ];
 function fnGuideH(){if(!V.ft.guide.on)return '';const g=FGUIDE[V.ft.guide.i];
  return `<div class="ft-guide" id="ftGuide"><div class="gh"><span class="gk">Guided walkthrough · ${V.ft.guide.i+1} of ${FGUIDE.length}</span><button class="ghost sm" data-act="guideClose" aria-label="Close guide">Close</button></div><h2 id="gT" tabindex="-1">${g.title}</h2>${g.body}<p class="gstat">${esc(g.stat())}</p><div class="gn"><button class="ghost sm" data-act="guidePrev" ${V.ft.guide.i?'':'disabled'}>Back</button><button class="pri sm" data-act="guideNext" ${V.ft.guide.i<FGUIDE.length-1?'':'disabled'}>Next</button></div></div>`}
