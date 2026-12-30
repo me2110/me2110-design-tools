@@ -1088,7 +1088,7 @@ function analyze(D){
  {const nt=D.crs.filter(c=>c.text.trim()&&!c.stakeholders.length).length;if(D.stakeholders.length&&nt)add(2,'note','Stakeholder tags',`${nt} customer requirement${nt>1?'s have':' has'} no stakeholder tagged. Every need should trace to someone.`)}
  if(!D.stakeholders.length)add(1,'note','Stakeholders','None listed.','Weights trace back to stakeholders. List at least the primary user.');
  if(n<4)add(2,'note','Customer requirements',`Only ${n} so far. Most problems need 5 to 10 to describe success.`);
- if(n>12)add(2,'note','Customer requirements',`${n} requirements. Long lists usually hide duplicates or pieces of a bigger need. Combine them where possible.`);
+ if(n>12)add(2,'note','Customer requirements',`${n} requirements. Long lists often contain duplicates or parts of a larger need. Combine them where possible.`);
  const seen={};crs.forEach(c=>{const k=c.text.trim().toLowerCase();if(k&&seen[k])add(2,'warn',q(c.text),'Duplicate requirement.');seen[k]=1;
   lintCR(c,D).forEach(l=>add(2,l.sev,q(c.text||'Untitled'),l.msg))});
  const set=crs.filter(c=>c.weight);
@@ -1098,7 +1098,7 @@ function analyze(D){
   const [mw,mc]=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
   if(mc/set.length>=0.4)add(3,'warn','Weight clustering',`${mc} of ${set.length} requirements share weight ${mw}. When many needs share a weight, the matrix cannot tell which one matters most.`,'Separate them by asking which need the customer would give up first.');
   const hi=set.filter(c=>c.weight>=7).length;
-  if(hi/set.length>=0.75)add(3,'warn','Everything is important',`${hi} of ${set.length} requirements are weighted 7 or higher. When everything is a priority, nothing is.`,'Reserve high weights for the needs that define success. Push the rest down.');
+  if(hi/set.length>=0.75)add(3,'warn','Too many high weights',`${hi} of ${set.length} requirements are weighted 7 or higher. When everything is a priority, nothing is.`,'Reserve high weights for the needs that define success. Lower the rest.');
   const ws=set.map(c=>c.weight),lo=Math.min(...ws),hiw=Math.max(...ws);
   if(hiw-lo<4)add(3,'warn','Narrow weight range',`Weights only span ${lo} to ${hiw}. A narrow range flattens the priorities in the matrix.`,'Use more of the 1 to 10 scale.');
  }
@@ -1114,10 +1114,10 @@ function analyze(D){
    else if(!vals.includes(9))add(5,'warn',q(c.text),'No strong relationship. An engineering requirement that directly measures this need is missing.','Add one, or strengthen an existing link if the evidence supports it.')});
   ers.forEach(e=>{const vals=crs.map(c=>relv(D,c,e));
    if(!vals.some(Boolean))add(5,'crit',e.name||'Untitled','Not linked. No customer requirement explains why it matters.','Link it to the need it serves, or remove it.');
-   else if(Math.max(...vals)===1)add(5,'note',e.name||'Untitled','Only weak relationships. Check whether it earns a place in the HoQ.')});
+   else if(Math.max(...vals)===1)add(5,'note',e.name||'Untitled','Only weak relationships. Check whether it belongs in the HoQ.')});
   const dens=filled/(n*m);
-  if(dens>0.6)add(5,'warn','Too many relationships',`${Math.round(dens*100)}% of cells are filled. There is never a relationship between every requirement and every engineering requirement. When almost every cell is filled, the columns score about the same and priority stops meaning anything.`,'Keep only links the team can explain physically: how one actually affects the other.');
-  for(let i=0;i<m;i++)for(let j=i+1;j<m;j++){const a=crs.map(c=>relv(D,c,ers[i])).join(),b=crs.map(c=>relv(D,c,ers[j])).join();if(/[1-9]/.test(a)&&a===b)add(5,'note',`${ers[i].name} and ${ers[j].name}`,'Identical columns. These may measure the same thing.')}
+  if(dens>0.6)add(5,'warn','Too many relationships',`${Math.round(dens*100)}% of cells are filled. There is never a relationship between every requirement and every engineering requirement. When almost every cell is filled, the columns score about the same and the ranking no longer separates them.`,'Keep only links the team can explain physically: how one affects the other.');
+  for(let i=0;i<m;i++)for(let j=i+1;j<m;j++){const a=crs.map(c=>relv(D,c,ers[i])).join(),b=crs.map(c=>relv(D,c,ers[j])).join();if(/[1-9]/.test(a)&&a===b)add(5,'note',`${ers[i].name} and ${ers[j].name}`,'Identical columns. These may measure the same variable.')}
  }
  if(m){
   const noDir=ers.filter(e=>!e.direction);
@@ -1129,7 +1129,7 @@ function analyze(D){
  const {p,tot}=prios(D);
  if(tot>0&&m>=3){
   const R=rankedERs(D);
-  if(R[0].pct>0.3)add(7,'warn',R[0].e.name,`Ranks first by a wide margin. The strategy leans heavily on one engineering requirement.`,'Confirm that is intended. Many small links can add up and push a requirement higher than it deserves.');
+  if(R[0].pct>0.3)add(7,'warn',R[0].e.name,`Ranks first by a wide margin. The strategy leans heavily on one engineering requirement.`,'Confirm that is intended. Many weak relationships can add up and rank a requirement above its actual importance.');
   const tc=topCRs(D);
   tc.forEach((c,i)=>{
    const strong=ers.filter(e=>relv(D,c,e)===9);
@@ -1140,7 +1140,7 @@ function analyze(D){
   });
   if(tc[0]&&m>=4){const best=R.filter(r=>relv(D,tc[0],r.e)).map(r=>r.rank);if(best.length&&Math.min(...best)>Math.ceil(m/2))add(7,'warn',q(tc[0].text),`Carries the highest weight, but its best supporting engineering requirement ranks #${Math.min(...best)} of ${m}. Other columns are outscoring it.`,'Check whether many weak links are adding up in those columns.')}
   const r1=R[0];const links=D.crs.filter(c=>relv(D,c,r1.e)).length;
-  if(D.crs.length>=4&&links>=Math.ceil(D.crs.length*0.6)&&!D.crs.some(c=>relv(D,c,r1.e)===9))add(7,'warn',r1.e.name,'Ranks first through many weak or moderate links and no strong one. Many small links can add up and push a requirement higher than it deserves.');
+  if(D.crs.length>=4&&links>=Math.ceil(D.crs.length*0.6)&&!D.crs.some(c=>relv(D,c,r1.e)===9))add(7,'warn',r1.e.name,'Ranks first through many weak or moderate links and no strong one. Many weak relationships can add up and rank a requirement above its actual importance.');
  }
  if(m&&tot>0){
   const rs=ruleShare(D),R3=rankedERs(D).slice(0,3),r3=R3.filter(r=>fromRules(D,r.e)).length;
@@ -1363,9 +1363,9 @@ function evidenceH(D){
  const R=rankedERs(D),{tot}=prios(D);if(!tot||!R.length)return '';
  const top=R.slice(0,Math.min(3,R.length)),sh=top.reduce((a,r)=>a+r.pct,0);
  const verdict=sh>=0.6?'Focus is clear. A few requirements lead.':sh<=0.4?'Priority is spread out. No small group clearly leads.':'Focus is moderately clear.';
- let h=`<div class="ev"><h3>How focused is the strategy?</h3><div class="stack" role="img" aria-label="Relative priority in rank order: ${esc(R.map(r=>r.e.name).join(', '))}. The first three are highlighted.">${R.map((r,i)=>`<span class="${i<3?'t':''}" style="width:${r.pct*100}%" title="#${r.rank} ${esc(r.e.name)}"></span>`).join('')}</div><p class="small" style="margin:6px 0 0">${top.map(r=>`<b>${esc(r.e.name)}</b>`).join(', ')} lead. ${focusVerdict(sh)}</p>${(()=>{const rs=ruleShare(D);return rs>0?`<p class="small" style="margin:4px 0 0">${QUAL(rs)} of the priority comes from requirements based on the competition rules${rs>=0.5?'. <span class="tag warn">Check</span> Most of the focus is shared with every other team.':'. The rest reflects the team\'s own choices.'}</p>`:''})()}</div>`;
+ let h=`<div class="ev"><h3>Focus of the design strategy</h3><div class="stack" role="img" aria-label="Relative priority in rank order: ${esc(R.map(r=>r.e.name).join(', '))}. The first three are highlighted.">${R.map((r,i)=>`<span class="${i<3?'t':''}" style="width:${r.pct*100}%" title="#${r.rank} ${esc(r.e.name)}"></span>`).join('')}</div><p class="small" style="margin:6px 0 0">${top.map(r=>`<b>${esc(r.e.name)}</b>`).join(', ')} lead. ${focusVerdict(sh)}</p>${(()=>{const rs=ruleShare(D);return rs>0?`<p class="small" style="margin:4px 0 0">${QUAL(rs)} of the priority comes from requirements based on the competition rules${rs>=0.5?'. <span class="tag warn">Check</span> Most of the focus is shared with every other team.':'. The rest reflects the team\'s own choices.'}</p>`:''})()}</div>`;
  const crs=D.crs.filter(c=>c.weight&&top.some(r=>relv(D,c,r.e))).sort((a,b)=>b.weight-a.weight);
- h+=`<div class="ev"><h3>Why the top ${top.length} rank where they do</h3><div class="scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="bk"><thead><tr><th>Customer requirement</th><th class="n">Weight</th>${top.map(r=>`<th class="n">#${r.rank} ${esc(r.e.name)}</th>`).join('')}</tr></thead><tbody>${crs.map(c=>`<tr><td style="border-left:5px solid ${crColor(c)}">${esc(c.text)}</td><td class="n">${c.weight}</td>${top.map(r=>{const rv=relv(D,c,r.e),v=c.weight*rv;return `<td class="n sym" style="${v?`background:rgba(179,144,81,${(.1+.5*v/r.pr).toFixed(2)})`:''}">${v?`<span aria-hidden="true">${SYM[rv]}</span><span class="sr">${SYMW[rv]}</span>`:''}</td>`}).join('')}</tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Priority rank</td>${top.map(r=>`<td class="n">#${r.rank}</td>`).join('')}</tr></tfoot></table></div><p class="small" style="margin:6px 0 0">Darker cells push that engineering requirement up the ranking more: a heavily weighted customer requirement with a strong relationship.</p></div>`;
+ h+=`<div class="ev"><h3>Basis for the top ${top.length} rankings</h3><div class="scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="bk"><thead><tr><th>Customer requirement</th><th class="n">Weight</th>${top.map(r=>`<th class="n">#${r.rank} ${esc(r.e.name)}</th>`).join('')}</tr></thead><tbody>${crs.map(c=>`<tr><td style="border-left:5px solid ${crColor(c)}">${esc(c.text)}</td><td class="n">${c.weight}</td>${top.map(r=>{const rv=relv(D,c,r.e),v=c.weight*rv;return `<td class="n sym" style="${v?`background:rgba(179,144,81,${(.1+.5*v/r.pr).toFixed(2)})`:''}">${v?`<span aria-hidden="true">${SYM[rv]}</span><span class="sr">${SYMW[rv]}</span>`:''}</td>`}).join('')}</tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Priority rank</td>${top.map(r=>`<td class="n">#${r.rank}</td>`).join('')}</tr></tfoot></table></div><p class="small" style="margin:6px 0 0">Darker cells push that engineering requirement up the ranking more: a heavily weighted customer requirement with a strong relationship.</p></div>`;
  const cs=crShares(D).filter(x=>x.s),cmx=Math.max(1,...cs.map(x=>x.s));
  h+=`<div class="ev"><h3>Customer needs driving the strategy</h3><div class="bars">${cs.slice(0,5).map(x=>`<div class="b"><span></span><div><div class="lab">${esc(x.c.text)} <small>weight ${x.c.weight}</small> ${shPills(D,x.c)||'<span class="spill none">No stakeholder</span>'}</div><div class="track"><div class="fill" style="width:${x.s/cmx*100}%;background:${crColor(x.c)}"></div></div></div><span class="v">#${cs.indexOf(x)+1}</span></div>`).join('')}</div></div>`;
  {const st=stakeTopLine(D);if(st)h+=`<p class="small" style="margin:-4px 0 12px"><b>Stakeholders behind the top weights.</b> ${esc(st)}</p>`}
@@ -1373,7 +1373,7 @@ function evidenceH(D){
  const cf=conflicts(D),sy=synergies(D);
  if(cf.length)h+=`<div class="ev"><h3>Trade-offs the strategy accepts</h3><div class="scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="bk"><thead><tr><th>Strategy favors</th><th>Over</th><th class="n">Ranks</th></tr></thead><tbody>${cf.map(x=>`<tr><td style="border-left:4px solid ${CONF}"><b>${esc(x.win.name)}</b></td><td>${esc(x.lose.name)}</td><td class="n">#${rankOf(D,x.win)} over #${rankOf(D,x.lose)}${(x.pw-x.pl)/Math.max(x.pw,1)<0.1?' <span class="tag warn">Near tie</span>':''}</td></tr>`).join('')}</tbody></table></div></div>`;
  if(sy.length)h+=`<div class="ev"><h3>Requirements that improve together</h3><div class="seq">${sy.map(([a,b])=>`<span class="syn">${esc(a.name)} + ${esc(b.name)}</span>`).join('')}</div></div>`;
- {const b=benchEvidence(D);if(b.length)h+=`<div class="ev"><h3>How existing products compare</h3>${b.map(([l,x])=>`<p class="small" style="margin:4px 0"><b>${l}.</b> ${esc(x)}</p>`).join('')}</div>`}
+ {const b=benchEvidence(D);if(b.length)h+=`<div class="ev"><h3>Existing product comparison</h3>${b.map(([l,x])=>`<p class="small" style="margin:4px 0"><b>${l}.</b> ${esc(x)}</p>`).join('')}</div>`}
  const low=R.filter(r=>r.pct<0.06);
  if(low.length&&low.length<R.length)h+=`<div class="ev"><h3>Lowest focus: meeting target is enough</h3><div class="seq">${low.map(r=>`<span>${esc(r.e.name)}</span>`).join('')}</div></div>`;
  h+=`<div class="ev"><h3>Prototyping order by priority</h3><div class="seq">${R.slice(0,5).map((r,i)=>`${i?'<i>→</i>':''}<span class="${i<3?'t':''}">${r.rank}. ${esc(r.e.name)}</span>`).join('')}</div></div>`;
@@ -1388,7 +1388,7 @@ function risks(D){
   const sole=D.crs.filter(c=>c.weight&&c.weight>=med&&relv(D,c,e)===9&&D.ers.filter(x=>relv(D,c,x)===9).length===1);
   if(sole.length)F(`Only strong link for ${sole.map(c=>q(c.text)).join(', ')}`,`Only strong link for ${sole.map(c=>q(c.text)).join(' and ')}. If this target is missed, ${sole.length>1?'those needs go':'that need goes'} unmet.`);
   if(crit>=0.3)F(`Linked to many key needs`,`Strongly linked to customer requirements that together carry a large part of the customer weight. A miss here affects several needs at once.`);
-  cf.forEach(x=>{if(x.lose.id===e.id)F(`Sacrificed to ${x.win.name}`,`Sacrificed in a trade-off with ${x.win.name}. Its target may be squeezed as the team pushes the other.`)});
+  cf.forEach(x=>{if(x.lose.id===e.id)F(`Sacrificed to ${x.win.name}`,`Sacrificed in a trade-off with ${x.win.name}. Its target may be missed as the team improves the other.`)});
   if((e.direction==='max'||e.direction==='min')&&pct>=0.2)F(`No stopping point (${e.direction==='max'?'maximize':'minimize'})`,`No stopping point: set to ${e.direction==='max'?'maximize':'minimize'} on a high-priority requirement. Define when it is good enough, or it absorbs unlimited effort.`);
   if(!/\d/.test(e.target)||!e.unit.trim())F('No numeric target','No numeric target with a unit. It cannot be verified.');
   else if(!e.basis||e.basis==='Estimate')F('Target not yet checked','Target not yet supported by a calculation, test, or benchmark.');
@@ -1402,7 +1402,7 @@ function lintStrategy(D){
  if(w<30)L.push({sev:'warn',msg:`${w} words. Too short to state focus, acceptable performance, and sacrifices with evidence.`});
  if(R.length&&!R.some(r=>r.e.name&&(lc.includes(r.e.name.toLowerCase())||lc.includes(r.e.name.split(/[,(]/)[0].trim().toLowerCase()))))L.push({sev:'warn',msg:`Does not identify the top engineering requirements (${R.map(r=>r.e.name).join(', ')}). Ground the strategy in the HoQ.`});
  if(!/\b(first|second|third|top|highest|lead|leads|ahead|before|over|rather than|more than|priorit\w*|most important|focus)\b/i.test(t))L.push({sev:'warn',msg:'Does not state an order. Say which engineering requirements come first and which only need to meet their targets.'});
- if(/\d+(\.\d+)?\s*%|\bpriority (score|of)?\s*\d|\(\d{2,4}\)/i.test(t))L.push({sev:'warn',msg:'Quotes priority numbers or percentages from the HoQ. Those numbers only mean something inside the HoQ. Describe relative priority instead.'});
+ if(/\d+(\.\d+)?\s*%|\bpriority (score|of)?\s*\d|\(\d{2,4}\)/i.test(t))L.push({sev:'warn',msg:'Quotes priority numbers or percentages from the HoQ. Those numbers have meaning only inside the HoQ. Describe relative priority instead.'});
  if(m=t.match(/\b(the )?(house( of quality)?|hoq|tool|matrix|analysis|design strategy|strategy)\s+(puts|places|prioriti[sz]es|ranks|decides|chooses|favou?rs|focuses on)\b/i))L.push({sev:'warn',msg:`Describes the tool as the decision maker (${m[0]}). The HoQ organizes the evidence, and the team makes the decision. Write what the team will do and why, such as "The team will design first for …".`});
  {const MC=D.stakeholders.filter(x=>QUAD(x)==='Manage closely'&&(x.name||'').trim()),SW=/^(the|and|for|with|from|team|staff|group|office|people|their|this|that)$/;
   if(MC.length&&!MC.some(x=>x.name.toLowerCase().split(/[^a-z]+/).some(w=>w.length>=4&&!SW.test(w)&&lc.includes(w))))L.push({sev:'warn',msg:`Does not identify whose needs drive the order. Mention the Manage closely stakeholder${MC.length>1?'s':''} (${MC.map(x=>x.name).join(', ')}).`})}
@@ -1545,7 +1545,7 @@ ${coach('How to read the evidence',`<p>Weighted priority for each engineering re
 ${tot>0?`<div class="bars">${R.map(r=>{const pc=primaryCR(S,r.e);return `<div class="b"><span class="small">#${r.rank}</span><div><div class="lab">${erDot(S,r.e)}<b>${esc(r.e.name)}</b>${pc?` <small>mainly serves ${esc(pc.text)}</small>`:''}${fromRules(S,r.e)?' <span class="tag note">Rules</span>':''}</div><div class="track"><div class="fill" style="width:${r.pr/mx*100}%"></div></div></div><span class="v">#${r.rank}</span></div>`}).join('')}</div>
 ${evidenceH(S)}`:'<p class="small">Evidence appears once weights and relationships exist.</p>'}
 <h2>2. The team's design strategy</h2>
-${coach('How to write the strategy',`<p>Write 3 to 6 sentences that make the team's argument. The HoQ does not decide anything. It organizes the evidence, and the team makes the call. State what the team will push hardest on and why, what only needs to meet its target, and what the team accepts giving up. Cite the evidence: identify the engineering requirements, their order of priority, the trade-offs, and the targets. Describe priority in relative terms (first, ahead of, only needs to meet its target). The weighted numbers only mean something inside the HoQ.</p><p class="hint">Sentence frames. The team will design first for … , ahead of … , because … is what the customer values most. … only needs to meet its target of … . The team accepts reduced … in exchange for … , because … . The largest technical risk is … , so the team will test it first by … .</p><p class="hint">Report hint: the pattern of priorities and trade-offs should be unique to the team. A strategy that could describe any team's robot is not a strategy.</p>`,!S.strategy.statement.trim())}
+${coach('How to write the strategy',`<p>Write 3 to 6 sentences that make the team's argument. The HoQ does not decide anything. It organizes the evidence, and the team makes the call. State what the team will push hardest on and why, what only needs to meet its target, and what the team accepts giving up. Cite the evidence: identify the engineering requirements, their order of priority, the trade-offs, and the targets. Describe priority in relative terms (first, ahead of, only needs to meet its target). The weighted numbers have meaning only inside the HoQ.</p><p class="hint">Sentence frames. The team will design first for … , ahead of … , because … is what the customer values most. … only needs to meet its target of … . The team accepts reduced … in exchange for … , because … . The largest technical risk is … , so the team will test it first by … .</p><p class="hint">Report hint: the pattern of priorities and trade-offs should be unique to the team. A strategy that could describe any team's robot is not a strategy.</p>`,!S.strategy.statement.trim())}
 <textarea data-k="strategy.statement" aria-describedby="lint-strategy" rows="7" placeholder="The team will design first for …" aria-label="Design strategy statement">${esc(S.strategy.statement)}</textarea>
 <div id="lint-strategy">${strategyLintH()}</div>
 <h2>3. Technical risks inside the priorities</h2>
@@ -1556,7 +1556,7 @@ ${i<5&&x.flags.length?`<input style="margin-top:8px" data-k="er:${x.e.id}:valida
 <h2>Strategy insights</h2>${ins.length?ins.map(x=>`<div class="ins"><div class="t">${tagH(x.sev)}<span><b>${esc(x.subject)}.</b> ${esc(x.msg)}</span></div>${x.fix?`<div class="fx">${esc(x.fix)}</div>`:''}</div>`).join(''):'<p class="ok">No strategy conflicts flagged.</p>'}
 <h2>Full HoQ audit</h2><p>${cnt('crit')} to fix, ${cnt('warn')} to check, ${cnt('note')} notes across all steps.</p>
 ${[1,2,3,4,5,6].map(st=>{const L=all.filter(x=>x.stage===st&&x.sev!=='note');return L.length?`<div class="ins"><div class="t"><span><b>${esc(STAGES[st-1].label)}</b>: ${L.length} item${L.length>1?'s':''}</span></div><div class="fx"><button class="ghost sm" data-act="go" data-s="${st}">Review step ${st}</button></div></div>`:''}).join('')}
-${coach('Keep the HoQ alive',`<p>The House of Quality is a living document, meaning the team keeps updating it. Revisit it when new information, constraints, or subsystems appear. Adding a pneumatic subsystem, for example, adds requirements for charging, routing, and controlling pressurized air. Save a snapshot in step 8 before each major revision.</p>`,false)}
+${coach('HoQ revisions',`<p>The House of Quality is a living document, meaning the team keeps updating it. Revisit it when new information, constraints, or subsystems appear. Adding a pneumatic subsystem, for example, adds requirements for charging, routing, and controlling pressurized air. Save a snapshot in step 8 before each major revision.</p>`,false)}
 ${navH()}`;
 };
 function placeLabels(items,minGap,top,bottom){
@@ -1626,7 +1626,7 @@ function flowSVG(D){
  const crs=D.crs.map(c=>({c,v:D.ers.reduce((a,e)=>a+(c.weight||0)*relv(D,c,e),0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
  const ers=rankedERs(D).filter(r=>r.pr>0);
  let s=`<rect width="${W}" height="8" fill="${GOLD}"/>`;
- s+=`<text x="40" y="54" font-size="28" font-weight="700">${esc(trunc((D.meta.title||'House of Quality')+': where the design focus comes from',28,W-80))}</text>`;
+ s+=`<text x="40" y="54" font-size="28" font-weight="700">${esc(trunc((D.meta.title||'House of Quality')+': sources of the design focus',28,W-80))}</text>`;
  s+=`<text x="40" y="84" font-size="16" fill="${MUTE}">Customer needs (left) generate weighted priority in engineering requirements (right). Ribbon width = customer weight × relationship score. Top 3 marked in gold.</text>`;
  if(!tot||!crs.length||!ers.length){s+=`<text x="40" y="${top+40}" font-size="18" fill="${MUTE}">Add weights and relationships to build this figure.</text>`;return wrapSVG({body:s,w:W,h:H})}
  const Ht=H-top-bot,k=Math.min((Ht-(crs.length-1)*g)/tot,(Ht-(ers.length-1)*g)/tot);
@@ -1686,7 +1686,7 @@ const erDot=(D,e)=>{const pc=primaryCR(D,e);return pc?`<span class="dot" aria-hi
 const FIGS=[
  {id:'matrix',title:'Relationship matrix for print',desc:'Letter landscape at 9 pt or larger with a key. Splits across pages rather than shrinking. The print file adds the roof as a trade-off table.',svg:()=>printPages(S)[0],btns:st=>`<button class="pri sm" data-act="xPrint">Print-ready file</button>${st?'<button class="ghost sm" data-act="printNow">Print now</button>':''}`},
  {id:'house',title:'Full HoQ',desc:'The complete HoQ with roof, for slides and digital submission. Too dense to print on letter paper.',svg:()=>wrapSVG(houseSVG(S,{color:true,tags:false,legend:true,title:S.meta.title||'House of Quality'})),btns:()=>'<button class="sm" data-act="xSvg">SVG</button><button class="sm" data-act="xPng">PNG</button>'},
- {id:'flow',title:'Where the focus comes from',desc:'Customer requirements flow into the engineering requirements that serve them, sized by weight × relationship. Shows why the strategy points where it does. 16:9 for slides.',svg:()=>flowSVG(S),btns:()=>'<button class="sm" data-act="xFig" data-fig="flow" data-ext="svg">SVG</button><button class="sm" data-act="xFig" data-fig="flow" data-ext="png">PNG</button>'},
+ {id:'flow',title:'Sources of the design focus',desc:'Customer requirements flow into the engineering requirements that serve them, sized by weight × relationship. Shows the evidence behind the strategy. 16:9 for slides.',svg:()=>flowSVG(S),btns:()=>'<button class="sm" data-act="xFig" data-fig="flow" data-ext="svg">SVG</button><button class="sm" data-act="xFig" data-fig="flow" data-ext="png">PNG</button>'},
  {id:'tug',title:'Trade-off tug-of-war',desc:'One bar per roof conflict, split by weighted priority. The larger side is what the strategy favors. Near ties are flagged as unresolved.',svg:()=>tugSVG(S),btns:()=>'<button class="sm" data-act="xFig" data-fig="tug" data-ext="svg">SVG</button><button class="sm" data-act="xFig" data-fig="tug" data-ext="png">PNG</button>'},
  {id:'targets',title:'Targets and priorities',desc:'Engineering requirements ranked by weighted priority, with targets and directions. The presentation view the HoQ page recommends.',svg:()=>stripSVG(S),btns:()=>'<button class="sm" data-act="xStrip">SVG</button><button class="sm" data-act="xStripPng">PNG</button>'},
  {id:'bench',title:'Existing products compared',desc:'Benchmarking profile. How well each existing product meets each customer requirement, 1 to 5. Black and white, for reports and slides.',svg:()=>benchSVG(S),btns:()=>'<button class="sm" data-act="xFig" data-fig="bench" data-ext="svg">SVG</button><button class="sm" data-act="xFig" data-fig="bench" data-ext="png">PNG</button>'}
@@ -1795,7 +1795,7 @@ function crFlags(D,c){const L=[...lintCR(c,D)];
  if(D.ers.length){const v=D.ers.map(e=>relv(D,c,e));if(!v.some(Boolean))L.push({sev:'crit',msg:'Not addressed by any engineering requirement. Add one that measures this need.'});else if(!v.includes(9))L.push({sev:'warn',msg:'No strong relationship. An engineering requirement that directly measures this need is missing.'});else if(i>=0&&v.filter(x=>x>=3).length<2)L.push({sev:'warn',msg:CONST_MSG})}
  return L}
 function erFlags(D,e){const L=[...lintER(e)];
- if(D.crs.length){const v=D.crs.map(c=>relv(D,c,e));if(!v.some(Boolean))L.push({sev:'crit',msg:'Not linked. No customer requirement explains why it matters.'});else if(Math.max(...v)===1)L.push({sev:'note',msg:'Only weak relationships. Check whether it earns a place in the HoQ.'})}
+ if(D.crs.length){const v=D.crs.map(c=>relv(D,c,e));if(!v.some(Boolean))L.push({sev:'crit',msg:'Not linked. No customer requirement explains why it matters.'});else if(Math.max(...v)===1)L.push({sev:'note',msg:'Only weak relationships. Check whether it belongs in the HoQ.'})}
  if(!e.direction)L.push({sev:'note',msg:'Direction not set. Set it in the roof step.'});
  return L}
 function flagH(L){const c=L.filter(x=>x.sev==='crit').length,w=L.filter(x=>x.sev==='warn').length;if(!c&&!w)return '';return `<span class="flag ${c?'c':'w'}" aria-hidden="true" title="${c+w} item${c+w>1?'s':''} to review">⚠</span><span class="sr">, ${c+w} item${c+w>1?'s':''} to review</span>`}
@@ -1889,7 +1889,7 @@ function titleBlockH(D,ro){
 <label class="tbf tbw"><span>Project</span><input data-k="meta.title" value="${esc(D.meta.title)}" placeholder="Project title"></label>
 <label class="tbf"><span>Team</span><input data-k="meta.team" value="${esc(D.meta.team)}"></label>
 <label class="tbf"><span>Section</span><input data-k="meta.section" value="${esc(D.meta.section)}"></label>
-<label class="tbf tbx"><span>Problem statement</span><textarea data-k="problem.statement" rows="2" placeholder="Who needs what, and why">${esc(D.problem.statement)}</textarea></label>
+<label class="tbf tbx"><span>Problem statement</span><textarea data-k="problem.statement" rows="2" placeholder="Stakeholder needs">${esc(D.problem.statement)}</textarea></label>
 <div class="tbf tbx"><span>Stakeholders</span>${D.stakeholders.length?piChartH(D,{edit:true}):''}<div class="tbs">${shn.length?'<span class="small">Select a stakeholder to edit it.</span>':'<span class="small">None listed</span>'}<button class="ghost sm" data-act="addShHere">+ Add stakeholder</button></div></div>
 </div></div>`;
 }
@@ -1959,7 +1959,7 @@ ${fld('Subsystem','subsystem','Locomotion')}</div>
   return `<div class="ihd"><h2 class="ih" tabindex="-1">Roof diamond</h2>${close}</div>
 <p><b>${esc(A.name)}</b> ${DIRS[A.direction]||''} and <b>${esc(B.name)}</b> ${DIRS[B.direction]||''}</p>
 ${seg('roof',s.id,[['','None'],['+','+ Positive','Positive'],['-','− Negative','Negative']],v||'')}
-<div class="alt">${!v?'No correlation recorded. Mark + if improving one improves the other, or − if it hurts the other.':kk<0?`<span class="tag conf">Trade-off</span> The directions conflict. The strategy favors <b>${esc(x.win.name)}</b> (priority ${x.pw} vs ${x.pl}). State this trade-off and its evidence in the report.`:kk>0?`<span class="tag syn">Improve together</span> Progress on one supports the other.`:'One of these has a target direction (◇), so there is no conflict to decide.'}</div>
+<div class="alt">${!v?'No correlation recorded. Mark + if improving one improves the other, or − if it hurts the other.':kk<0?`<span class="tag conf">Trade-off</span> The directions conflict. The strategy favors <b>${esc(x.win.name)}</b> (priority ${x.pw} vs ${x.pl}). State this trade-off and its evidence in the report.`:kk>0?`<span class="tag syn">Improve together</span> Progress on one supports the other.`:'One of these has a target direction (◇), so the directions do not conflict.'}</div>
 <div class="irow" style="margin-top:12px"><button class="ghost sm" data-act="selEr" data-id="${A.id}">Open ${esc(A.name||'How')}</button><button class="ghost sm" data-act="selEr" data-id="${B.id}">Open ${esc(B.name||'How')}</button></div>`;}
  return '';
 }
@@ -2293,7 +2293,7 @@ ${D.spec.format==='capstone'?'<div class="tbf"><span>Page</span><div class="sp-p
 <div class="tbf"><span>Checks</span><div class="sp-page">${chk?`<button class="linkb" data-act="audit">${chk} to review</button>`:'None to fix'}</div></div></div>
 <datalist id="spResp">${resp.map(x=>`<option value="${esc(x)}">`).join('')}</datalist><datalist id="spGroupsDL">${[...new Set([...treeGroups(D),...SPEC_GROUPS[D.spec.format]])].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>
 <table class="spt"><caption class="sr">Specification sheet, ${F.label} format</caption><colgroup>${cols.map(c=>`<col class="c-${specHidden(D,c)?'min':c}">`).join('')}</colgroup>
-<thead><tr>${cols.map(c=>{const mn=(F.min||[]).includes(c);if(specHidden(D,c))return `<th scope="col" class="sp-min"><button class="colt" data-act="spCol" data-v="${c}" aria-expanded="false" aria-label="Show ${F.head[c]} column" title="Show ${F.head[c]}">+</button><span class="sr">${F.head[c]}, minimized</span></th>`;return `<th scope="col" class="sp-${c==='srcr'?'src':c}">${F.head[c]}${mn?`<button class="colt" data-act="spCol" data-v="${c}" aria-expanded="true" aria-label="Minimize ${F.head[c]} column" title="Minimize ${F.head[c]}">–</button>`:''}</th>`}).join('')}</tr></thead>`;
+<thead><tr>${cols.map(c=>{const mn=(F.min||[]).includes(c);if(specHidden(D,c))return `<th scope="col" class="sp-min"><button class="colt" data-act="spCol" data-v="${c}" aria-expanded="false" aria-label="Show ${F.head[c]} column" title="Show ${F.head[c]}">+</button><span class="sr">${F.head[c]}, minimized</span></th>`;return `<th scope="col" class="sp-${c==='srcr'?'src':c}">${F.head[c]}${mn?`<button class="colt" data-act="spCol" data-v="${c}" aria-expanded="true" aria-label="Minimize ${F.head[c]} column" title="Minimize ${F.head[c]}">−</button>`:''}</th>`}).join('')}</tr></thead>`;
  if(!G.length)h+=`<tbody><tr><td colspan="${cols.length}" class="sp-empty">No requirements yet. Engineering requirements from the House of Quality appear here automatically. Add constraints the HoQ does not cover with <b>+ Add group</b>.</td></tr></tbody>`;
  G.forEach((g,gi)=>{const items=specItems(D,g);
   h+=`<tbody class="sp-gb"><tr class="sp-group"><th colspan="${cols.length}" scope="colgroup"><div class="sp-gh">${g?`<input class="sp-gname" data-g="${esc(g)}" value="${esc(g)}" aria-label="Group name" list="spGroupsDL">`:'<span class="sp-gname un">Unassigned</span><span class="small">Assign each requirement to a functional subsystem.</span>'}
@@ -2319,13 +2319,13 @@ function specInspH(){if(V.ssel!=='audit')return '';const A=specAll(S),close=`<bu
  const by=[...new Set(A.map(x=>x.id))];
  return `<div class="ihd"><h2 class="ih" tabindex="-1">Specification checks</h2>${close}</div>${A.length?by.map(id=>{const L=A.filter(x=>x.id===id);return `<h3 class="ish">${esc(L[0].label)}</h3>${L.map(x=>`<div class="t gi">${tagH(x.sev)}<span>${esc(x.msg)}</span></div>`).join('')}${id?`<button class="linkb" data-act="spShow" data-id="${id}">Show in sheet</button>`:''}`}).join(''):'<p class="ok">No issues flagged.</p>'}`}
 const SGUIDE=[
- {sel:'.sp-er .sp-req,.sp-er td.sp-dw,.sp-er td.sp-resp,.sp-er td.sp-val',title:'What is already here',body:`<p>The engineering requirements and targets came from the House of Quality. There is no need to enter or check them again.</p><p>This sheet asks for three new decisions on each one: an owner, Demand or Want (D/W), and how the team will validate it. The next steps cover each decision.</p>`,stat:D=>{const n=D.ers.length,o=D.ers.filter(e=>!e.responsible.trim()).length,v=D.ers.filter(e=>!e.validation.trim()).length;return n?`${n} requirement${n>1?'s':''} came from the HoQ. ${o||v?`${o} without an owner, ${v} without validation.`:'Every one has an owner and validation.'}`:'No engineering requirements yet. Add them in the HoQ.'}},
+ {sel:'.sp-er .sp-req,.sp-er td.sp-dw,.sp-er td.sp-resp,.sp-er td.sp-val',title:'Requirements imported from the HoQ',body:`<p>The engineering requirements and targets came from the House of Quality. There is no need to enter or check them again.</p><p>This sheet asks for three new decisions on each one: an owner, Demand or Want (D/W), and how the team will validate it. The next steps cover each decision.</p>`,stat:D=>{const n=D.ers.length,o=D.ers.filter(e=>!e.responsible.trim()).length,v=D.ers.filter(e=>!e.validation.trim()).length;return n?`${n} requirement${n>1?'s':''} came from the HoQ. ${o||v?`${o} without an owner, ${v} without validation.`:'Every one has an owner and validation.'}`:'No engineering requirements yet. Add them in the HoQ.'}},
  {sel:'.sp-head,.seg',title:'Choose the format',body:`<p>The specification sheet turns each engineering requirement into a constraint: a requirement with a value and units that a prototype can be measured against.</p><p>Choose <b>ME2110</b> for course projects or <b>Capstone</b> for capstone projects. Capstone adds row numbers, a Source/Rationale column, and a How Validated column that must be complete with the final report. Switch at any time. Nothing is lost.</p><p>Fill in <b>For</b> and <b>Issued</b>. The issue date is part of document control.</p>`,stat:D=>`${SPEC_FMT[D.spec.format].label} format. ${D.spec.issued?'Issued '+fmtDate(D.spec.issued)+'.':'No issue date yet.'}`},
- {sel:'.sp-er .sp-req,th.sp-req',title:'Reword where it helps',body:`<p>Each statement is generated from the name and target in the House of Quality. Edit it when a clearer wording helps, such as "Traverse 3 ft in 2 seconds" or "Lift 0.5 lb payload to 10 in height".</p><p>Every statement needs a value and units. Keep it solution-neutral: "Release extension mechanism", not "Use solenoid". No maximize or minimize, no hedging, no points.</p><p>The target stays linked. When the HoQ target changes, the number in the statement changes with it. Added rows can be traced to a customer requirement with the <b>Serves</b> menu.</p>`,stat:D=>{const a=D.ers.filter(e=>specFlags(D,'er',e).some(l=>l.sev!=='note')).length;return D.ers.length?(a?`${a} of ${D.ers.length} need attention. Check the flags under each statement.`:'No flags on any engineering requirement.'):'Build engineering requirements in the House of Quality first.'}},
+ {sel:'.sp-er .sp-req,th.sp-req',title:'Editing requirement statements',body:`<p>Each statement is generated from the name and target in the House of Quality. Edit it when a clearer wording helps, such as "Traverse 3 ft in 2 seconds" or "Lift 0.5 lb payload to 10 in height".</p><p>Every statement needs a value and units. Keep it solution-neutral: "Release extension mechanism", not "Use solenoid". No maximize or minimize, no hedging, no points.</p><p>The target stays linked. When the HoQ target changes, the number in the statement changes with it. Added rows can be traced to a customer requirement with the <b>Serves</b> menu.</p>`,stat:D=>{const a=D.ers.filter(e=>specFlags(D,'er',e).some(l=>l.sev!=='note')).length;return D.ers.length?(a?`${a} of ${D.ers.length} need attention. Check the flags under each statement.`:'No flags on any engineering requirement.'):'Build engineering requirements in the House of Quality first.'}},
  {sel:'.sp-group',title:'Group by subsystem',body:`<p>Group specifications by functional subsystem (preferable) or by functional category. Name groups by function, not form: "Store energy", not "mousetrap". Sub-functions from the function tree appear in the <b>Group</b> menu.</p><p>A requirement's group is the same as its subsystem in the HoQ. Use the <b>Group</b> menu on each row, rename a group in its header, or reorder groups with the arrows.</p>`,stat:D=>{const u=D.ers.filter(e=>!e.subsystem.trim()).length+D.spec.rows.filter(r=>!r.group.trim()).length;return u?`${u} requirement${u>1?'s':''} not grouped.`:`${specGroups(D).length} groups, all requirements assigned.`}},
  {sel:'.sp-add,.sp-addg',title:'Add what the HoQ does not cover',body:`<p>Some specifications never reach the HoQ: competition rules such as the maximum envelope, safety requirements such as "No exposed sharp edges", standards, and sponsor requirements. Add them with <b>+ Add requirement</b> and set the source.</p><details class="coach"><summary>Checklist of categories</summary><ul class="small">${SPEC_CATS.map(([a,b])=>`<li><b>${a}</b>: ${b}</li>`).join('')}</ul></details>`,stat:D=>`${D.spec.rows.length} requirement${D.spec.rows.length===1?'':'s'} added here.`},
  {sel:'th.sp-dw,td.sp-dw',title:'Demands and Wants',body:`<p>Mark each specification as a Demand (D), required for the product to function, or a Want (W), a customer preference that will not make or break the functionality of the solution.</p><p>D/W is shared with the HoQ. Changing it here changes it there.</p>`,stat:D=>{const a=[...D.ers,...D.spec.rows],d=a.filter(x=>x.dw==='D').length;return `${d} Demand${d===1?'':'s'}, ${a.length-d} Want${a.length-d===1?'':'s'}.`}},
- {sel:'th.sp-src,td.sp-src',title:'Source and rationale',body:`<p>Record where each specification came from and why the number is what it is. Be prepared to justify key metrics with evidence:</p><ul class="small"><li><b>Calculation</b>: "30 mm spool diameter delivers the required retraction speed of 100 mm/s at 65 RPM."</li><li><b>Test</b>: "Motor stalled when directly coupled to the spool, leading to a reassessment of the required torque."</li><li><b>Benchmark</b>: "Deployment must occur in under 3 seconds to be competitive with other teams."</li></ul><p class="small">In the ME2110 format, Rationale and How validated are not required but are recommended, because they make each specification actionable. Both columns can be minimized with the – button in their headers. Minimized columns are also left out of the copied table, CSV, and print file.</p>`,stat:D=>{const a=rankedERs(D).slice(0,3).filter(r=>!r.e.basis).length;return a?`${a} of the top 3 engineering requirements without a target basis.`:'The top 3 engineering requirements have a target basis.'}},
+ {sel:'th.sp-src,td.sp-src',title:'Source and rationale',body:`<p>Record where each specification came from and why the number is what it is. Be prepared to justify key metrics with evidence:</p><ul class="small"><li><b>Calculation</b>: "30 mm spool diameter delivers the required retraction speed of 100 mm/s at 65 RPM."</li><li><b>Test</b>: "Motor stalled when directly coupled to the spool, leading to a reassessment of the required torque."</li><li><b>Benchmark</b>: "Deployment must occur in under 3 seconds to be competitive with other teams."</li></ul><p class="small">In the ME2110 format, Rationale and How validated are not required but are recommended, because they make each specification actionable. Both columns can be minimized with the minus button in their headers. Minimized columns are also left out of the copied table, CSV, and print file.</p>`,stat:D=>{const a=rankedERs(D).slice(0,3).filter(r=>!r.e.basis).length;return a?`${a} of the top 3 engineering requirements without a target basis.`:'The top 3 engineering requirements have a target basis.'}},
  {sel:'th.sp-resp,td.sp-resp',title:'Responsibility',body:`<p>Identify the team member or subteam responsible for each specification. That person owns the test and the evidence for it.</p>`,stat:D=>{const a=[...D.ers,...D.spec.rows].filter(x=>!(x.responsible||'').trim()).length;return a?`${a} without a responsible owner.`:'Every specification has an owner.'}},
  {sel:'th.sp-val,td.sp-val',title:'How validated',body:`<p>Document how the team will prove the design meets each specification: the method, the number of trials, and the acceptance threshold. This answers "how good is good enough?" before prototyping starts.</p><ul class="small"><li>Force at lever: spring scale at lever handle, 10 trials, pass at 20 N or more.</li><li>Placement error: calipers against the bullseye, 10 trials, pass at 10 mm or less.</li><li>Setup time: stopwatch, 3 trials, pass at 3 min or less.</li></ul><p>This is the same field as How validated in the HoQ. For top-priority requirements, run the test early to confirm the target is achievable.</p>`,stat:D=>{const a=[...D.ers,...D.spec.rows].filter(x=>!(x.validation||'').trim()).length;return a?`${a} without a validation method.`:'Every specification has a validation method.'}},
  {sel:'.sp-export',title:'Publish and revise',body:`<p>Use <b>Copy table</b> to paste the sheet into a report as a formatted table, or the print-ready file for letter paper. Update the issue date each time the sheet is published.</p><p>The specification sheet is a living document. When testing changes a target, update the row and its date so the history of each specification stays traceable.</p>`,stat:D=>{const c=specAll(D).filter(x=>x.sev!=='note').length;return c?`${c} check${c>1?'s':''} to review before publishing.`:'No checks to fix.'}}];
@@ -2376,99 +2376,99 @@ function setHH(v,save){V.hh=clamp(Math.round(v),HH_MIN,HH_MAX);const g=document.
 /* FTJS:BEGIN */
 /* ---------- Function Tree: verb library (families follow the NIST functional basis, Hirtz et al. 2002) ---------- */
 const FT_FAM=[
- {id:'guide',name:'Guide motion',desc:'Let a part move in a controlled way. These verbs define degrees of freedom.'},
- {id:'transmit',name:'Transmit and convert motion',desc:'Carry motion from one place to another, or change its speed, direction, or type.'},
+ {id:'guide',name:'Guide motion',desc:'Allow a part to move along or about chosen axes. These verbs define degrees of freedom.'},
+ {id:'transmit',name:'Transmit and convert motion',desc:'Carry motion between parts, or change its speed, direction or type.'},
  {id:'secure',name:'Connect and secure',desc:'Join parts, hold them in place, or remove motion.'},
- {id:'energy',name:'Store and supply energy',desc:'Hold energy for later, give it back, or deliver it where it is needed.'},
+ {id:'energy',name:'Store and supply energy',desc:'Store energy, return it, or deliver it to the parts that use it.'},
  {id:'control',name:'Control magnitude',desc:'Start, stop, limit, or adjust a flow of energy, material, or motion.'},
  {id:'convert',name:'Convert energy',desc:'Change energy from one form to another.'},
  {id:'material',name:'Move material',desc:'Bring material in, carry it, deliver it, or release it.'},
  {id:'branch',name:'Separate and combine',desc:'Split, sort, gather, or mix material.'},
  {id:'signal',name:'Sense and signal',desc:'Detect, measure, decide, and communicate information.'},
- {id:'support',name:'Support and protect',desc:'Carry loads, keep things steady, and shield them from harm.'}
+ {id:'support',name:'Support and protect',desc:'Carry loads, keep the system stable, and prevent damage.'}
 ];
 /* [label, verb, default noun, family, definition, mechanisms, dof ('' = none free, null = not a motion function), flow (in>out, E energy, M material, S signal), example nouns] */
 const FT_ROWS=[
- ['Rotate','Rotate','load','guide','Turn about one fixed axis.','revolute,lever','rx',null,'arm, lid, door, flap, wheel'],
- ['Pivot','Pivot','gate','guide','Turn about a point or pin, usually through part of a turn.','revolute,lever','rx',null,'lever, arm, gate, paddle'],
- ['Swing','Swing','gate','guide','Turn back and forth about a pin.','revolute','rx',null,'arm, door, pendulum'],
- ['Translate','Translate','carriage','guide','Move along a straight line without turning.','prismatic','tx',null,'carriage, plunger, platform, gate'],
- ['Slide','Slide','platform','guide','Move along a guide or surface in one direction.','prismatic','tx',null,'drawer, platform, block, door'],
- ['Guide','Guide','payload along one axis','guide','Constrain motion to a path.','prismatic,cylindrical','tx',null,'payload, ball, rod, cable'],
- ['Rotate and slide','Allow','axial and rotational motion','guide','Let a shaft both slide along and turn about one axis.','cylindrical','tx,rx',null,'shaft, rod, plunger'],
- ['Orient','Orient','view in any direction','guide','Point a part in any direction about a point.','spherical','rx,ry,rz',null,'sensor, nozzle, camera, mirror'],
- ['Swivel','Swivel','mount','guide','Turn freely about a point.','spherical','rx,ry,rz',null,'mount, joint, head'],
- ['Tilt','Tilt','platform','guide','Lean about one or two axes.','spherical,revolute','rx,rz',null,'platform, tray, panel'],
- ['Position in a plane','Position','base on the floor','guide','Move across a flat surface and turn on it.','planar','tx,tz,ry',null,'base, puck, robot, tray'],
- ['Roll','Roll','vehicle across ground','guide','Turn and travel together without slipping.','wheel','rz,tx',null,'vehicle, ball, cart, robot'],
- ['Transmit rotation','Transmit','rotation','transmit','Carry turning motion from one part to another.','gear,belt,ujoint','ry',null,'rotation, torque, power'],
- ['Change speed','Change','output speed','transmit','Make the output turn faster or slower than the input.','gear,belt','ry',null,'speed, rotation rate'],
- ['Increase torque','Increase','output torque','transmit','Trade speed for turning force.','gear,lever','ry',null,'torque, force, grip'],
- ['Reverse direction','Reverse','rotation direction','transmit','Make the output turn the opposite way.','gear','ry',null,'direction, rotation'],
- ['Transmit rotation over a distance','Transmit','rotation to a remote shaft','transmit','Move turning motion between shafts that are far apart.','belt','rz',null,'rotation, drive'],
- ['Transmit rotation at an angle','Transmit','rotation between angled shafts','transmit','Pass turning motion around a bend.','ujoint','rx',null,'rotation, drive'],
- ['Convert rotation to translation','Convert','rotation to translation','transmit','Turn a rotation into straight-line motion.','screw,rack,crank,spool','rx,tx',null,'rotation, input motion'],
- ['Advance','Advance','carriage','transmit','Push forward a set distance for each turn.','screw','rx,tx',null,'carriage, jaw, plunger'],
- ['Convert rotation to reciprocation','Convert','rotation to back and forth motion','transmit','Turn constant rotation into motion that repeats back and forth.','crank,cam','rz,tx',null,'rotation, input motion'],
+ ['Rotate','Rotate','load','guide','Rotate about one fixed axis.','revolute,lever','rx',null,'arm, lid, door, flap, wheel'],
+ ['Pivot','Pivot','gate','guide','Rotate about a pin, usually through less than one full turn.','revolute,lever','rx',null,'lever, arm, gate, paddle'],
+ ['Swing','Swing','gate','guide','Rotate back and forth about a pin.','revolute','rx',null,'arm, door, pendulum'],
+ ['Translate','Translate','carriage','guide','Move along a straight line without rotation.','prismatic','tx',null,'carriage, plunger, platform, gate'],
+ ['Slide','Slide','platform','guide','Translate along a guide or surface in one direction.','prismatic','tx',null,'drawer, platform, block, door'],
+ ['Guide','Guide','payload along one axis','guide','Constrain motion to a defined path.','prismatic,cylindrical','tx',null,'payload, ball, rod, cable'],
+ ['Rotate and slide','Allow','axial and rotational motion','guide','Allow a shaft to translate along one axis and rotate about it.','cylindrical','tx,rx',null,'shaft, rod, plunger'],
+ ['Orient','Orient','view in any direction','guide','Aim a part in any direction about a fixed point.','spherical','rx,ry,rz',null,'sensor, nozzle, camera, mirror'],
+ ['Swivel','Swivel','mount','guide','Rotate freely about a fixed point.','spherical','rx,ry,rz',null,'mount, joint, head'],
+ ['Tilt','Tilt','platform','guide','Rotate through a limited angle about one or two axes.','spherical,revolute','rx,rz',null,'platform, tray, panel'],
+ ['Position in a plane','Position','base on the floor','guide','Translate and rotate on a flat surface.','planar','tx,tz,ry',null,'base, puck, robot, tray'],
+ ['Roll','Roll','vehicle across ground','guide','Rotate and travel without slip.','wheel','rz,tx',null,'vehicle, ball, cart, robot'],
+ ['Transmit rotation','Transmit','rotation','transmit','Carry rotation from one part to another.','gear,belt,ujoint','ry',null,'rotation, torque, power'],
+ ['Change speed','Change','output speed','transmit','Make the output rotate at a different speed from the input.','gear,belt','ry',null,'speed, rotation rate'],
+ ['Increase torque','Increase','output torque','transmit','Reduce speed to increase torque.','gear,lever','ry',null,'torque, force, grip'],
+ ['Reverse direction','Reverse','rotation direction','transmit','Make the output rotate opposite to the input.','gear','ry',null,'direction, rotation'],
+ ['Transmit rotation over a distance','Transmit','rotation to a remote shaft','transmit','Carry rotation between parallel shafts that are far apart.','belt','rz',null,'rotation, drive'],
+ ['Transmit rotation at an angle','Transmit','rotation between angled shafts','transmit','Carry rotation between shafts that meet at an angle.','ujoint','rx',null,'rotation, drive'],
+ ['Convert rotation to translation','Convert','rotation to translation','transmit','Change rotation into straight-line motion.','screw,rack,crank,spool','rx,tx',null,'rotation, input motion'],
+ ['Advance','Advance','carriage','transmit','Move a part a fixed distance for each rotation.','screw','rx,tx',null,'carriage, jaw, plunger'],
+ ['Convert rotation to reciprocation','Convert','rotation to back and forth motion','transmit','Change continuous rotation into repeated back and forth motion.','crank,cam','rz,tx',null,'rotation, input motion'],
  ['Time a motion','Time','follower motion','transmit','Set when and how far a part moves in each cycle.','cam','rz,ty',null,'release, motion, stroke'],
- ['Amplify force','Amplify','input force','transmit','Trade distance for force.','lever,gear,screw','rz',null,'force, push, grip'],
+ ['Amplify force','Amplify','input force','transmit','Reduce travel to increase force.','lever,gear,screw','rz',null,'force, push, grip'],
  ['Lift','Lift','payload','transmit','Raise a load against gravity.','spool,screw,lever','rx,ty',null,'payload, load, platform'],
- ['Lower','Lower','payload to the ground','transmit','Let a load down in a controlled way.','spool,screw','rx,ty',null,'payload, platform, bucket'],
- ['Pull','Pull','load','transmit','Draw a part or load toward the system.','spool','rx,ty',null,'cable, load, latch'],
- ['Index','Index','tray one step','transmit','Move in fixed steps.','ratchet','rz',null,'wheel, tray, magazine'],
+ ['Lower','Lower','payload to the ground','transmit','Move a load down at a controlled speed.','spool,screw','rx,ty',null,'payload, platform, bucket'],
+ ['Pull','Pull','load','transmit','Apply tension to move a part toward the system.','spool','rx,ty',null,'cable, load, latch'],
+ ['Index','Index','tray one step','transmit','Move in equal, fixed steps.','ratchet','rz',null,'wheel, tray, magazine'],
  ['Prevent reverse motion','Prevent','reverse rotation','transmit','Allow motion in one direction only.','ratchet','rz',null,'rotation, back-drive'],
- ['Fasten','Fasten','cover to base','secure','Join two parts so nothing moves between them.','fixed','',null,'bracket, panel, cover'],
- ['Hold','Hold','payload','secure','Keep a part from moving until released.','fixed','',null,'payload, ball, door, part'],
- ['Locate','Locate','part on base','secure','Put a part in a known position every time.','fixed','',null,'part, tool, sensor'],
+ ['Fasten','Fasten','cover to base','secure','Join two parts so that neither moves relative to the other.','fixed','',null,'bracket, panel, cover'],
+ ['Hold','Hold','payload','secure','Keep a part in place until it is released.','fixed','',null,'payload, ball, door, part'],
+ ['Locate','Locate','part on base','secure','Place a part in the same known position every time.','fixed','',null,'part, tool, sensor'],
  ['Mount','Mount','payload to frame','secure','Attach a part to a frame.','fixed','',null,'sensor, motor, board'],
- ['Join','Join','frame members','secure','Connect parts into one body.','fixed','',null,'frame, members, sections'],
- ['Couple','Couple','input to output','secure','Connect two parts so they move together.','fixed','',null,'shaft, hub, arm'],
- ['Release','Release','payload','secure','Let go of something that was held.',null,null,'M>M','payload, latch, ball'],
+ ['Join','Join','frame members','secure','Connect parts into one rigid body.','fixed','',null,'frame, members, sections'],
+ ['Couple','Couple','input to output','secure','Connect two parts so that they move together.','fixed','',null,'shaft, hub, arm'],
+ ['Release','Release','payload','secure','Release a part that was held.',null,null,'M>M','payload, latch, ball'],
  ['Store energy','Store','energy','energy','Hold energy for later use.','spring','ty','E>E','energy, elastic energy, charge'],
- ['Return','Return','part to start position','energy','Bring a part back after it moves.','spring','ty',null,'arm, lever, plunger'],
- ['Absorb','Absorb','impact','energy','Take in a shock so it does not pass through.','spring','ty','E>E','impact, shock, vibration'],
- ['Supply','Supply','electrical energy','energy','Provide energy where the system needs it.',null,null,'E>E','electrical energy, power, air'],
+ ['Return','Return','part to start position','energy','Move a part back to its start position.','spring','ty',null,'arm, lever, plunger'],
+ ['Absorb','Absorb','impact','energy','Take in the energy of an impact so that less of it reaches other parts.','spring','ty','E>E','impact, shock, vibration'],
+ ['Supply','Supply','electrical energy','energy','Deliver energy to the parts of the system that use it.',null,null,'E>E','electrical energy, power, air'],
  ['Provide','Provide','power','energy','Make energy available to a subsystem.',null,null,'E>E','power, energy, pressure'],
- ['Start','Start','motion','control','Begin a flow or motion.',null,null,'S>E','motion, sequence, flow'],
- ['Stop','Stop','motion','control','End a flow or motion.','brake','rz','S>E','motion, rotation, flow'],
- ['Slow','Slow','descent','control','Reduce speed in a controlled way.','brake','rz','E>E','descent, rotation, payload'],
- ['Regulate','Regulate','speed','control','Keep a quantity within limits.',null,null,'S>E','speed, flow, temperature'],
- ['Limit','Limit','travel','control','Keep motion or force from going past a set point.',null,null,'E>E','travel, force, angle'],
- ['Actuate','Actuate','release','control','Make a mechanism move on command.',null,null,'S>E','mechanism, latch, arm'],
+ ['Start','Start','motion','control','Begin a motion or flow.',null,null,'S>E','motion, sequence, flow'],
+ ['Stop','Stop','motion','control','End a motion or flow.','brake','rz','S>E','motion, rotation, flow'],
+ ['Slow','Slow','descent','control','Reduce speed at a controlled rate.','brake','rz','E>E','descent, rotation, payload'],
+ ['Regulate','Regulate','speed','control','Keep a quantity within set limits.',null,null,'S>E','speed, flow, temperature'],
+ ['Limit','Limit','travel','control','Prevent motion or force from exceeding a set value.',null,null,'E>E','travel, force, angle'],
+ ['Actuate','Actuate','release','control','Move a mechanism in response to a signal.',null,null,'S>E','mechanism, latch, arm'],
  ['Steer','Steer','vehicle','control','Change the direction of travel.',null,null,'S>E','vehicle, robot, drone'],
- ['Convert electrical to mechanical','Convert','electrical energy to rotation','convert','Turn electrical energy into motion.',null,null,'E>E','electrical energy, power'],
- ['Generate','Generate','thrust','convert','Produce a force or energy flow.',null,null,'E>E','thrust, lift, heat, pressure'],
- ['Propel','Propel','vehicle','convert','Push the system forward.',null,null,'E>E','vehicle, robot, projectile'],
- ['Launch','Launch','projectile','convert','Give an object speed and send it on its way.',null,null,'E>M','projectile, ball, payload'],
- ['Heat','Heat','food','convert','Raise temperature.',null,null,'E>E','food, air, surface'],
- ['Cool','Cool','electronics','convert','Lower temperature.',null,null,'E>E','electronics, motor, contents'],
- ['Dissipate','Dissipate','heat','convert','Get rid of unwanted energy.',null,null,'E>E','heat, energy, vibration'],
+ ['Convert electrical to mechanical','Convert','electrical energy to rotation','convert','Change electrical energy into motion.',null,null,'E>E','electrical energy, power'],
+ ['Generate','Generate','thrust','convert','Produce a force or a flow of energy.',null,null,'E>E','thrust, lift, heat, pressure'],
+ ['Propel','Propel','vehicle','convert','Apply force to move the system forward.',null,null,'E>E','vehicle, robot, projectile'],
+ ['Launch','Launch','projectile','convert','Give an object enough speed to leave the system.',null,null,'E>M','projectile, ball, payload'],
+ ['Heat','Heat','food','convert','Raise the temperature.',null,null,'E>E','food, air, surface'],
+ ['Cool','Cool','electronics','convert','Lower the temperature.',null,null,'E>E','electronics, motor, contents'],
+ ['Dissipate','Dissipate','heat','convert','Remove unwanted energy from the system.',null,null,'E>E','heat, energy, vibration'],
  ['Import','Import','payload','material','Bring material into the system.',null,null,'M>M','payload, ball, water'],
- ['Load','Load','payload','material','Put material into place for the next step.',null,null,'M>M','payload, ball, magazine'],
+ ['Load','Load','payload','material','Place material in position for the next step.',null,null,'M>M','payload, ball, magazine'],
  ['Transport','Transport','payload','material','Carry material from one place to another.','wheel','rz,tx','M>M','payload, people, food'],
  ['Deliver','Deliver','payload to target','material','Bring material to its destination.',null,null,'M>M','payload, food, package'],
- ['Export','Export','waste','material','Send material out of the system.',null,null,'M>M','waste, water, debris'],
+ ['Export','Export','waste','material','Move material out of the system.',null,null,'M>M','waste, water, debris'],
  ['Dispense','Dispense','one item at a time','material','Release material in measured amounts.',null,null,'M>M','item, liquid, ball'],
  ['Feed','Feed','balls to the next step','material','Supply material to the next step at a steady rate.',null,null,'M>M','balls, parts, paper'],
  ['Contain','Contain','payload','material','Keep material inside a boundary.',null,null,'M>M','payload, liquid, contents'],
- ['Separate','Separate','items by size','branch','Divide material into parts.',null,null,'M>M','items, mixture, layers'],
- ['Sort','Sort','balls by color','branch','Separate items by a property.',null,null,'M>M','balls, parts, items'],
+ ['Separate','Separate','items by size','branch','Divide a mixture into its parts.',null,null,'M>M','items, mixture, layers'],
+ ['Sort','Sort','balls by color','branch','Group items by a property such as size or color.',null,null,'M>M','balls, parts, items'],
  ['Collect','Collect','debris','branch','Gather material in one place.',null,null,'M>M','debris, balls, water'],
- ['Distribute','Distribute','load across frame','branch','Spread material or energy across an area.',null,null,'E>E','load, heat, fluid'],
+ ['Distribute','Distribute','load across frame','branch','Spread material, load or energy over an area.',null,null,'E>E','load, heat, fluid'],
  ['Mix','Mix','ingredients','branch','Combine materials into one.',null,null,'M>M','ingredients, fluids'],
- ['Sense','Sense','position','signal','Take in information about the system or its surroundings.',null,null,'E>S','position, obstacle, contact'],
- ['Detect','Detect','obstacle','signal','Notice when something is present.',null,null,'E>S','obstacle, wall, line, payload'],
- ['Measure','Measure','distance','signal','Find the size of a quantity.',null,null,'E>S','distance, speed, temperature'],
- ['Decide','Decide','next action','signal','Choose what to do from the inputs.',null,null,'S>S','next action, path, timing'],
+ ['Sense','Sense','position','signal','Convert a physical condition into a signal.',null,null,'E>S','position, obstacle, contact'],
+ ['Detect','Detect','obstacle','signal','Determine whether an object or condition is present.',null,null,'E>S','obstacle, wall, line, payload'],
+ ['Measure','Measure','distance','signal','Determine the value of a quantity.',null,null,'E>S','distance, speed, temperature'],
+ ['Decide','Decide','next action','signal','Select an action from the inputs.',null,null,'S>S','next action, path, timing'],
  ['Indicate','Indicate','status','signal','Show information to a person.',null,null,'S>S','status, battery level, error'],
  ['Communicate','Communicate','commands','signal','Send or receive information.',null,null,'S>S','commands, data, location'],
- ['Track','Track','location','signal','Follow how something changes over time.',null,null,'S>S','location, heading, progress'],
+ ['Track','Track','location','signal','Record how a quantity changes over time.',null,null,'S>S','location, heading, progress'],
  ['Support','Support','payload','support','Carry a load.','fixed','',null,'payload, weight, frame'],
  ['Stabilize','Stabilize','vehicle','support','Keep the system steady and upright.',null,null,'E>E','vehicle, platform, payload'],
- ['Balance','Balance','load','support','Keep forces even so nothing tips.',null,null,'E>E','load, arm, platform'],
- ['Protect','Protect','electronics','support','Keep something from harm.',null,null,'E>E','electronics, user, payload'],
+ ['Balance','Balance','load','support','Keep forces and moments equal so that nothing tips.',null,null,'E>E','load, arm, platform'],
+ ['Protect','Protect','electronics','support','Prevent damage to a part or a person.',null,null,'E>E','electronics, user, payload'],
  ['Enclose','Enclose','mechanism','support','Surround a part with a boundary.',null,null,'M>M','mechanism, wiring, contents'],
- ['Insulate','Insulate','food','support','Slow the flow of heat.',null,null,'E>E','food, contents, user']
+ ['Insulate','Insulate','food','support','Reduce the flow of heat.',null,null,'E>E','food, contents, user']
 ];
 const FT_LIB=FT_ROWS.map(([label,verb,noun,fam,def,mech,dof,flow,ex])=>({id:label.toLowerCase().replace(/[^a-z]+/g,'-'),label,verb,noun,fam,def,mech:mech?mech.split(','):[],dof:dof===null?null:(dof?dof.split(','):[]),flow,ex}));
 /* extra action verbs accepted as verbs (not illustrated) */
@@ -2533,7 +2533,7 @@ M.crank={name:'Slider-crank',dof:1,coupled:true,note:'Turns constant rotation in
  return{root,dof:[{k:'rz',label:'Turn Z',arrow:a,with:'tx'},{k:'tx',label:'Slide X',arrow:a2,coupled:'rz'}],step(t,on){const th=on.rz?t*1.3:0,r=.42,L=1.6;crank.rotation.z=th;const px=-1.2+r*Math.cos(th),py=.75+r*Math.sin(th);const sx=px+Math.sqrt(L*L-(py-.5)**2);sl.position.x=sx;rod.position.set((px+sx)/2,(py+.5)/2,.25);rod.scale.x=Math.hypot(sx-px,.5-py);rod.rotation.z=Math.atan2(.5-py,sx-px)}}}};
 M.lever={name:'Lever',dof:1,note:'A long side and a short side trade distance for force.',build(){const root=grp(box(4,.25,1.4,C.frame,0,-.12,0));const tri=new T.Shape();tri.moveTo(-.45,0);tri.lineTo(.45,0);tri.lineTo(0,.6);tri.lineTo(-.45,0);const tg=new T.ExtrudeGeometry(tri,{depth:.9,bevelEnabled:false});tg.translate(0,0,-.45);const fu=edged(tg,C.frame);fu.position.set(-.6,0,0);root.add(fu);const beam=new T.Group();beam.position.set(-.6,.67,0);beam.add(box(3.6,.14,.5,C.cu,.6,0,0),box(.4,.4,.45,C.green,-.95,.27,0));root.add(beam);const a=arrowArc([-.6,.67,0],[0,0,1],1.4,.15,.9,true);root.add(a);
  return{root,dof:[{k:'rz',label:'Turn Z',arrow:a}],step(t,on){beam.rotation.z=on.rz?S(t,.8)*.2:0}}}};
-M.spring={name:'Spring',dof:1,note:'Stores energy as it deflects and gives it back.',build(){const root=grp(box(2,.25,2,C.frame,0,-.12,0),box(.3,2.6,.3,C.frame,-.7,1.3,-.7));const pts=[];for(let i=0;i<=240;i++){const u=i/240,a=u*Math.PI*2*7;pts.push(new T.Vector3(Math.cos(a)*.45,u,Math.sin(a)*.45))}const sp=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),400,.05,6),mat(C.steel));sp.scale.y=1.4;root.add(sp);const top=box(1.2,.3,1.2,C.cu,0,1.55,0);root.add(top);const a=arrowLine([.95,1,0],[.95,2.2,0]);root.add(a);
+M.spring={name:'Spring',dof:1,note:'Stores energy as it deflects and returns it.',build(){const root=grp(box(2,.25,2,C.frame,0,-.12,0),box(.3,2.6,.3,C.frame,-.7,1.3,-.7));const pts=[];for(let i=0;i<=240;i++){const u=i/240,a=u*Math.PI*2*7;pts.push(new T.Vector3(Math.cos(a)*.45,u,Math.sin(a)*.45))}const sp=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),400,.05,6),mat(C.steel));sp.scale.y=1.4;root.add(sp);const top=box(1.2,.3,1.2,C.cu,0,1.55,0);root.add(top);const a=arrowLine([.95,1,0],[.95,2.2,0]);root.add(a);
  return{root,dof:[{k:'ty',label:'Slide Y',arrow:a}],step(t,on){const h=on.ty?1.4+S(t,1.1)*.45:1.4;sp.scale.y=h;top.position.y=h+.15}}}};
 M.ratchet={name:'Ratchet and pawl',dof:1,note:'Turns one way only. The pawl blocks the reverse.',build(){const root=grp(box(3,.25,1.6,C.frame,0,-.12,0),box(.3,1.3,.3,C.frame,0,.65,-.4));const w=new T.Group();w.add(edged(ratchetGeo(12,.85,.3),C.cu,35),cyl(.08,.6,C.steel,'z',10));w.position.set(0,1.3,0);root.add(w);root.add(box(.22,2.58,.22,C.frame,-0.28,1.288,-.4));const pawl=new T.Group();pawl.position.set(-0.28,2.577,0);pawl.add(box(.95,.16,.25,C.green,.45,0,0),cyl(.08,.4,C.steel,'z',10));pawl.rotation.z=-0.836;root.add(pawl);const a=arrowArc([0,1.3,.3],[0,0,-1],1.15,-2.25,-.26);root.add(a);
  return{root,dof:[{k:'rz',label:'Turn Z, one way',arrow:a}],step(t,on){const lift=f=>((2+f*30)%30)/30*.22;if(!on.rz){w.rotation.z=0;pawl.rotation.z=-0.836+lift(0);return}const st=Math.PI*2/12,ph=(t*1.2)%1,f=Math.min(1,ph*1.6);const n=Math.floor(t*1.2);w.rotation.z=-(n+f)*st;pawl.rotation.z=-0.836+lift(f)}}}};
@@ -2600,7 +2600,7 @@ function fnMistakes(n,v,vl,nn,ctx,rest,all,d){const M=[],add=(sev,s,msg,verb)=>M
  const obj=Object.keys(FT_OBJ).find(k=>k.includes(' ')?lw.includes(k):W.includes(k));
  if(obj){const t=fnCap(obj);add('crit','Objective, not a function',`"${t}" is an objective, not a function. A product does not "do" ${obj}. Capture it in a customer requirement, measure it with a constellation of engineering requirements, and keep the functions that deliver it in the tree. ${FT_OBJ[obj]}`,!!FT_OBJ[w1]||FT_TARGET.includes(w1)||FT_VAGUE_VERBS.includes(w1));return M}
  if(FT_PART2FN[w1]||(RX.form.test(v)&&!FT_VERBSET.has(w1))){const sg=FT_PART2FN[w1];add('crit','Part, not a function',`"${fnCap(v)}" is a part, not a function. Ask what the part does${sg?`, for example "${sg}"`:''}. The part itself is a design decision for the Morph Chart.`,true);return M}
- if(FT_PROCESS.includes(w1))add('crit','Team activity',`"${fnCap(w1)}" is something the team does, not something the product does. The function tree lists what the product must do in use.`,true);
+ if(FT_PROCESS.includes(w1))add('crit','Team activity',`"${fnCap(w1)}" is an action of the team, not of the product. The function tree lists what the product must do in use.`,true);
  if(FT_SUBJECT.includes(w1))add('warn','Has a subject','Drop the subject and start with the verb: "Steer vehicle", not "Robot steers vehicle" or "User steers".',true);
  if(FT_CONSTRAINT.includes(w1)||/\b(less than|more than|no more than|at most|at least|under|within|below|above)\b[^.]*\d/i.test(rest))add('warn','Constraint, not a function','This is a constraint, not a function. Constraints such as mass, size, cost, and the rules belong in the specification sheet as engineering requirements.',FT_CONSTRAINT.includes(w1));
  if(FT_TARGET.includes(w1))add('warn','Target, not a function',`"${fnCap(w1)}" sets a target, not a function. Direction and targets belong on engineering requirements. State what the product does, for example "Store energy", and put the amount in the specification sheet.`,true);
@@ -2640,7 +2640,7 @@ function fnFlags(n){const F=[],d=fnDepth(n),v=String(n.verb||'').trim(),vl=v.toL
   const dup=fnKids(n.parent).filter(k=>k!==n&&fnText(k).toLowerCase()===fnText(n).toLowerCase()&&fnText(n));if(dup.length)add('warn','Duplicate','The same function appears twice at this level. Merge them.')}
  const e=fnLib(n);
  if(n.dof){const free=n.dof.length;if(e&&e.dof&&e.dof.length&&!free)add('warn','Motion',`"${e.verb}" needs motion, but every degree of freedom is fixed. Free the motion this function needs.`);if(e&&e.dof&&!e.dof.length&&free)add('warn','Motion',`"${e.verb}" removes motion, but ${free} degree${free>1?'s':''} of freedom ${free>1?'are':'is'} free. Fix the tiles or change the verb.`)}
- const kids=fnKids(n.id);if(kids.length===1)add('note','Single child','Only one function under this one. A complete breakdown usually has two or more, because the children together must do everything the parent does. If this child says the same thing in more detail, merge it into the parent. If siblings are missing, add them.');
+ const kids=fnKids(n.id);if(kids.length===1)add('note','Single child','Only one function under this one. A complete breakdown usually has two or more, because the children together must do everything the parent does. If this child repeats the parent in more detail, merge it into the parent. If siblings are missing, add them.');
  if(kids.length>7)add('note','Many children','More than seven functions at one level. Group related ones under a new sub-function.');
  if(d>4)add('note','Deep','Five or more levels deep. Stop once a task is specific enough to guide design or testing.');
  if(n.q.length&&(!n.tags.some(t=>t.startsWith('cr'))||n.tags.filter(t=>t.startsWith('er')).length<2))add('warn','Quality not traced',`Qualities (${n.q.join(', ')}) need a home. What does the customer care about that requires "${n.q[0]}"? Tag that customer requirement and at least two independent engineering requirements that together predict it.`);
@@ -2696,7 +2696,7 @@ function fnTreeH(){const R=fnRoot();
 function fnCovH(){const R=fnRoot();if(!R||!S.crs.length)return '';const subs=fnKids(R.id);if(!subs.length)return '';
  const crs=[...S.crs].filter(c=>c.text.trim()).sort((a,b)=>(b.weight||0)-(a.weight||0));
  const deep=subs.map(s=>{const m={};[s,...fnDesc(s)].forEach(n=>n.tags.forEach(t=>m[t]=(m[t]||0)+1));return m});
- const rowC=c=>{const tot=deep.reduce((a,m)=>a+(m[c.id]||0),0)+(R.tags.includes(c.id)?1:0);return `<tr><th scope="row"><i class="ftd" style="background:${crColor(c)}"></i>${esc(c.text)} <span class="mut">${c.weight??'–'}</span></th>${deep.map(m=>`<td>${m[c.id]?`<span class="cv" aria-label="${m[c.id]} function${m[c.id]>1?'s':''}">${m[c.id]}</span>`:''}</td>`).join('')}<td class="${tot?'':'gap'}">${tot?tot:'Gap'}</td></tr>`};
+ const rowC=c=>{const tot=deep.reduce((a,m)=>a+(m[c.id]||0),0)+(R.tags.includes(c.id)?1:0);return `<tr><th scope="row"><i class="ftd" style="background:${crColor(c)}"></i>${esc(c.text)} <span class="mut">${c.weight??'none'}</span></th>${deep.map(m=>`<td>${m[c.id]?`<span class="cv" aria-label="${m[c.id]} function${m[c.id]>1?'s':''}">${m[c.id]}</span>`:''}</td>`).join('')}<td class="${tot?'':'gap'}">${tot?tot:'Gap'}</td></tr>`};
  const ers=S.ers.filter(e=>e.name.trim());
  const rowE=e=>{const tot=deep.reduce((a,m)=>a+(m[e.id]||0),0)+(R.tags.includes(e.id)?1:0);return `<tr><th scope="row">${esc(e.name)}</th>${deep.map(m=>`<td>${m[e.id]?`<span class="cv e">${m[e.id]}</span>`:''}</td>`).join('')}<td class="${tot?'':'gap'}">${tot?tot:'Gap'}</td></tr>`};
  const gaps=crs.filter(c=>!deep.some(m=>m[c.id])&&!R.tags.includes(c.id)).length;
@@ -2801,16 +2801,16 @@ rotate:{
  leaves:[
  {id:'pin',br:0,part:'Pin',fn:'Locate lever radially',col:'#0f9d8a',
   on:'The pin fills the lever bore, so the only motion left is rotation about the pin axis.',
-  off:'Bore too loose or pin missing. The lever rattles, drops off center and the swing wanders.'},
+  off:'Bore too loose or pin missing. The lever has radial play, sits off center and does not repeat its path.'},
  {id:'clip',br:0,part:'Retaining clip',fn:'Constrain axial travel',col:'#7a4fd6',
   on:'The clip, or a shoulder on the pin, stops the lever from sliding along the axis.',
-  off:'Nothing holds the lever along the axis. It walks off the end of the pin and falls.'},
+  off:'Nothing holds the lever along the axis. It slides off the end of the pin and falls.'},
  {id:'upright',br:0,part:'Upright',fn:'Carry radial load to ground',col:'#1f6fe0',
   on:'Every load on the lever passes through the pin into the upright and base. Red arrow shows the reaction.',
-  off:'With no upright, the pin has nothing to push against. The whole joint drops.'},
+  off:'With no upright, the pin has no reaction force. The whole joint falls.'},
  {id:'bush',br:0,part:'Bushing',fn:'Minimize friction during rotation',col:'#d99a00',
   on:'A smooth sleeve, or a clearance hole with a slick material, lets the lever swing evenly.',
-  off:'Plastic on plastic grabs and lets go. The lever stick-slips in jerks and the bore heats and wears.'},
+  off:'Plastic on plastic alternates between sticking and slipping. The lever moves in jerks, and the bore heats and wears.'},
  {id:'lever',br:1,part:'Lever',fn:'Amplify input force',col:'#e8590c',
   on:'Force F at the tip, 60 mm from the pin, delivers 3.3F at 18 mm. The pin is only the fulcrum.',
   off:'Arm shortened to 18 mm. Input and output sit at the same radius, so the gain drops to 1x.'}],
@@ -2853,20 +2853,20 @@ slide:{
  br:['Prismatic joint: allow translation along one axis','Spring: store and return energy'],
  leaves:[
  {id:'rail',br:0,part:'Rail',fn:'Guide carriage in a straight line',col:'#0f9d8a',
-  on:'The rail fits the carriage slot, so side-to-side motion and yaw are gone. Only travel along the rail is left.',
-  off:'No rail. The carriage skates on the base, yaws and drifts sideways under the push.'},
+  on:'The rail fits the carriage slot, which removes side-to-side motion and yaw. Only travel along the rail remains.',
+  off:'No rail. The carriage yaws and drifts sideways on the base under the push.'},
  {id:'dove',br:0,part:'Dovetail',fn:'Hold carriage down on the rail',col:'#7a4fd6',
   on:'The undercut profile wraps the carriage around the rail, so it cannot lift or roll.',
   off:'Plain rectangular rail. The push sits above the rail, so the carriage lifts and tips as it moves.'},
  {id:'stops',br:0,part:'End stop',fn:'Limit travel',col:'#1f6fe0',
   on:'The right stop catches the carriage at the end of the return stroke. Red arrow shows the reaction.',
-  off:'Nothing ends the stroke. The spring throws the carriage past the end of the rail and it falls.'},
+  off:'Nothing ends the stroke. The spring drives the carriage past the end of the rail and it falls.'},
  {id:'pads',br:0,part:'Wear strips',fn:'Minimize friction while sliding',col:'#d99a00',
   on:'Slick strips between carriage and rail keep the stroke smooth and protect the printed surfaces.',
-  off:'Printed plastic on printed plastic grabs and lets go. The carriage stick-slips in jerks.'},
+  off:'Printed plastic on printed plastic alternates between sticking and slipping. The carriage moves in jerks.'},
  {id:'spring',br:1,part:'Spring',fn:'Return carriage to start',col:'#e8590c',
   on:'The push compresses the spring. Its stored energy drives the carriage back to the stop.',
-  off:'No return force. The carriage stays wherever the push leaves it.'}],
+  off:'No return force. The carriage stays at the end of the push.'}],
  draw(){
   const u=(t-(fail?failT:0))%3.4,sel=hover||fail;
   let cx,push=false,y=0,z=0,yaw=0,roll=0,cxs;
@@ -2928,7 +2928,7 @@ function treeH(){const E=EX[cur];
   return `<button class="fs-leaf${hid?' hid':''}" data-id="${l.id}" aria-pressed="${fail===l.id}"${hid?' aria-disabled="true"':''}><i style="background:${l.col}"></i><span>${hid?'? Click a feature on the model':`<b>${l.part}:</b> ${l.fn}`}</span><span class="x">removed</span></button>`};
  return `<div class="fs-root">${E.root}</div>`+E.br.map((b,i)=>`<div class="fs-br"><div class="fs-bh">${b}</div>${E.leaves.filter(l=>l.br===i).map(leaf).join('')}</div>`).join('')}
 function capH(){const L=EX[cur].leaves,id=hover||fail,l=L.find(x=>x.id===id);
- if(!l)return guess?`<b>Guess first.</b> Click each feature on the model and say its job before the leaf appears. <span class="mut">${found.size} of ${L.length} found.</span>`:`<b>Hover a leaf</b> to light up its feature. Click it to remove that feature. Every leaf is needed: take any one away and the motion fails.`;
+ if(!l)return guess?`<b>Guess first.</b> Click each feature on the model and name its function before the leaf appears. <span class="mut">${found.size} of ${L.length} found.</span>`:`<b>Hover a leaf</b> to light up its feature. Click it to remove that feature. Every leaf is required. The motion fails if any one is removed.`;
  const off=fail===l.id;return `<b style="color:${l.col}">${l.part}: ${l.fn}.</b> ${off?l.off:l.on}${off?' <span class="fs-rm">Removed. Click again to restore.</span>':''}`}
 function paint(){if(!host)return;const T=q('.fs-tree');if(T)T.innerHTML=treeH();const c=q('.fs-cap');if(c)c.innerHTML=capH();
  host.querySelectorAll('[data-fsex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fsex===cur));const g=q('[data-fsg]');if(g)g.setAttribute('aria-pressed',guess);save()}
@@ -3031,7 +3031,7 @@ const FGUIDE=[
  {sel:'.ftn.f-crit,.ftn.f-warn',title:'Check the wording',body:`<p>Flagged nodes show ⚠. Select one to see why.</p><p>Watch for the common traps:</p><ul><li>An objective instead of a function: "Ensure safety". Safety is an objective. Capture it in a customer requirement and keep the functions that deliver it: "Detect obstacles", "Stop motion on command".</li><li>A part instead of a function: "Battery". Ask what it does: "Store energy".</li><li>A design decision: "Use a servo".</li><li>A team activity: "Design robot", "Test prototype".</li><li>A constraint or target: "Weigh less than 2 kg", "Maximize speed". Those belong in the specification sheet.</li><li>A property or a negative: "Be lightweight", "Not tip over".</li><li>Two functions in one node.</li></ul><p>A quality word describes how well, not what. "Smooth" is not a function. Ask what the customer cares about that requires it, capture that in a customer requirement, and measure it with a constellation of independent engineering requirements.</p>`,stat:()=>{const n=fnAll().filter(n=>fnSev(n)).length;return n?`${n} node${n>1?'s':''} flagged.`:'No wording flags.'}},
  {sel:'.ftn-dof,.dof6',title:'Define the motion',body:`<p>Some functions move a part. Select one and set the six tiles: <b>Slide X, Y, Z</b> and <b>Turn X, Y, Z</b>. A free tile is a degree of freedom the function needs. Every other motion must be removed.</p><p>The animation shows one way to embody that motion, using the same joints as SolidWorks mates. It is an example, not a decision. Mechanisms are chosen later in the Morph Chart.</p>`,stat:()=>`${fnAll().filter(n=>n.dof).length} functions with motion defined.`},
  {sel:'.ft-cov',title:'Trace to requirements',body:`<p>Tag each function with the customer requirements it delivers and the engineering requirements that measure it. Tags are manual on purpose. The tree and the HoQ describe the same design from two directions, and the team decides how they connect.</p><p>Read the coverage table. A customer requirement with no functions is a gap. A sub-function no requirement asks for needs a reason to exist, or it enables another function.</p>`,stat:()=>{const t=new Set();fnAll().forEach(n=>n.tags.forEach(x=>t.add(x)));const g=S.crs.filter(c=>c.text.trim()&&!t.has(c.id)).length;return S.crs.length?(g?`${g} customer requirement${g>1?'s':''} not traced.`:'Every customer requirement is traced.'):'Add customer requirements in the HoQ first.'}},
- {sel:'.ftk',title:'Identify the killer experiment',body:`<p>Some functions are easy to solve with a trivial embodiment, such as a spring that returns a lever. Others are risky or depend on subsystems that are not yet defined.</p><p>Mark the riskiest function <b>High: prototype first</b>. That is the killer experiment. Prove it early, before investing in the easy subsystems.</p><p>Mark functions a purchased part or proven module already performs as <b>Off the shelf (COTS)</b>. They are low risk: verify them, do not prototype them. Add <b>Depends on</b> links where one function cannot be built or tested until another works. The <b>Plan</b> tab turns these flags into a prototyping plan: prototype first, prototype early, buy and verify, build later.</p><p>The function tree is a living document. Update it as requirements and constraints change.</p>`,stat:()=>{const h=fnAll().filter(n=>n.risk==='high');return h.length?`Prototype first: ${h.map(n=>fnCap(fnText(n))).join('; ')}.`:'No function marked high risk yet.'}}
+ {sel:'.ftk',title:'Identify the killer experiment',body:`<p>Some functions have a simple, low-risk solution, such as a spring that returns a lever. Others are risky or depend on subsystems that are not yet defined.</p><p>Mark the riskiest function <b>High: prototype first</b>. That is the killer experiment. Test it early, before spending time on the low-risk subsystems.</p><p>Mark functions a purchased part or proven module already performs as <b>Off the shelf (COTS)</b>. They are low risk: verify them, do not prototype them. Add <b>Depends on</b> links where one function cannot be built or tested until another works. The <b>Plan</b> tab turns these flags into a prototyping plan: prototype first, prototype early, buy and verify, build later.</p><p>The function tree is a living document. Update it as requirements and constraints change.</p>`,stat:()=>{const h=fnAll().filter(n=>n.risk==='high');return h.length?`Prototype first: ${h.map(n=>fnCap(fnText(n))).join('; ')}.`:'No function marked high risk yet.'}}
 ];
 function fnGuideH(){if(!V.ft.guide.on)return '';const g=FGUIDE[V.ft.guide.i];
  return `<div class="ft-guide" id="ftGuide"><div class="gh"><span class="gk">Guided walkthrough · ${V.ft.guide.i+1} of ${FGUIDE.length}</span><button class="ghost sm" data-act="guideClose" aria-label="Close guide">Close</button></div><h2 id="gT" tabindex="-1">${g.title}</h2>${g.body}<p class="gstat">${esc(g.stat())}</p><div class="gn"><button class="ghost sm" data-act="guidePrev" ${V.ft.guide.i?'':'disabled'}>Back</button><button class="pri sm" data-act="guideNext" ${V.ft.guide.i<FGUIDE.length-1?'':'disabled'}>Next</button></div></div>`}
@@ -3495,7 +3495,7 @@ function mcIdeasPane(){const R=mcRows(),row=R.find(r=>r.n.id===V.mc.row);
  return `<div class="ft-pane"><div class="ihd"><h2 class="ih" tabindex="-1">Ideas</h2><button class="ghost sm" data-act="mcDesel">Close</button></div><p class="ft-prev">${esc(fnCap(fnText(n)))}</p>
 ${fl.length?`<ul class="spf">${fl.map(f=>`<li>${tagH(f.sev)} ${esc(f.msg)}</li>`).join('')}</ul>`:''}
 <form class="mc-new" data-mcnew="${n.id}"><label class="ftf wide"><span>Add an option</span><input id="mcNew" name="t" placeholder="Any way to ${esc(fnText(n).toLowerCase())}" autocomplete="off"></label><button class="pri sm" type="submit">Add</button></form>
-<p class="small">Quantity first. Write every idea down, including the odd ones. A part, a material, a method, software, or a procedure are all valid: Bluetooth, threadlocker, a checklist.</p>
+<p class="small">Quantity first. Write down every idea, including unusual ones. A part, a material, a method, software, or a procedure are all valid: Bluetooth, threadlocker, a checklist.</p>
 <h3 class="ish">Prompt by working principle</h3><p class="small">Work down the list. The goal is options that work in different ways, not five versions of one idea.</p><div class="mc-prs">${MC_PR.map(p=>{const L=S2.filter(x=>x.pr===p[0]).slice(0,8),have=mcOpts(n.id).filter(x=>x.pr===p[0]).length;return `<div class="mc-pr"><div class="mc-prh"><b>${p[1]}</b>${have?` <span class="ftn-dof">${have} in the row</span>`:''}</div><p class="small">${p[2]}</p>${L.length?`<div class="chips">${L.map(chip).join('')}</div>`:''}</div>`}).join('')}</div>
 <h3 class="ish">Search the library</h3><label class="ftf wide"><span class="sr">Search the embodiment library</span><input type="search" data-mcq="1" value="${esc(V.mc.q)}" placeholder="Search ${MC_LIB.length} embodiments, for example latch, wireless, heat"></label>${q?(found.length?`<div class="chips">${found.map(chip).join('')}</div>`:'<p class="small mut">Nothing in the library matches. Add it as a custom option above.</p>'):''}
 <h3 class="ish">Beyond the library</h3><p class="small">No library covers every field. For specialized functions, research the options:</p><ul class="mc-res">${MC_RESEARCH.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}
@@ -3657,7 +3657,7 @@ function benchInsight(D){const P=D.cmp.products,low=[],high=[];
   const mx=Math.max(...R.map(x=>x.v));if(mx<=1)low.push(c);else if(mx>=3)high.push({c,by:R.filter(x=>x.v===mx).map(x=>x.p.name.trim()||'an unnamed product')})});
  return{low,high}}
 function benchEvidence(D){const {low,high}=benchInsight(D),E=[];
- if(low.length)E.push(['Needs existing products serve poorly',`${low.map(c=>q(c.text)).join(', ')}. No rated product meets ${low.length>1?'these needs':'this need'} better than 2 of 5. A design that does stands apart.`]);
+ if(low.length)E.push(['Needs existing products serve poorly',`${low.map(c=>q(c.text)).join(', ')}. No rated product meets ${low.length>1?'these needs':'this need'} better than 2 of 5. A design that does has a clear advantage.`]);
  if(high.length)E.push(['Needs an existing product already serves well',`${high.map(x=>`${q(x.c.text)} (${x.by.join(' and ')})`).join(', ')}. Match this level first. Customers already expect it.`]);
  return E}
 function benchSVG(D){const P=D.cmp.products,C=D.crs,W=1100,L=430,R=W-60,top=150,rh=40,H=top+Math.max(C.length,1)*rh+50,X=v=>L+40+v*(R-L-80)/4;
@@ -3787,7 +3787,7 @@ function evExportPane(){const L=V.ev.level;return `<div class="ft-pane"><div cla
 
 /* ---------- guide ---------- */
 const EGUIDE=[
- {sel:'.ev-set',title:'Choose a datum',body:`<p>The datum is the one reference every concept is compared against. Use the strongest existing product, or one strong concept from the team.</p><p>A product rated in the House of Quality brings its ratings with it. Criteria come from the HoQ and concepts come from the morph chart, so there is nothing to retype.</p><p class="hint">Report hint: state why this datum was chosen. "Better" means nothing until the reader knows better than what.</p>`,stat:()=>evDatum()?`Datum: ${evNm(evDatum())}.`:'No datum yet.'},
+ {sel:'.ev-set',title:'Choose a datum',body:`<p>The datum is the one reference every concept is compared against. Use the strongest existing product, or one strong concept from the team.</p><p>A product rated in the House of Quality brings its ratings with it. Criteria come from the HoQ and concepts come from the morph chart, so there is nothing to retype.</p><p class="hint">Report hint: state why this datum was chosen. "Better" has no meaning until the reader knows the reference.</p>`,stat:()=>evDatum()?`Datum: ${evNm(evDatum())}.`:'No datum yet.'},
  {level:1,sel:'.evt .gc.sg',title:'Level 1: compare',body:`<p>Work across one criterion at a time. For each concept, choose <b>+</b> better, <b>S</b> same, or <b>−</b> worse than the datum. Finishing a whole criterion before moving on limits bias toward a favorite concept.</p><p>The panel shows what each concept uses for that need and the targets that measure it. Base each choice on that evidence.</p><p class="small">Keyboard: arrow keys move, and +, S, or - enters a value.</p>`,stat:evStatusH},
  {level:1,sel:'.ev-gate',title:'Check feasibility',body:`<p>Mark whether each concept can meet the Demands in the specification sheet. <b>Not yet known</b> is a useful answer. It identifies what to test next.</p>`,stat:()=>{const n=evDemands().length*evCons().length,k=evDemands().reduce((a,d)=>a+evCons().filter(c=>S.cmp.gate[d.id+'|'+c.id]).length,0);return `${k} of ${n} answered.`}},
  {level:2,sel:'.evt .gc',title:'Level 2: rate',body:`<p>Turn each + and − into a rating from 0 to 4. This separates a small advantage from a large one. Every S takes the datum's rating automatically.</p><p>Write a reason for each concept on the three highest weights. The report needs those reasons more than it needs the numbers.</p>`,stat:evStatusH},

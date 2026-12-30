@@ -73,7 +73,7 @@ Runs on each customer requirement's text. The empty check returns alone. The abs
 | Rule | Trigger | Level |
 |---|---|---|
 | Weight clustering | 40% or more of the weights share one value | Check |
-| Everything is important | 75% or more of the weights are 7 or higher | Check |
+| Too many high weights | 75% or more of the weights are 7 or higher | Check |
 | Narrow weight range | Highest minus lowest weight is less than 4 | Check |
 
 ## 4. Engineering requirement wording (`lintER`)
