@@ -68,7 +68,7 @@ The colors match the course graphic: blue frame, copper moving part, green secon
 
 ## Traceability
 
-- **Manual tags only.** Nothing is pushed into the tree or generated from the HoQ. The tree and the HoQ describe the same design from two directions, and the team decides how they connect.
+- **Manual tags only.** Nothing is pushed into the tree or generated from the HoQ. When a tag has a strong (9) relationship in the HoQ, the panel suggests the requirement on the other end. The team adds each suggestion one at a time. The tree and the HoQ describe the same design from two directions, and the team decides how they connect.
 - **Roll-up.** Tags on tasks count for every function above them.
 - **Coverage table.** Rows are customer requirements by weight, then engineering requirements. Columns are sub-functions. Each cell counts the functions in that branch carrying the tag. A row with no counts is a gap. A column with no counts is a branch no requirement asks for.
 
@@ -113,4 +113,4 @@ The Function Tree code lives in `src/function-tree/`:
 - `ft.css`: styles.
 - `sample_ft.js`: sample tree.
 
-`build.py` injects these files into `index.html` between `FTCSS` and `FTJS` markers and wires the tool into the shell. Edit the files in `src/function-tree/`, then run `python src/function-tree/build.py`. The build is idempotent.
+`src/build.py` copies these files into `index.html` between the `FTCSS` and `FTJS` markers. Edit the files in `src/function-tree/`, then run `python3 src/build.py`.

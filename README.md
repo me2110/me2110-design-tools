@@ -7,14 +7,14 @@ Browser-based design tools for Georgia Tech ME2110 (Creative Decisions and Desig
 | House of Quality (HoQ) | Active |
 | Specification Sheet (ME2110 and Capstone formats) | Active |
 | Function Tree | Active |
-| Morph Chart | Later |
-| Evaluation Matrices | Later |
+| Morph Chart | Active |
+| Evaluation Matrices, with benchmarking in the HoQ | Active |
 
 ## Use it
 
 1. Open `index.html` in a current browser, or serve the repository with GitHub Pages.
 2. Select **Sample** to load the worked pizza drone project, or **New** to start blank.
-3. Select **Guided build** in the HoQ or **Guided walkthrough** in the Specification Sheet and Function Tree for step-by-step coaching.
+3. Select **Guided build** in the HoQ or **Guided walkthrough** in the other tools for step-by-step coaching.
 4. Select **Save file** to download the project as JSON. **Open file** loads it again. Work also autosaves in the browser.
 
 ## Repository layout
@@ -26,7 +26,9 @@ Browser-based design tools for Georgia Tech ME2110 (Creative Decisions and Desig
 | `docs/house-of-quality.md` | HoQ behavior, layout, guide, and design principles |
 | `docs/specification-sheet.md` | Spec sheet formats, data flow with the HoQ, and exports |
 | `docs/function-tree.md` | Function tree, verb library, DOF illustrations, traceability |
-| `src/function-tree/` | Function Tree source, injected into `index.html` by `build.py` |
+| `docs/morph-chart.md` | Rows, options, concepts, and export |
+| `docs/evaluation-matrices.md` | Benchmarking, the three matrix levels, and the shared rating scale |
+| `src/` | Function Tree, Morph Chart, and Evaluation source. `python3 src/build.py` copies it into `index.html` |
 | `docs/data-model.md` | Project JSON format |
 | `samples/finals_pizza_drone.json` | Complete sample project |
 | `tests/` | Browser tests (Playwright and axe-core) |
@@ -34,7 +36,7 @@ Browser-based design tools for Georgia Tech ME2110 (Creative Decisions and Desig
 ## Course conventions built into the tools
 
 - Uses the canonical terms "customer requirement" and "engineering requirement".
-- Weighted priority is the only ranking. Priority numbers stay inside the HoQ, and every other view uses rank.
+- Weighted priority is the only ranking of engineering requirements. Priority numbers stay inside the HoQ, and every other view uses rank. The level 3 evaluation matrix shows customer requirement weights, and its totals stay inside the matrix.
 - Stakeholder importance and influence inform advice and traceability only, never the priority math.
 - Competition rules are a valid source. Overuse is flagged.
 - Engineering requirements form a constellation: independent parameters that each pass verification and together predict validation. Quality words (smooth, quiet, safe) are coached toward that.
@@ -48,7 +50,8 @@ Browser-based design tools for Georgia Tech ME2110 (Creative Decisions and Desig
 cd tests
 npm install
 pip install playwright
-python run_all.py
+python run_all.py            # every test, in parallel
+python run_all.py v1ev.py    # one test
 ```
 
 The tests use Chrome or Chromium. Set `CHROME_PATH` if neither is on the path. Screenshots go to `tests/out/`.

@@ -733,5 +733,1356 @@
     "cr": ""
    }
   ]
+ },
+ "ft": {
+  "nodes": [
+   {
+    "id": "fn-r",
+    "parent": null,
+    "verb": "Deliver",
+    "noun": "food",
+    "ctx": "to a study spot",
+    "lib": "deliver",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "cr-c3",
+     "cr-c7",
+     "er-e2",
+     "er-e9"
+    ],
+    "q": [],
+    "risk": "",
+    "cots": false,
+    "deps": [],
+    "note": "Primary function. The problem statement is about lost study time. This is what the solution does."
+   },
+   {
+    "id": "fn-a",
+    "parent": "fn-r",
+    "verb": "Generate",
+    "noun": "lift",
+    "ctx": "",
+    "lib": "generate",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "er-e7"
+    ],
+    "q": [],
+    "risk": "",
+    "cots": false,
+    "deps": [],
+    "note": ""
+   },
+   {
+    "id": "fn-a1",
+    "parent": "fn-a",
+    "verb": "Store",
+    "noun": "energy",
+    "ctx": "",
+    "lib": "store-energy",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "er-e12"
+    ],
+    "q": [],
+    "risk": "low",
+    "cots": true,
+    "deps": [],
+    "note": ""
+   },
+   {
+    "id": "fn-a2",
+    "parent": "fn-a",
+    "verb": "Convert",
+    "noun": "electrical energy to thrust",
+    "ctx": "",
+    "lib": "convert-electrical-to-mechanical",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "er-e3",
+     "er-e12"
+    ],
+    "q": [],
+    "risk": "low",
+    "cots": true,
+    "deps": [],
+    "note": ""
+   },
+   {
+    "id": "fn-a3",
+    "parent": "fn-a",
+    "verb": "Regulate",
+    "noun": "thrust",
+    "ctx": "",
+    "lib": "regulate",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "cr-c6",
+     "er-e6"
+    ],
+    "q": [],
+    "risk": "low",
+    "cots": false,
+    "deps": [],
+    "note": ""
+   },
+   {
+    "id": "fn-b",
+    "parent": "fn-r",
+    "verb": "Navigate",
+    "noun": "to the study spot",
+    "ctx": "",
+    "lib": "",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "cr-c4",
+     "er-e4"
+    ],
+    "q": [],
+    "risk": "",
+    "cots": false,
+    "deps": [],
+    "note": ""
+   },
+   {
+    "id": "fn-b1",
+    "parent": "fn-b",
+    "verb": "Sense",
+    "noun": "position",
+    "ctx": "",
+    "lib": "sense",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "er-e4"
+    ],
+    "q": [],
+    "risk": "low",
+    "cots": true,
+    "deps": [],
+    "note": ""
+   },
+   {
+    "id": "fn-b2",
+    "parent": "fn-b",
+    "verb": "Detect",
+    "noun": "obstacles",
+    "ctx": "",
+    "lib": "detect",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "cr-c1"
+    ],
+    "q": [],
+    "risk": "high",
+    "cots": false,
+    "deps": [],
+    "note": ""
+   },
+   {
+    "id": "fn-b3",
+    "parent": "fn-b",
+    "verb": "Decide",
+    "noun": "flight path",
+    "ctx": "",
+    "lib": "decide",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "cr-c3",
+     "er-e2"
+    ],
+    "q": [],
+    "risk": "",
+    "cots": false,
+    "deps": [
+     "fn-b1",
+     "fn-b2"
+    ],
+    "note": ""
+   },
+   {
+    "id": "fn-c",
+    "parent": "fn-r",
+    "verb": "Contain",
+    "noun": "food",
+    "ctx": "",
+    "lib": "contain",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "cr-c5"
+    ],
+    "q": [],
+    "risk": "",
+    "cots": false,
+    "deps": [],
+    "note": ""
+   },
+   {
+    "id": "fn-c1",
+    "parent": "fn-c",
+    "verb": "Insulate",
+    "noun": "food",
+    "ctx": "",
+    "lib": "insulate",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "cr-c2",
+     "er-e1"
+    ],
+    "q": [],
+    "risk": "low",
+    "cots": false,
+    "deps": [],
+    "note": ""
+   },
+   {
+    "id": "fn-c2",
+    "parent": "fn-c",
+    "verb": "Hold",
+    "noun": "box level",
+    "ctx": "in flight",
+    "lib": "hold",
+    "dof": [],
+    "dofSet": false,
+    "tags": [
+     "cr-c5",
+     "er-e5"
+    ],
+    "q": [],
+    "risk": "low",
+    "cots": false,
+    "deps": [],
+    "note": ""
+   },
+   {
+    "id": "fn-c3",
+    "parent": "fn-c",
+    "verb": "Shield",
+    "noun": "food from rain",
+    "ctx": "",
+    "lib": "",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "cr-c9",
+     "er-e11"
+    ],
+    "q": [],
+    "risk": "low",
+    "cots": false,
+    "deps": [],
+    "note": ""
+   },
+   {
+    "id": "fn-c4",
+    "parent": "fn-c",
+    "verb": "Load",
+    "noun": "payload",
+    "ctx": "between trips",
+    "lib": "load",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "cr-c8",
+     "er-e10"
+    ],
+    "q": [],
+    "risk": "low",
+    "cots": false,
+    "deps": [
+     "fn-d2"
+    ],
+    "note": ""
+   },
+   {
+    "id": "fn-d",
+    "parent": "fn-r",
+    "verb": "Release",
+    "noun": "payload",
+    "ctx": "at the study spot",
+    "lib": "release",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "cr-c4"
+    ],
+    "q": [],
+    "risk": "",
+    "cots": false,
+    "deps": [],
+    "note": ""
+   },
+   {
+    "id": "fn-d1",
+    "parent": "fn-d",
+    "verb": "Lower",
+    "noun": "payload to the ground",
+    "ctx": "",
+    "lib": "lower",
+    "dof": [
+     "rx",
+     "ty"
+    ],
+    "dofSet": false,
+    "tags": [
+     "cr-c1",
+     "er-e8",
+     "er-e5"
+    ],
+    "q": [
+     "gently"
+    ],
+    "risk": "high",
+    "cots": false,
+    "deps": [
+     "fn-c2"
+    ],
+    "note": "Killer experiment: lower a full box on the tether and measure descent speed and tilt at touchdown."
+   },
+   {
+    "id": "fn-d2",
+    "parent": "fn-d",
+    "verb": "Detach",
+    "noun": "payload",
+    "ctx": "",
+    "lib": "",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "cr-c4"
+    ],
+    "q": [],
+    "risk": "",
+    "cots": false,
+    "deps": [
+     "fn-d1"
+    ],
+    "note": ""
+   },
+   {
+    "id": "fn-d3",
+    "parent": "fn-d",
+    "verb": "Retract",
+    "noun": "tether",
+    "ctx": "",
+    "lib": "",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "er-e2"
+    ],
+    "q": [],
+    "risk": "low",
+    "cots": false,
+    "deps": [
+     "fn-d1"
+    ],
+    "note": ""
+   },
+   {
+    "id": "fn-e",
+    "parent": "fn-r",
+    "verb": "Protect",
+    "noun": "people below",
+    "ctx": "",
+    "lib": "protect",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "cr-c1"
+    ],
+    "q": [],
+    "risk": "",
+    "cots": false,
+    "deps": [],
+    "note": ""
+   },
+   {
+    "id": "fn-e1",
+    "parent": "fn-e",
+    "verb": "Stop",
+    "noun": "rotors",
+    "ctx": "on command",
+    "lib": "stop",
+    "dof": [
+     "rz"
+    ],
+    "dofSet": false,
+    "tags": [
+     "cr-c1"
+    ],
+    "q": [],
+    "risk": "low",
+    "cots": false,
+    "deps": [],
+    "note": ""
+   },
+   {
+    "id": "fn-e2",
+    "parent": "fn-e",
+    "verb": "Indicate",
+    "noun": "approach",
+    "ctx": "to people nearby",
+    "lib": "indicate",
+    "dof": null,
+    "dofSet": false,
+    "tags": [
+     "cr-c1"
+    ],
+    "q": [],
+    "risk": "low",
+    "cots": true,
+    "deps": [],
+    "note": ""
+   }
+  ]
+ },
+ "mc": {
+  "roll": [],
+  "rows": {
+   "fn-a1": [
+    {
+     "id": "o-fn-a1-0",
+     "label": "Lithium battery (Li-ion, LiPo)",
+     "pr": "chem",
+     "icon": "battery",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-a1-1",
+     "label": "Supercapacitor",
+     "pr": "elec",
+     "icon": "battery",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-a1-2",
+     "label": "NiMH or alkaline battery",
+     "pr": "chem",
+     "icon": "battery",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    }
+   ],
+   "fn-a2": [
+    {
+     "id": "o-fn-a2-0",
+     "label": "Brushless motor and speed controller",
+     "pr": "elec",
+     "icon": "motor",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-a2-1",
+     "label": "Brushed DC motor",
+     "pr": "elec",
+     "icon": "motor",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-a2-2",
+     "label": "Ducted fan",
+     "pr": "fluid",
+     "icon": "fan",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    }
+   ],
+   "fn-a3": [
+    {
+     "id": "o-fn-a3-0",
+     "label": "Motor driver with PWM",
+     "pr": "elec",
+     "icon": "chip",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-a3-1",
+     "label": "PID control loop",
+     "pr": "soft",
+     "icon": "code",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-a3-2",
+     "label": "Operator control",
+     "pr": "human",
+     "icon": "hand",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    }
+   ],
+   "fn-b1": [
+    {
+     "id": "o-fn-b1-0",
+     "label": "GPS",
+     "pr": "elec",
+     "icon": "pin",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-b1-1",
+     "label": "Camera with vision",
+     "pr": "soft",
+     "icon": "camera",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-b1-2",
+     "label": "Beacon or marker following",
+     "pr": "rad",
+     "icon": "pin",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    }
+   ],
+   "fn-b2": [
+    {
+     "id": "o-fn-b2-0",
+     "label": "Ultrasonic distance sensor",
+     "pr": "elec",
+     "icon": "wireless",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-b2-1",
+     "label": "Lidar or time of flight",
+     "pr": "rad",
+     "icon": "rays",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-b2-2",
+     "label": "Camera with vision",
+     "pr": "soft",
+     "icon": "camera",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    }
+   ],
+   "fn-b3": [
+    {
+     "id": "o-fn-b3-0",
+     "label": "Path planning algorithm",
+     "pr": "soft",
+     "icon": "code",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-b3-1",
+     "label": "Hard-coded sequence",
+     "pr": "soft",
+     "icon": "code",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-b3-2",
+     "label": "Operator decision",
+     "pr": "human",
+     "icon": "hand",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    }
+   ],
+   "fn-c1": [
+    {
+     "id": "o-fn-c1-0",
+     "label": "Foam insulation",
+     "pr": "therm",
+     "icon": "layers",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-c1-1",
+     "label": "Vacuum insulation",
+     "pr": "therm",
+     "icon": "layers",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-c1-2",
+     "label": "Chemical heat pack",
+     "pr": "chem",
+     "icon": "flask",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-c1-3",
+     "label": "Reflective foil",
+     "pr": "rad",
+     "icon": "rays",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    }
+   ],
+   "fn-c2": [
+    {
+     "id": "o-fn-c2-0",
+     "label": "Gimbal",
+     "pr": "mech",
+     "icon": "pivot",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-c2-1",
+     "label": "PID control loop",
+     "pr": "soft",
+     "icon": "code",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-c2-2",
+     "label": "Three-point (kinematic) mount",
+     "pr": "mech",
+     "icon": "frame",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    }
+   ],
+   "fn-c3": [
+    {
+     "id": "o-fn-c3-0",
+     "label": "Sealed enclosure with gasket",
+     "pr": "mech",
+     "icon": "box",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-c3-1",
+     "label": "Overhanging cover or hood",
+     "pr": "mech",
+     "icon": "shield",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-c3-2",
+     "label": "Water-repellent coating",
+     "pr": "chem",
+     "icon": "drop",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    }
+   ],
+   "fn-c4": [
+    {
+     "id": "o-fn-c4-0",
+     "label": "Drop-in cradle",
+     "pr": "mech",
+     "icon": "box",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-c4-1",
+     "label": "Hook and loop (Velcro)",
+     "pr": "mech",
+     "icon": "layers",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-c4-2",
+     "label": "Snap fit",
+     "pr": "mech",
+     "icon": "latch",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    }
+   ],
+   "fn-d1": [
+    {
+     "id": "o-fn-d1-0",
+     "label": "Winch and cable",
+     "pr": "mech",
+     "icon": "cable",
+     "mech": "spool",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-d1-1",
+     "label": "Parachute or drag surface",
+     "pr": "fluid",
+     "icon": "chute",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-d1-2",
+     "label": "Constant-force spring",
+     "pr": "mech",
+     "icon": "spring",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    }
+   ],
+   "fn-d2": [
+    {
+     "id": "o-fn-d2-0",
+     "label": "Servo-driven latch",
+     "pr": "elec",
+     "icon": "motor",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-d2-1",
+     "label": "Electromagnet",
+     "pr": "elec",
+     "icon": "magnet",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-d2-2",
+     "label": "Burn wire (fusible link)",
+     "pr": "therm",
+     "icon": "flame",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    }
+   ],
+   "fn-d3": [
+    {
+     "id": "o-fn-d3-0",
+     "label": "Winch and cable",
+     "pr": "mech",
+     "icon": "cable",
+     "mech": "spool",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-d3-1",
+     "label": "Spring-loaded reel",
+     "pr": "mech",
+     "icon": "spring",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    }
+   ],
+   "fn-e1": [
+    {
+     "id": "o-fn-e1-0",
+     "label": "Motor braking (short the windings)",
+     "pr": "elec",
+     "icon": "zap",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-e1-1",
+     "label": "Emergency stop button",
+     "pr": "human",
+     "icon": "switch",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-e1-2",
+     "label": "Interlock",
+     "pr": "elec",
+     "icon": "switch",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    }
+   ],
+   "fn-e2": [
+    {
+     "id": "o-fn-e2-0",
+     "label": "Buzzer or speaker",
+     "pr": "elec",
+     "icon": "speaker",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-e2-1",
+     "label": "LED indicator",
+     "pr": "elec",
+     "icon": "light",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    },
+    {
+     "id": "o-fn-e2-2",
+     "label": "Phone notification",
+     "pr": "soft",
+     "icon": "wireless",
+     "mech": "",
+     "img": "",
+     "credit": "",
+     "note": ""
+    }
+   ]
+  },
+  "concepts": [
+   {
+    "id": "c-s0",
+    "name": "Tethered lower",
+    "pick": {
+     "fn-a1": "o-fn-a1-0",
+     "fn-a2": "o-fn-a2-0",
+     "fn-a3": "o-fn-a3-0",
+     "fn-b1": "o-fn-b1-0",
+     "fn-b2": "o-fn-b2-0",
+     "fn-b3": "o-fn-b3-0",
+     "fn-c1": "o-fn-c1-0",
+     "fn-c2": "o-fn-c2-0",
+     "fn-c3": "o-fn-c3-0",
+     "fn-c4": "o-fn-c4-0",
+     "fn-d1": "o-fn-d1-0",
+     "fn-d2": "o-fn-d2-0",
+     "fn-d3": "o-fn-d3-0",
+     "fn-e1": "o-fn-e1-0",
+     "fn-e2": "o-fn-e2-0"
+    }
+   },
+   {
+    "id": "c-s1",
+    "name": "Parachute drop",
+    "pick": {
+     "fn-a1": "o-fn-a1-0",
+     "fn-a2": "o-fn-a2-0",
+     "fn-a3": "o-fn-a3-1",
+     "fn-b1": "o-fn-b1-1",
+     "fn-b2": "o-fn-b2-1",
+     "fn-b3": "o-fn-b3-0",
+     "fn-c1": "o-fn-c1-2",
+     "fn-c2": "o-fn-c2-2",
+     "fn-c3": "o-fn-c3-1",
+     "fn-c4": "o-fn-c4-1",
+     "fn-d1": "o-fn-d1-1",
+     "fn-d2": "o-fn-d2-1",
+     "fn-d3": "o-fn-d3-1",
+     "fn-e1": "o-fn-e1-0",
+     "fn-e2": "o-fn-e2-1"
+    }
+   },
+   {
+    "id": "c-s2",
+    "name": "Low-cost manual",
+    "pick": {
+     "fn-a1": "o-fn-a1-2",
+     "fn-a2": "o-fn-a2-1",
+     "fn-a3": "o-fn-a3-2",
+     "fn-b1": "o-fn-b1-2",
+     "fn-b2": "o-fn-b2-0",
+     "fn-b3": "o-fn-b3-2",
+     "fn-c1": "o-fn-c1-3",
+     "fn-c2": "o-fn-c2-2",
+     "fn-c3": "o-fn-c3-1",
+     "fn-c4": "o-fn-c4-2",
+     "fn-d1": "o-fn-d1-2",
+     "fn-d2": "o-fn-d2-1",
+     "fn-d3": "o-fn-d3-1",
+     "fn-e1": "o-fn-e1-1",
+     "fn-e2": "o-fn-e2-2"
+    }
+   }
+  ]
+ },
+ "cmp": {
+  "products": [
+   {
+    "id": "pr-s0",
+    "name": "Courier delivery",
+    "source": "Student interviews and app reviews",
+    "note": ""
+   },
+   {
+    "id": "pr-s1",
+    "name": "Sidewalk delivery robot",
+    "source": "Published reviews and one observed delivery",
+    "note": ""
+   },
+   {
+    "id": "pr-s2",
+    "name": "Walk to the restaurant",
+    "source": "Student interviews",
+    "note": ""
+   }
+  ],
+  "rate": {
+   "cr-c1|pr-s0": {
+    "v": 3,
+    "why": ""
+   },
+   "cr-c2|pr-s0": {
+    "v": 1,
+    "why": ""
+   },
+   "cr-c3|pr-s0": {
+    "v": 1,
+    "why": ""
+   },
+   "cr-c4|pr-s0": {
+    "v": 2,
+    "why": ""
+   },
+   "cr-c5|pr-s0": {
+    "v": 3,
+    "why": ""
+   },
+   "cr-c6|pr-s0": {
+    "v": 3,
+    "why": ""
+   },
+   "cr-c7|pr-s0": {
+    "v": 2,
+    "why": ""
+   },
+   "cr-c8|pr-s0": {
+    "v": 3,
+    "why": ""
+   },
+   "cr-c9|pr-s0": {
+    "v": 3,
+    "why": ""
+   },
+   "cr-c1|pr-s1": {
+    "v": 3,
+    "why": ""
+   },
+   "cr-c2|pr-s1": {
+    "v": 2,
+    "why": ""
+   },
+   "cr-c3|pr-s1": {
+    "v": 1,
+    "why": ""
+   },
+   "cr-c4|pr-s1": {
+    "v": 2,
+    "why": ""
+   },
+   "cr-c5|pr-s1": {
+    "v": 3,
+    "why": ""
+   },
+   "cr-c6|pr-s1": {
+    "v": 4,
+    "why": ""
+   },
+   "cr-c7|pr-s1": {
+    "v": 3,
+    "why": ""
+   },
+   "cr-c8|pr-s1": {
+    "v": 3,
+    "why": ""
+   },
+   "cr-c9|pr-s1": {
+    "v": 3,
+    "why": ""
+   },
+   "cr-c1|pr-s2": {
+    "v": 4,
+    "why": ""
+   },
+   "cr-c2|pr-s2": {
+    "v": 3,
+    "why": ""
+   },
+   "cr-c3|pr-s2": {
+    "v": 0,
+    "why": ""
+   },
+   "cr-c4|pr-s2": {
+    "v": 4,
+    "why": ""
+   },
+   "cr-c5|pr-s2": {
+    "v": 3,
+    "why": ""
+   },
+   "cr-c6|pr-s2": {
+    "v": 4,
+    "why": ""
+   },
+   "cr-c7|pr-s2": {
+    "v": 4,
+    "why": ""
+   },
+   "cr-c8|pr-s2": {
+    "v": 4,
+    "why": ""
+   },
+   "cr-c9|pr-s2": {
+    "v": 2,
+    "why": ""
+   },
+   "cr-c1|c-s0": {
+    "v": null,
+    "why": "The box stays attached until it is on the ground."
+   },
+   "cr-c1|c-s1": {
+    "v": 1,
+    "why": "A drifting box can land on a person."
+   },
+   "cr-c1|c-s2": {
+    "v": 2,
+    "why": "No obstacle sensing, so safety depends on the operator."
+   },
+   "cr-c2|c-s0": {
+    "v": 3,
+    "why": "Foam insulation and a 10 min flight."
+   },
+   "cr-c2|c-s1": {
+    "v": 3,
+    "why": "A chemical heat pack adds heat during the flight."
+   },
+   "cr-c2|c-s2": {
+    "v": null,
+    "why": "Reflective foil slows heat loss less than a courier bag."
+   },
+   "cr-c3|c-s0": {
+    "v": 3,
+    "why": "Direct flight with no traffic or parking."
+   },
+   "cr-c3|c-s1": {
+    "v": 4,
+    "why": "Drops the box without hovering to lower it."
+   },
+   "cr-c3|c-s2": {
+    "v": 2,
+    "why": "An operator must fly each trip by hand."
+   },
+   "cr-c4|c-s0": {
+    "v": 3,
+    "why": ""
+   },
+   "cr-c4|c-s1": {
+    "v": 1,
+    "why": ""
+   },
+   "cr-c5|c-s1": {
+    "v": 1,
+    "why": ""
+   },
+   "cr-c6|c-s0": {
+    "v": 1,
+    "why": ""
+   },
+   "cr-c6|c-s1": {
+    "v": 2,
+    "why": ""
+   },
+   "cr-c6|c-s2": {
+    "v": 1,
+    "why": ""
+   },
+   "cr-c7|c-s0": {
+    "v": 1,
+    "why": ""
+   },
+   "cr-c7|c-s1": {
+    "v": 1,
+    "why": ""
+   },
+   "cr-c8|c-s2": {
+    "v": 2,
+    "why": ""
+   },
+   "cr-c9|c-s1": {
+    "v": 2,
+    "why": ""
+   },
+   "cr-c9|c-s2": {
+    "v": 1,
+    "why": ""
+   }
+  },
+  "sign": {
+   "pr-s0|cr-c1|c-s0": "S",
+   "pr-s0|cr-c1|c-s1": "-",
+   "pr-s0|cr-c1|c-s2": "-",
+   "pr-s0|cr-c2|c-s0": "+",
+   "pr-s0|cr-c2|c-s1": "+",
+   "pr-s0|cr-c2|c-s2": "S",
+   "pr-s0|cr-c3|c-s0": "+",
+   "pr-s0|cr-c3|c-s1": "+",
+   "pr-s0|cr-c3|c-s2": "+",
+   "pr-s0|cr-c4|c-s0": "+",
+   "pr-s0|cr-c4|c-s1": "-",
+   "pr-s0|cr-c4|c-s2": "S",
+   "pr-s0|cr-c5|c-s0": "S",
+   "pr-s0|cr-c5|c-s1": "-",
+   "pr-s0|cr-c5|c-s2": "S",
+   "pr-s0|cr-c6|c-s0": "-",
+   "pr-s0|cr-c6|c-s1": "-",
+   "pr-s0|cr-c6|c-s2": "-",
+   "pr-s0|cr-c7|c-s0": "-",
+   "pr-s0|cr-c7|c-s1": "-",
+   "pr-s0|cr-c7|c-s2": "S",
+   "pr-s0|cr-c8|c-s0": "S",
+   "pr-s0|cr-c8|c-s1": "S",
+   "pr-s0|cr-c8|c-s2": "-",
+   "pr-s0|cr-c9|c-s0": "S",
+   "pr-s0|cr-c9|c-s1": "-",
+   "pr-s0|cr-c9|c-s2": "-",
+   "pr-s0|xc-s0|c-s0": "-",
+   "pr-s0|xc-s0|c-s1": "S",
+   "pr-s0|xc-s0|c-s2": "+"
+  },
+  "meas": {
+   "er-e1|pr-s0": {
+    "v": "48",
+    "source": ""
+   },
+   "er-e1|pr-s1": {
+    "v": "52",
+    "source": ""
+   },
+   "er-e1|pr-s2": {
+    "v": "60",
+    "source": ""
+   },
+   "er-e2|pr-s0": {
+    "v": "35",
+    "source": ""
+   },
+   "er-e2|pr-s1": {
+    "v": "30",
+    "source": ""
+   },
+   "er-e2|pr-s2": {
+    "v": "25",
+    "source": ""
+   },
+   "er-e4|pr-s0": {
+    "v": "200",
+    "source": ""
+   },
+   "er-e4|pr-s1": {
+    "v": "100",
+    "source": ""
+   },
+   "er-e6|pr-s0": {
+    "v": "70",
+    "source": ""
+   },
+   "er-e6|pr-s1": {
+    "v": "55",
+    "source": ""
+   },
+   "er-e9|pr-s0": {
+    "v": "6.00",
+    "source": ""
+   },
+   "er-e9|pr-s1": {
+    "v": "2.00",
+    "source": ""
+   },
+   "er-e9|pr-s2": {
+    "v": "0",
+    "source": ""
+   }
+  },
+  "cite": {
+   "er-e1": "pr-s2"
+  },
+  "gate": {
+   "er-e1|c-s0": "yes",
+   "er-e1|c-s1": "yes",
+   "er-e1|c-s2": "unknown",
+   "er-e2|c-s0": "yes",
+   "er-e2|c-s1": "yes",
+   "er-e2|c-s2": "unknown",
+   "er-e7|c-s0": "unknown",
+   "er-e7|c-s1": "yes",
+   "er-e7|c-s2": "yes",
+   "er-e8|c-s0": "yes",
+   "er-e8|c-s1": "unknown",
+   "er-e8|c-s2": "yes",
+   "sx1|c-s0": "yes",
+   "sx1|c-s1": "yes",
+   "sx1|c-s2": "yes",
+   "sx2|c-s0": "yes",
+   "sx2|c-s1": "yes",
+   "sx2|c-s2": "yes",
+   "sx3|c-s0": "yes",
+   "sx3|c-s1": "yes",
+   "sx3|c-s2": "yes"
+  },
+  "rated": {
+   "c-s0": {
+    "fn-a1": "o-fn-a1-0",
+    "fn-a2": "o-fn-a2-0",
+    "fn-a3": "o-fn-a3-0",
+    "fn-b1": "o-fn-b1-0",
+    "fn-b2": "o-fn-b2-0",
+    "fn-b3": "o-fn-b3-0",
+    "fn-c1": "o-fn-c1-0",
+    "fn-c2": "o-fn-c2-0",
+    "fn-c3": "o-fn-c3-0",
+    "fn-c4": "o-fn-c4-0",
+    "fn-d1": "o-fn-d1-0",
+    "fn-d2": "o-fn-d2-0",
+    "fn-d3": "o-fn-d3-0",
+    "fn-e1": "o-fn-e1-0",
+    "fn-e2": "o-fn-e2-0"
+   },
+   "c-s1": {
+    "fn-a1": "o-fn-a1-0",
+    "fn-a2": "o-fn-a2-0",
+    "fn-a3": "o-fn-a3-1",
+    "fn-b1": "o-fn-b1-1",
+    "fn-b2": "o-fn-b2-1",
+    "fn-b3": "o-fn-b3-0",
+    "fn-c1": "o-fn-c1-2",
+    "fn-c2": "o-fn-c2-2",
+    "fn-c3": "o-fn-c3-1",
+    "fn-c4": "o-fn-c4-1",
+    "fn-d1": "o-fn-d1-1",
+    "fn-d2": "o-fn-d2-1",
+    "fn-d3": "o-fn-d3-1",
+    "fn-e1": "o-fn-e1-0",
+    "fn-e2": "o-fn-e2-1"
+   },
+   "c-s2": {
+    "fn-a1": "o-fn-a1-2",
+    "fn-a2": "o-fn-a2-1",
+    "fn-a3": "o-fn-a3-2",
+    "fn-b1": "o-fn-b1-2",
+    "fn-b2": "o-fn-b2-0",
+    "fn-b3": "o-fn-b3-2",
+    "fn-c1": "o-fn-c1-3",
+    "fn-c2": "o-fn-c2-2",
+    "fn-c3": "o-fn-c3-1",
+    "fn-c4": "o-fn-c4-2",
+    "fn-d1": "o-fn-d1-2",
+    "fn-d2": "o-fn-d2-1",
+    "fn-d3": "o-fn-d3-1",
+    "fn-e1": "o-fn-e1-1",
+    "fn-e2": "o-fn-e2-2"
+   }
+  },
+  "matrix": {
+   "datum": "pr-s0",
+   "hidden": [],
+   "extra": [
+    {
+     "id": "xc-s0",
+     "text": "Easy to build with shop tools"
+    }
+   ],
+   "decision": "The team will develop Tethered lower because it keeps food hot and lands closer to the marked spot than the other concepts. The team accepts more noise and a higher cost per delivery than a courier in exchange for a faster delivery. The first test will lower a full box on the tether and measure descent speed."
+  }
  }
 }
